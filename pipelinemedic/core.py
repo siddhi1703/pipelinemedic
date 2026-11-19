@@ -118,6 +118,8 @@ def execute(bundle, plan, db_path=None):
     return {"status": "candidate", "tables": tables, "metrics": metrics, "ledger": ledger, "seconds": perf_counter()-started}
 
 def make_reports(tables, db_path=None):
+    if db_path:
+        Path(db_path).parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="pipelinemedic_") as tmp:
         con = duckdb.connect(str(db_path) if db_path else ":memory:")
         try:
