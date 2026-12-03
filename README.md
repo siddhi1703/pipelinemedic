@@ -27,6 +27,28 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 No API key is needed for this: only the `live-*`, `candidate-experiment` and
 `--agent` commands call Claude.
 
+### Web UI
+
+```bash
+.venv/bin/pip install -r requirements-ui.txt
+.venv/bin/streamlit run app.py       # opens http://localhost:8501
+```
+
+- **🔧 Live repair demo:** pick any of the 17 fault families and a repair method
+  (documented rules, inference rules, the offline retry/fallback controller,
+  or Claude when the `claude` CLI is installed). Then:
+  1. Inject the fault and see what broke.
+  2. See what the pipeline reports without repair (a crash or a wrong total).
+  3. Run the repair and see the plan and each verifier check.
+  4. Compare the repaired report with the clean one.
+- **📊 Results:** scorecards for the pilot, held‑out and under‑specified suites,
+  plus the verifier negative controls. One button re‑runs every offline
+  evaluation.
+- **🖥️ Monitoring dashboard:** the same dashboard as `./run_local.sh dashboard`,
+  embedded.
+
+The UI calls the same functions as the CLI and never edits `data/`.
+
 ---
 
 ## What works today
@@ -198,6 +220,7 @@ ingestion ledger). Fault choices: `rename`, `date`, `replay`, `combined`,
 | `tests/test_dashboard.py` | 2 tests for dashboard rendering and script escaping. |
 | `tests/test_completion.py` | 21 tests: splits, under‑specified faults and amendment checks, retry/fallback, live‑eval resume and budget, alerts. |
 | `make_report.py` | Renders the progress PDF from `artifacts/*.json`. |
+| `app.py` | Streamlit web UI: live repair demo, results and the embedded dashboard (`tests/ui_smoke.py` checks it headlessly). |
 | `make_final_report.py` | Renders the 3‑page final PDF from `artifacts/*.json`. |
 
 ### Outputs (`artifacts/`)
