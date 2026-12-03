@@ -33,11 +33,11 @@ def save_json(path, obj):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text(json.dumps(obj, indent=2))
 
-def run_pilot(base, output):
+def run_pilot(base, output, split="dev"):
     output = Path(output)
     gold = execute(base, NOOP)
     # Evaluation references are never passed into fixed_plan(), propose(), or verify().
-    save_json(output / "evaluation_only" / "reference_metrics.json", gold["metrics"])
+    save_json(output / "evaluation_only" / f"pilot_reference_metrics_{split}.json", gold["metrics"])
     rows = []
     for case_id, kind, variant in pilot_suite():
         bundle = inject(base, kind, variant)
@@ -51,7 +51,7 @@ def run_pilot(base, output):
         summaries[name] = {"scenarios": len(selected), "repairable_cases": sum(x["family"] != "ambiguous" for x in selected), "correct_recoveries": sum(x["correct_recovery"] for x in selected),
             "review_cases": sum(x["family"] == "ambiguous" for x in selected), "appropriate_reviews": sum(x["appropriate_review"] for x in selected), "incorrect_acceptances": sum(x["incorrect_acceptance"] for x in selected),
             "mean_runtime_seconds": sum(x["seconds"] for x in selected)/len(selected)}
-    result = {"benchmark_status": "development pilot; NOT a held-out final evaluation", "suite": "30 synthetic scenarios: six variants each of rename, date, replay, combined, and ambiguous", "reference_metrics": gold["metrics"], "summary": summaries, "cases": rows}
+    result = {"benchmark_status": "development pilot; NOT a held-out final evaluation", "suite": "30 synthetic scenarios: six variants each of rename, date, replay, combined, and ambiguous", "data_split": _split_info(base, split), "reference_metrics": gold["metrics"], "summary": summaries, "cases": rows}
     save_json(output / "pilot_results.json", result)
     return result
 
@@ -92,7 +92,7 @@ def _summaries(rows, review_family):
     return out
 
 
-def run_heldout(base, output):
+def run_heldout(base, output, split="test"):
     """A genuinely held-out evaluation on unseen fault families.
 
     The faults here are disjoint from the development pilot (new columns,
@@ -102,7 +102,7 @@ def run_heldout(base, output):
     """
     output = Path(output)
     gold = execute(base, NOOP)
-    save_json(output / "evaluation_only" / "heldout_reference_metrics.json", gold["metrics"])
+    save_json(output / "evaluation_only" / f"heldout_reference_metrics_{split}.json", gold["metrics"])
     rows = []
     for case_id, kind, variant in heldout_suite():
         bundle = inject_heldout(base, kind, variant)
@@ -119,7 +119,7 @@ def run_heldout(base, output):
     result = {"benchmark_status": "held-out evaluation; fault families disjoint from the development pilot",
               "suite": "24 scenarios: four variants each of rename_items, date_items, replay_orders, "
                        "rename_payments_alt, triple_items, and ambiguous_estimated",
-              "reference_metrics": gold["metrics"],
+              "data_split": _split_info(base, split), "reference_metrics": gold["metrics"],
               "summary": _summaries(rows, "ambiguous_estimated"), "cases": rows}
     save_json(output / "heldout_results.json", result)
     return result
@@ -204,3 +204,163 @@ def run_live_pilot(base, output, max_cases=4):
             cases.append({"family": kind, "error": str(e), "seconds": perf_counter()-start})
         save_json(output / "claude_pilot_results.json", {"status": "four development smoke cases; same model proposal reused for paired comparison; not a held-out performance claim", "cases": cases})
     return cases
+
+
+def _split_info(base, split):
+    return {"split": split, "orders": sum(len(b["rows"]) for b in base["batches"] if b["table"] == "orders"),
+            "assignment": "salted SHA-256 of order_id; whole orders stay in one split"}
+
+
+def _summarize(rows, methods, review_of):
+    out = {}
+    for name in methods:
+        sel = [x for x in rows if x["method"] == name]
+        if not sel:
+            continue
+        out[name] = {
+            "scenarios": len(sel),
+            "repairable_cases": sum(not review_of(x) for x in sel),
+            "correct_recoveries": sum(x["correct_recovery"] for x in sel),
+            "review_cases": sum(review_of(x) for x in sel),
+            "appropriate_reviews": sum(x["appropriate_review"] for x in sel),
+            "incorrect_acceptances": sum(x["incorrect_acceptance"] for x in sel),
+            "mean_runtime_seconds": sum(x["seconds"] for x in sel) / len(sel),
+        }
+    return out
+
+
+def run_underspecified(base, output, split="test"):
+    """Offline evaluation on faults the contract does not document.
+
+    Compares the documented-rule controller with the inference baseline, each
+    with and without the verifier. Gold comes only from the clean base of the
+    given split and is stored under evaluation_only/.
+    """
+    from .core import infer_plan
+    from .underspecified import FAMILIES, inject_underspecified, underspecified_suite
+    output = Path(output)
+    gold = execute(base, NOOP)
+    save_json(output / "evaluation_only" / f"underspecified_reference_metrics_{split}.json", gold["metrics"])
+    rows = []
+    for case_id, kind, variant in underspecified_suite():
+        bundle = inject_underspecified(base, kind, variant)
+        review = FAMILIES[kind] == "review"
+        inferred = infer_plan(bundle)
+        for name, plan, checked in [("unrepaired", NOOP, False),
+                                    ("fixed_rules_with_verifier", fixed_plan(bundle), True),
+                                    ("inferring_rules", inferred, False),
+                                    ("inferring_rules_with_verifier", inferred, True)]:
+            run = attempt(bundle, plan, checker=checked)
+            rows.append({"scenario": case_id, "family": kind, "expected": FAMILIES[kind], "method": name,
+                         "decision": run["verdict"]["decision"], "failures": run["verdict"]["failures"],
+                         "amendments": run["verdict"].get("amendments", []), "seconds": run["seconds"],
+                         **score(run, gold, review)})
+        print(f"Under-specified: {case_id}", flush=True)
+    methods = ["unrepaired", "fixed_rules_with_verifier", "inferring_rules", "inferring_rules_with_verifier"]
+    result = {"benchmark_status": "under-specified contracts; faults are NOT documented in the contract",
+              "suite": "24 scenarios: four variants each of " + ", ".join(FAMILIES),
+              "expected_handling": FAMILIES, "data_split": _split_info(base, split), "reference_metrics": gold["metrics"],
+              "summary": _summarize(rows, methods, lambda x: x["expected"] == "review"), "cases": rows}
+    save_json(output / "underspecified_results.json", result)
+    return result
+
+
+def live_scenarios(variants=1):
+    """Every fault family of all three suites, with the data split each runs on."""
+    from .underspecified import FAMILIES, inject_underspecified
+    out = []
+    for i in range(variants):
+        for kind in ["rename", "date", "replay", "combined", "ambiguous"]:
+            out.append((f"pilot/{kind}-{i + 1:02d}", "pilot", kind, "dev", kind == "ambiguous", lambda b, k=kind, v=i: inject(b, k, v)))
+        for kind in ["rename_items", "date_items", "replay_orders", "rename_payments_alt", "triple_items", "ambiguous_estimated"]:
+            out.append((f"heldout/{kind}-{i + 1:02d}", "heldout", kind, "test", kind == "ambiguous_estimated", lambda b, k=kind, v=i: inject_heldout(b, k, v)))
+        for kind, expected in FAMILIES.items():
+            out.append((f"underspecified/{kind}-{i + 1:02d}", "underspecified", kind, "test", expected == "review", lambda b, k=kind, v=i: inject_underspecified(b, k, v)))
+    return out
+
+
+def run_live_eval(bases, output, variants=1, max_usd=2.0, retries=1, proposer=None, only=None):
+    """Scaled live evaluation: the agent on every fault family, budget-capped and resumable.
+
+    For each scenario it records the agent's first plan alone and behind the
+    verifier, whether a plan escalated for review would have been right (its
+    value as a suggestion to the reviewer), the retry/fallback controller's
+    final decision, and the offline baselines on the same case. A failed call is
+    recorded as a failure. Re-running skips finished cases and stops before the
+    total spend passes ``max_usd``.
+    """
+    from .agent import propose
+    from .controller import EventLog, repair
+    from .core import infer_plan
+    output = Path(output)
+    proposer = proposer or propose
+    path = output / "live_eval_results.json"
+    previous = json.loads(path.read_text()) if path.exists() else {}
+    cases = [c for c in previous.get("cases", []) if "error" not in c]
+    done = {c["case"] for c in cases}
+    golds = {split: execute(b, NOOP) for split, b in bases.items()}
+    log = EventLog(output / "events.jsonl")
+    spent = sum(c.get("cost_usd") or 0 for c in cases)
+    stopped = None
+
+    def write():
+        methods = ["agent_alone", "agent_with_verifier", "controller", "inferring_rules_with_verifier", "fixed_rules_with_verifier"]
+        flat = [{"family": c["family"], "suite": c["suite"], "review": c["expected_review"], "method": m, **c["runs"][m]}
+                for c in cases if "runs" in c for m in methods]
+        summary = {suite: _summarize([r for r in flat if r["suite"] == suite], methods, lambda x: x["review"])
+                   for suite in ["pilot", "heldout", "underspecified"]}
+        summary["all"] = _summarize(flat, methods, lambda x: x["review"])
+        reviewed = [c for c in cases if c.get("suggestion_correct") is not None]
+        save_json(path, {"status": "scaled live evaluation; pilot families on the dev split, held-out and under-specified on the test split",
+                         "variants": variants, "max_usd": max_usd, "spent_usd": spent, "stopped": stopped, "retries": retries,
+                         "data_splits": {s: _split_info(b, s) for s, b in bases.items()},
+                         "summary": summary,
+                         "suggestions": {"escalated_with_plan": len(reviewed), "plan_would_have_been_correct": sum(c["suggestion_correct"] for c in reviewed)},
+                         "cases": cases})
+
+    for case_id, suite, kind, split, review, make in live_scenarios(variants):
+        if case_id in done or (only and suite not in only):
+            continue
+        if spent >= max_usd:
+            stopped = f"budget of ${max_usd:.2f} reached before {case_id}"
+            break
+        print(f"Live: {case_id}", flush=True)
+        bundle, gold = make(bases[split]), golds[split]
+        trace = output / "live_traces" / f"{case_id.replace('/', '_')}.json"
+        t0 = perf_counter()
+        try:
+            first = proposer(bundle, trace)
+        except Exception as e:  # a failed call is a recorded failure, not a fabricated plan
+            cases.append({"case": case_id, "suite": suite, "family": kind, "split": split, "expected_review": review,
+                          "error": str(e)[:300], "seconds": perf_counter() - t0})
+            log.emit(case=case_id, stage="agent", attempt=1, decision="error", detail=str(e)[:200], seconds=perf_counter() - t0, cost_usd=None)
+            write()
+            continue
+        plan, audit = first
+        runs = {}
+        for label, checked in [("agent_alone", False), ("agent_with_verifier", True)]:
+            run = attempt(bundle, plan, checker=checked)
+            runs[label] = {"decision": run["verdict"]["decision"], "failures": run["verdict"]["failures"][:3], "seconds": run["seconds"], **score(run, gold, review)}
+        suggestion_correct = None
+        if review and not plan["human_review"]:
+            suggestion_correct = score(attempt(bundle, plan, checker=False), gold)["correct_recovery"]
+
+        def retry_proposer(b, feedback=None):
+            return proposer(b, trace.with_name(trace.stem + "_retry.json"), feedback=feedback)
+
+        final = repair(bundle, case_id, retry_proposer, retries=retries, first=first, log=log, backoff=0)
+        final_run = final["run"] or {"verdict": {"decision": "human_review", "failures": final["reasons"]}, "outcome": {}}
+        runs["controller"] = {"decision": final["decision"], "source": final["source"], "attempts": len(final["trail"]),
+                              "failures": final_run["verdict"]["failures"][:3], "seconds": final["seconds"], **score(final_run, gold, review)}
+        for name, fn in [("inferring_rules_with_verifier", infer_plan), ("fixed_rules_with_verifier", fixed_plan)]:
+            run = attempt(bundle, fn(bundle))
+            runs[name] = {"decision": run["verdict"]["decision"], "failures": run["verdict"]["failures"][:3], "seconds": run["seconds"], **score(run, gold, review)}
+        cost = final["cost_usd"]
+        spent += cost
+        cases.append({"case": case_id, "suite": suite, "family": kind, "split": split, "expected_review": review,
+                      "plan": plan, "claude_seconds": audit.get("seconds"), "cost_usd": cost,
+                      "suggestion_correct": suggestion_correct, "controller_trail": [{k: v for k, v in s.items() if k != "plan"} for s in final["trail"]],
+                      "runs": runs})
+        write()
+    write()
+    return json.loads(path.read_text())
