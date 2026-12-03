@@ -14,23 +14,56 @@ Team: **Siddhi Sandip Kakani**, **Bernice Mercy Sharon Malaiarasu**.
 
 ## What works today
 
-- Clean pipeline + reporting over a reproducible 5,000‑order Olist sample.
+- Clean pipeline + reporting over a reproducible 5,000‑order Olist sample,
+  split by a salted hash of `order_id` into a **dev split** (3,516 orders) and a
+  disjoint **test split** (1,484 orders). Gold for each suite is computed only
+  from its own split.
 - Fixed‑rule repair controller for rename / date / replay / combined faults.
+- **Inference baseline** for under‑specified contracts: infers a column mapping
+  or date format only when the data determines it uniquely.
 - Bounded, sandboxed executor (raw inputs are never mutated).
-- Independent six‑check verifier (schema, keys, foreign keys, record
-  preservation, replay exclusion, report invariants).
+- Independent seven‑check verifier (contract amendments, schema, keys, foreign
+  keys, record preservation, replay exclusion, report invariants). A plan that
+  maps an undocumented column or overrides a stale date format is tested
+  against every row: types must fit, the format must read every value, and the
+  evidence must determine the claim uniquely, or the plan goes to human review
+  with the plan attached as a suggestion.
 - Live Claude CLI adapter returning strict‑JSON repair plans.
 - 30‑scenario development pilot + hand‑built checker negative controls.
 - **24‑scenario held‑out evaluation** on fault families disjoint from the pilot
   (unseen columns, formats, tables, and compositions) — tests generalization.
+- **Under‑specified contract suite** (24 scenarios, 6 families): renames and
+  date‑format changes the contract does **not** document.
+- **Scaled live evaluation** (`live-eval`): Claude on every fault family of all
+  three suites, budget‑capped and resumable, compared with both baselines.
+- **Retry / fallback controller**: agent → retry with verifier feedback →
+  inference rules → documented rules → human review; every step goes to
+  `artifacts/events.jsonl`.
 - **1‑vs‑N candidate experiment**: the agent draws N proposals and the verifier
   selects among them (it never sees gold).
-- Static **monitoring dashboard** (`artifacts/dashboard.html`): scorecard,
-  human-review queue, outcomes by fault family, live-agent cost/latency,
-  verifier controls, and a filterable decision log.
-- 33/33 unit tests pass.
+- **Monitoring dashboard**: a static snapshot (`artifacts/dashboard.html`), or
+  served live by `monitor` (rebuilt on every refresh), with runtime alerts on
+  escalation rate, agent error rate, p95 latency and spend. Panels: scorecard,
+  review queue, outcomes by family, under‑specified and live‑eval results,
+  controller events, verifier controls, decision log.
+- 54/54 unit tests pass.
 
-See `PipelineMedic_Progress_Report.pdf` for measured results.
+See `PipelineMedic_Final_Report.pdf` (`make_final_report.py`) for measured
+results.
+
+### Headline results
+
+| Suite (split) | Documented rules + verifier | Inference rules + verifier | Claude + verifier (live) | Wrong acceptances (verified) |
+|---|---|---|---|---|
+| Pilot (dev) | 24/24 repairs, 6/6 reviews | – | 10/10 cases | 0 |
+| Held‑out (test) | 20/20 repairs, 4/4 reviews | – | 12/12 cases | 0 |
+| Under‑specified (test) | **0/16** repairs, 0/8 reviews | 16/16 repairs, 8/8 reviews | 12/12 cases | 0 |
+
+Claude **alone** accepted 2 plans that no evidence could confirm (two renamed
+decimal columns). Both guesses were right, but a swapped mapping would pass
+every type check. With the verifier they went to review with the plan
+attached. The live run covered 34 cases and cost $0.99, with a mean latency of
+4.9 s.
 
 ---
 
@@ -72,8 +105,11 @@ Set `PIPELINEMEDIC_PYTHON` to pick the interpreter.
 # 2. 30-scenario development pilot (unrepaired / fixed-rules / fixed-rules+verifier)
 ./run_local.sh evaluate
 
-# 3. Held-out evaluation on 24 UNSEEN fault families (generalization test)
+# 3. Held-out evaluation on 24 UNSEEN fault families (test split by default)
 ./run_local.sh heldout
+
+# 3b. Under-specified contracts: 24 undocumented faults (test split by default)
+./run_local.sh underspecified
 
 # 4. Checker negative controls — full verifier vs. weakened schema-only verifier
 ./run_local.sh checker-tests
@@ -84,15 +120,28 @@ Set `PIPELINEMEDIC_PYTHON` to pick the interpreter.
 # 6. 1-vs-N candidate experiment (needs the claude CLI; N real calls per family)
 ./run_local.sh candidate-experiment --families date rename --n 3
 
-# 7. Build the monitoring dashboard from whatever artifacts exist
-./run_local.sh dashboard          # writes artifacts/dashboard.html
+# 6b. Scaled live evaluation: every family of all three suites (needs claude CLI)
+./run_local.sh live-eval --variants 2 --max-usd 2    # resumable; stops at the cap
 
-# 8. Run the test suite (33 tests)
+# 6c. One incident through retry + fallback (add --offline to skip the agent)
+./run_local.sh repair --fault undoc_combined
+
+# 7. Monitoring dashboard: static snapshot, or a live local server
+./run_local.sh dashboard          # writes artifacts/dashboard.html
+./run_local.sh monitor            # http://127.0.0.1:8765/, refreshes every 5 s
+
+# 8. Run the test suite (54 tests)
 PYTHONPATH="$PWD/.deps:$PWD" "$PIPELINEMEDIC_PYTHON" -m unittest discover -s tests
 
-# 9. Regenerate the progress-report PDF from saved artifacts
-"$PIPELINEMEDIC_PYTHON" make_report.py     # needs reportlab
+# 9. Regenerate the PDFs from saved artifacts (needs reportlab)
+"$PIPELINEMEDIC_PYTHON" make_final_report.py   # final report
+"$PIPELINEMEDIC_PYTHON" make_report.py         # progress report
 ```
+
+Every evaluation command takes `--split dev|test|all`. The defaults are `dev`
+for `evaluate`, `candidate-experiment` and `live-pilot`, `test` for `heldout`,
+`underspecified` and `repair`, and `all` for `baseline` and `checker-tests`.
+`live-eval` runs pilot families on dev and the other suites on test.
 
 ### Simple demo
 
@@ -113,25 +162,32 @@ ingestion ledger). Fault choices: `rename`, `date`, `replay`, `combined`,
 
 | File | Responsibility |
 |------|----------------|
-| `pipelinemedic/data.py` | Reproducible sampling, source contracts, CSV I/O, SHA‑256 fingerprints. |
-| `pipelinemedic/core.py` | Fixed repair rules, plan validation, sandboxed execution, DuckDB reports, and the independent verifier (`full` and `schema_only`). |
-| `pipelinemedic/agent.py` | Claude CLI adapter: sends only headers/contracts/date samples, enforces a JSON schema, disables tools/hooks/MCP, records cost & usage. |
+| `pipelinemedic/data.py` | Reproducible sampling, source contracts and documented column types, dev/test split, CSV I/O, SHA‑256 fingerprints. |
+| `pipelinemedic/core.py` | Documented and inference repair rules, plan validation, sandboxed execution, DuckDB reports, and the independent verifier with contract‑amendment checks (`full` and `schema_only`). |
+| `pipelinemedic/agent.py` | Claude CLI adapter: sends only headers, contracts, value kinds, date samples and digit‑masked date shapes; enforces a JSON schema; disables tools/hooks/MCP; accepts verifier feedback for retries; records cost & usage. |
+| `pipelinemedic/underspecified.py` | Under‑specified contract faults (undocumented renames, stale formats), each labelled *repair* or *review*. |
+| `pipelinemedic/controller.py` | Retry / fallback controller and the append‑only event log. |
 | `pipelinemedic/scenarios.py` | Controlled fault injection for the development pilot (**not** held‑out). |
 | `pipelinemedic/heldout.py` | Held‑out fault families, disjoint from the pilot, for a generalization test. |
-| `pipelinemedic/evaluate.py` | Pilot + held‑out runners, gold scoring (isolated from runtime), checker challenges, live pilot, and the 1‑vs‑N candidate experiment. |
-| `pipelinemedic/dashboard.py` | Builds a self-contained HTML monitoring dashboard from `artifacts/*.json` (read-only; never an input to the agent or verifier). |
-| `pipelinemedic/__main__.py` | CLI: `prepare`, `baseline`, `evaluate`, `heldout`, `checker-tests`, `live-pilot`, `candidate-experiment`, `demo`, `dashboard`. |
+| `pipelinemedic/evaluate.py` | Pilot, held‑out and under‑specified runners, gold scoring (isolated from runtime), checker challenges, live pilot, scaled live evaluation, and the 1‑vs‑N candidate experiment. |
+| `pipelinemedic/dashboard.py` | Builds the HTML dashboard from `artifacts/*.json` and `events.jsonl`, computes runtime alerts, and serves it live on localhost (read‑only; never an input to the agent or verifier). |
+| `pipelinemedic/__main__.py` | CLI: `prepare`, `baseline`, `evaluate`, `heldout`, `underspecified`, `checker-tests`, `live-pilot`, `live-eval`, `candidate-experiment`, `repair`, `demo`, `dashboard`, `monitor`. |
 | `tests/test_pipeline.py` | 23 core unit tests. |
 | `tests/test_extensions.py` | 8 tests for held‑out faults and the candidate experiment. |
 | `tests/test_dashboard.py` | 2 tests for dashboard rendering and script escaping. |
-| `make_report.py` | Renders the 4‑page progress PDF from `artifacts/*.json`. |
+| `tests/test_completion.py` | 21 tests: splits, under‑specified faults and amendment checks, retry/fallback, live‑eval resume and budget, alerts. |
+| `make_report.py` | Renders the progress PDF from `artifacts/*.json`. |
+| `make_final_report.py` | Renders the 3‑page final PDF from `artifacts/*.json`. |
 
 ### Outputs (`artifacts/`)
 
-`baseline.json` / `baseline.duckdb`, `pilot_results.json`,
-`checker_challenges.json`, `claude_pilot_results.json` + `claude_traces/`,
-`demo.json`, `candidate_experiment.json`, `dashboard.html`, and `evaluation_only/reference_metrics.json` (gold — **never** read
-by the runtime agent or verifier).
+`baseline.json` / `baseline.duckdb`, `pilot_results.json`, `heldout_results.json`,
+`underspecified_results.json`, `checker_challenges.json`,
+`claude_pilot_results.json` + `claude_traces/`, `live_eval_results.json` +
+`live_traces/`, `events.jsonl`, `repair.json`, `demo.json`,
+`candidate_experiment.json`, `dashboard.html`, and
+`evaluation_only/*_reference_metrics_<split>.json` (gold, **never** read by the
+runtime agent, controller or verifier).
 
 ## Limitations
 
@@ -146,10 +202,20 @@ by the runtime agent or verifier).
   systematic, not sampling noise. After the prompt fix, 3/3 `date` and 3/3
   `rename` candidates are accepted and correct (N=3, ~$0.05). The verifier
   accepted zero wrong candidates in either run.
-- The held‑out set reuses fresh gold computed from the clean base; a future
-  round should draw gold from an entirely separate data split.
-- The dashboard is a static snapshot; rerun `./run_local.sh dashboard` after
-  new evaluations to refresh it.
+- The 4‑case live pilot and the 1‑vs‑N experiment ran on the full sample before
+  the dev/test split existed; `live-eval` supersedes them.
+- `live-eval` used 2 variants per family (34 cases): a broad check, not a
+  precise estimate, and plans vary from run to run.
+- On accuracy the agent **matches** the inference baseline and does not beat
+  it. That follows from the design: the verifier only confirms what the
+  evidence determines, and a deterministic search can find those repairs too.
+  The agent adds value in the review queue: its plans for evidence‑ambiguous
+  cases were right 2/2 times.
+- A unique, type‑consistent mapping is accepted. If a real column were
+  dropped and an unrelated column of the same type appeared, the verifier could
+  accept the mapping. Amendments are recorded in every verdict for audit.
+- The monitor binds to 127.0.0.1 only, and its alert thresholds are constants in
+  `dashboard.py`.
 - The bundled `.deps/` DuckDB is macOS / CPython‑3.12 specific; other platforms
   should `pip install duckdb==1.5.6`.
 - Ambiguous dates with no documented source format are escalated to human
