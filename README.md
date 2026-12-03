@@ -10,6 +10,23 @@ never silently corrupt valid data.
 
 Team: **Siddhi Sandip Kakani**, **Bernice Mercy Sharon Malaiarasu**.
 
+![tests](https://github.com/siddhi1703/pipelinemedic/actions/workflows/tests.yml/badge.svg)
+
+## Quick start (offline, about 2 minutes)
+
+```bash
+git clone https://github.com/siddhi1703/pipelinemedic.git
+cd pipelinemedic
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+
+./run_local.sh baseline              # clean report: 5,000 orders, 8.39% late
+./run_local.sh demo --fault replay   # break the data, repair it, verify it
+./run_local.sh dashboard             # then open artifacts/dashboard.html
+```
+
+No API key is needed for this: only the `live-*`, `candidate-experiment` and
+`--agent` commands call Claude.
+
 ---
 
 ## What works today
@@ -48,8 +65,8 @@ Team: **Siddhi Sandip Kakani**, **Bernice Mercy Sharon Malaiarasu**.
   controller events, verifier controls, decision log.
 - 54/54 unit tests pass.
 
-See `PipelineMedic_Final_Report.pdf` (`make_final_report.py`) for measured
-results.
+Measured results are in the final report, which `make_final_report.py`
+renders from the saved `artifacts/` (the PDF itself is not tracked in git).
 
 ### Headline results
 
@@ -69,29 +86,33 @@ attached. The live run covered 34 cases and cost $0.99, with a mean latency of
 
 ## Requirements
 
-- **Python 3.11+** (the bundled DuckDB binary in `.deps/` is built for CPython
-  3.12 on macOS; use 3.12 to reuse it, or `pip install duckdb==1.5.6` for your
-  own interpreter — see below).
+- **Python 3.11+**.
 - Only dependency: `duckdb==1.5.6` (`requirements.txt`).
 - **Optional:** the `claude` CLI (for the live integration). Everything except
-  `live-pilot` / `demo --agent` runs fully offline without it.
+  `live-pilot`, `live-eval`, `candidate-experiment` and `demo --agent` runs
+  fully offline without it.
+- **Optional:** `reportlab`, only to regenerate the PDF reports.
 
 ## Installation
 
 ```bash
 cd pipelinemedic
-
-# Option A — use your own Python and install DuckDB
-python3 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
-export PIPELINEMEDIC_PYTHON="$(command -v python)"
-
-# Option B — reuse the bundled DuckDB in .deps/ with a CPython 3.12
-export PIPELINEMEDIC_PYTHON=/path/to/python3.12   # must be 3.12 for .deps/
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 ```
 
-`run_local.sh` puts `.deps/` on `PYTHONPATH` and runs `python -m pipelinemedic`.
-Set `PIPELINEMEDIC_PYTHON` to pick the interpreter.
+`run_local.sh` runs `python -m pipelinemedic` with the first interpreter that
+can import DuckDB: `$PIPELINEMEDIC_PYTHON` if set, then `.venv/bin/python`,
+then `python3` on your `PATH`.
+
+### Data
+
+The 5,000‑order sample used for every result ships in `data/olist_5000/`
+(about 2 MB, with `provenance.json` recording the seed and the SHA‑256 of each
+source file). It is drawn from the
+[Brazilian E‑Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce),
+licensed CC BY‑NC‑SA 4.0. To rebuild it from the full Kaggle CSVs, run
+`prepare` (command 0 below).
 
 ## Exact commands
 
@@ -123,19 +144,19 @@ Set `PIPELINEMEDIC_PYTHON` to pick the interpreter.
 # 6b. Scaled live evaluation: every family of all three suites (needs claude CLI)
 ./run_local.sh live-eval --variants 2 --max-usd 2    # resumable; stops at the cap
 
-# 6c. One incident through retry + fallback (add --offline to skip the agent)
-./run_local.sh repair --fault undoc_combined
+# 6c. One incident through retry + fallback (--offline skips the agent)
+./run_local.sh repair --fault undoc_combined --offline
 
 # 7. Monitoring dashboard: static snapshot, or a live local server
 ./run_local.sh dashboard          # writes artifacts/dashboard.html
 ./run_local.sh monitor            # http://127.0.0.1:8765/, refreshes every 5 s
 
-# 8. Run the test suite (54 tests)
-PYTHONPATH="$PWD/.deps:$PWD" "$PIPELINEMEDIC_PYTHON" -m unittest discover -s tests
+# 8. Run the test suite (54 tests; no data/ needed)
+.venv/bin/python -m unittest discover -s tests
 
-# 9. Regenerate the PDFs from saved artifacts (needs reportlab)
-"$PIPELINEMEDIC_PYTHON" make_final_report.py   # final report
-"$PIPELINEMEDIC_PYTHON" make_report.py         # progress report
+# 9. Regenerate the PDFs from saved artifacts (needs: .venv/bin/pip install reportlab)
+.venv/bin/python make_final_report.py   # final report
+.venv/bin/python make_report.py         # progress report
 ```
 
 Every evaluation command takes `--split dev|test|all`. The defaults are `dev`
@@ -216,8 +237,6 @@ runtime agent, controller or verifier).
   accept the mapping. Amendments are recorded in every verdict for audit.
 - The monitor binds to 127.0.0.1 only, and its alert thresholds are constants in
   `dashboard.py`.
-- The bundled `.deps/` DuckDB is macOS / CPython‑3.12 specific; other platforms
-  should `pip install duckdb==1.5.6`.
 - Ambiguous dates with no documented source format are escalated to human
   review by design — they are not auto‑resolved.
 
