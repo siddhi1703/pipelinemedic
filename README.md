@@ -12,6 +12,12 @@ Team: **Siddhi Sandip Kakani**, **Bernice Mercy Sharon Malaiarasu**.
 
 ![tests](https://github.com/siddhi1703/pipelinemedic/actions/workflows/tests.yml/badge.svg)
 
+![A replayed payments batch doubles the payment total; PipelineMedic skips the exact replay and the verifier confirms all seven checks](docs/screenshots/2-repair.jpg)
+
+*A replayed payments batch doubles the reported total without any error.
+PipelineMedic skips the exact replay on a copy, and the independent verifier
+confirms all seven checks before the repair is accepted.*
+
 ## Quick start (offline, about 2 minutes)
 
 ```bash
@@ -48,6 +54,10 @@ No API key is needed for this: only the `live-*`, `candidate-experiment` and
   embedded.
 
 The UI calls the same functions as the CLI and never edits `data/`.
+
+| Inject a fault: see what broke and the wrong report | Results: documented rules vs. inference on undocumented faults |
+|---|---|
+| ![Live repair demo after injecting a replayed batch](docs/screenshots/1-fault.jpg) | ![Results tab showing the under-specified contract suite](docs/screenshots/3-results.jpg) |
 
 ---
 
@@ -220,6 +230,7 @@ ingestion ledger). Fault choices: `rename`, `date`, `replay`, `combined`,
 | `tests/test_dashboard.py` | 2 tests for dashboard rendering and script escaping. |
 | `tests/test_completion.py` | 21 tests: splits, under‑specified faults and amendment checks, retry/fallback, live‑eval resume and budget, alerts. |
 | `make_report.py` | Renders the progress PDF from `artifacts/*.json`. |
+| `docs/screenshots/` | Screenshots of the web UI used in this README. |
 | `app.py` | Streamlit web UI: live repair demo, results and the embedded dashboard (`tests/ui_smoke.py` checks it headlessly). |
 | `make_final_report.py` | Renders the 3‑page final PDF from `artifacts/*.json`. |
 
