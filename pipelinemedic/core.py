@@ -1,7 +1,9 @@
 """Execution never reads evaluation answers. Verification uses only source evidence."""
 from __future__ import annotations
 import copy
+import itertools
 import json
+import re
 from collections import Counter
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
@@ -9,7 +11,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter
 import duckdb
-from .data import DATE_COLUMNS, ISO, KEYS, fingerprint, write_csv
+from .data import DATE_COLUMNS, ISO, KEYS, TYPES, fingerprint, write_csv
 
 class PipelineError(ValueError):
     pass
@@ -21,31 +23,151 @@ def _strict_date(value, fmt):
     # strptime accepts some non-padded input. ISO canonicalization is intentional.
     return parsed.strftime(ISO)
 
-def fixed_plan(bundle):
-    """A strong deterministic baseline with the same documented evidence as the AI."""
-    ops = []
-    for t, contract in bundle["contracts"].items():
-        present = {c for b in bundle["batches"] if b["table"] == t for r in b["rows"][:1] for c in r}
-        for source, target in contract["aliases"].items():
-            if source in present and target not in present:
-                ops.append({"op": "rename_column", "table": t, "source": source, "target": target})
-        for col, fmt in contract["date_formats"].items():
-            if fmt is None:
-                return {"operations": [], "human_review": True, "reason": f"No trusted format for {col}"}
-            if fmt != ISO:
-                ops.append({"op": "parse_date", "table": t, "column": col, "format": fmt})
-    seen = {}
+# Candidate source formats the inference baseline and the verifier both consider
+# when a contract's documented format is missing or stale. Day/month orderings
+# are all included on purpose, so ambiguity is detected rather than guessed away.
+DATE_CANDIDATES = [f"{d}{t}" for sep in ["-", "/", "."]
+                   for d in [f"%Y{sep}%m{sep}%d", f"%d{sep}%m{sep}%Y", f"%m{sep}%d{sep}%Y"]
+                   for t in [" %H:%M:%S", "T%H:%M:%S"]]
+
+_TYPE_PATTERNS = {"integer": re.compile(r"-?\d+"), "decimal": re.compile(r"-?\d+(\.\d+)?"),
+                  "timestamp": re.compile(r"[\dT:/.\- ]*\d[\dT:/.\- ]*")}
+
+def type_ok(kind, value):
+    if kind == "text":
+        return True
+    if kind == "timestamp" and value == "":
+        return True
+    return bool(_TYPE_PATTERNS[kind].fullmatch(value or ""))
+
+def _table_rows(bundle, table):
+    return [r for b in bundle["batches"] if b["table"] == table for r in b["rows"]]
+
+def _present_columns(bundle, table):
+    return list(dict.fromkeys(c for b in bundle["batches"] if b["table"] == table for r in b["rows"][:1] for c in r))
+
+def _source_of(row, col, aliases):
+    if col in row:
+        return col
+    hits = [a for a, target in aliases.items() if target == col and a in row]
+    return hits[0] if len(hits) == 1 else None
+
+def _column_values(bundle, table, col, aliases):
+    values = []
+    for r in _table_rows(bundle, table):
+        src = _source_of(r, col, aliases)
+        if src is None:
+            return None
+        values.append(r[src])
+    return values
+
+def _parses(values, fmt):
+    try:
+        return tuple(datetime.strptime(v, fmt).strftime(ISO) if v else "" for v in values)
+    except ValueError:
+        return None
+
+def date_interpretations(values):
+    """Map each distinct reading of the values to the candidate formats giving it."""
+    readings = {}
+    for fmt in DATE_CANDIDATES:
+        parsed = _parses(values, fmt)
+        if parsed is not None:
+            readings.setdefault(parsed, []).append(fmt)
+    return list(readings.values())
+
+def unmapped_and_missing(bundle, table, aliases):
+    """Columns present but not in the contract, and contract columns with no source."""
+    contract = bundle["contracts"][table]
+    present = _present_columns(bundle, table)
+    mapped = {a for a, target in aliases.items() if a in present and target not in present}
+    unmapped = [c for c in present if c not in contract["columns"] and c not in mapped]
+    rows0 = {c: None for c in present}
+    missing = [c for c in contract["columns"] if _source_of(rows0, c, aliases) is None]
+    return unmapped, missing
+
+def consistent_mappings(bundle, table, unmapped, missing):
+    """Every injective mapping missing -> unmapped whose values all fit the documented types."""
+    rows = _table_rows(bundle, table)
+    fits = {(u, m): all(type_ok(TYPES.get(table, {}).get(m, "text"), r.get(u, "")) for r in rows)
+            for u in unmapped for m in missing}
+    return [dict(zip(missing, perm)) for perm in itertools.permutations(unmapped, len(missing))
+            if all(fits[(u, m)] for m, u in zip(missing, perm))]
+
+def _replay_ops(bundle):
+    seen, replay = {}, False
     for b in bundle["batches"]:
         key = (b["table"], b["batch_id"])
         digest = fingerprint(b["rows"])
         if key in seen:
             if seen[key] != digest:
-                return {"operations": [], "human_review": True, "reason": "Same batch ID has conflicting payloads"}
-            ops.append({"op": "skip_replayed_batches"})
+                return None, "Same batch ID has conflicting payloads"
+            replay = True
         seen[key] = digest
-    if sum(op["op"] == "skip_replayed_batches" for op in ops) > 1:
-        ops = [op for op in ops if op["op"] != "skip_replayed_batches"] + [{"op": "skip_replayed_batches"}]
-    return {"operations": ops, "human_review": False, "reason": "Follow documented aliases, formats, and batch identities"}
+    return ([{"op": "skip_replayed_batches"}] if replay else []), None
+
+def _review(reason):
+    return {"operations": [], "human_review": True, "reason": reason}
+
+def fixed_plan(bundle):
+    """A strong deterministic baseline with the same documented evidence as the AI."""
+    ops = []
+    for t, contract in bundle["contracts"].items():
+        present = set(_present_columns(bundle, t))
+        for source, target in contract["aliases"].items():
+            if source in present and target not in present:
+                ops.append({"op": "rename_column", "table": t, "source": source, "target": target})
+        for col, fmt in contract["date_formats"].items():
+            if fmt is None:
+                return _review(f"No trusted format for {col}")
+            if fmt != ISO:
+                ops.append({"op": "parse_date", "table": t, "column": col, "format": fmt})
+    replay, conflict = _replay_ops(bundle)
+    if conflict:
+        return _review(conflict)
+    return {"operations": ops + replay, "human_review": False, "reason": "Follow documented aliases, formats, and batch identities"}
+
+def infer_plan(bundle):
+    """Deterministic inference baseline for under-specified contracts.
+
+    Uses documented aliases and formats first. Where the contract is silent or
+    stale it infers only what the data determines uniquely: a column mapping
+    that is the single type-consistent pairing, and a date format that is the
+    single reading of every value among DATE_CANDIDATES. Anything else is
+    escalated. It never uses column names to guess meaning.
+    """
+    ops = []
+    for t, contract in bundle["contracts"].items():
+        aliases = dict(contract["aliases"])
+        present = set(_present_columns(bundle, t))
+        for source, target in contract["aliases"].items():
+            if source in present and target not in present:
+                ops.append({"op": "rename_column", "table": t, "source": source, "target": target})
+        unmapped, missing = unmapped_and_missing(bundle, t, aliases)
+        if missing:
+            options = consistent_mappings(bundle, t, unmapped, missing)
+            if len(options) != 1:
+                return _review(f"{t}: {len(options)} type-consistent mappings for {missing}; names alone cannot decide")
+            for target, source in options[0].items():
+                ops.append({"op": "rename_column", "table": t, "source": source, "target": target})
+                aliases[source] = target
+        for col, fmt in contract["date_formats"].items():
+            values = _column_values(bundle, t, col, aliases)
+            if values is None:
+                return _review(f"{t}.{col} has no source column")
+            if fmt is not None and _parses(values, fmt) is not None:
+                chosen = fmt
+            else:
+                readings = date_interpretations(values)
+                if len(readings) != 1:
+                    return _review(f"{t}.{col}: {len(readings)} readings of the dates fit the data")
+                chosen = ISO if ISO in readings[0] else readings[0][0]
+            if chosen != ISO:
+                ops.append({"op": "parse_date", "table": t, "column": col, "format": chosen})
+    replay, conflict = _replay_ops(bundle)
+    if conflict:
+        return _review(conflict)
+    return {"operations": ops + replay, "human_review": False, "reason": "Documented contract, plus mappings and formats the data determines uniquely"}
 
 def validate_plan(plan):
     if not isinstance(plan, dict) or not isinstance(plan.get("operations"), list) or type(plan.get("human_review")) is not bool:
@@ -115,7 +237,7 @@ def execute(bundle, plan, db_path=None):
                 except InvalidOperation as e:
                     raise PipelineError(f"Invalid number in {t}.{c}") from e
     metrics = make_reports(tables, db_path)
-    return {"status": "candidate", "tables": tables, "metrics": metrics, "ledger": ledger, "seconds": perf_counter()-started}
+    return {"status": "candidate", "tables": tables, "metrics": metrics, "ledger": ledger, "plan": copy.deepcopy(plan), "seconds": perf_counter()-started}
 
 def make_reports(tables, db_path=None):
     if db_path:
@@ -176,6 +298,66 @@ def _evidence_rows(bundle):
             expected[t].append(projected)
     return expected, None
 
+def amend_contracts(bundle, plan):
+    """Test the contract amendments a plan implies against source evidence alone.
+
+    A plan may rename a column the contract never documented, or parse a date
+    with a format other than the documented one (only when the documented one
+    demonstrably fails on the data). Each such claim is checked here without
+    gold: renamed values must fit the target's documented type, a new format
+    must read every value, and the evidence must determine the claim uniquely.
+    Returns (amended bundle, amendments, failures, review_reason).
+    """
+    contracts = copy.deepcopy(bundle["contracts"])
+    amendments, failures, review = [], [], None
+    ops = (plan or {}).get("operations", [])
+    renamed = {}
+    for op in ops:
+        if op.get("op") != "rename_column":
+            continue
+        t, src, dst = op["table"], op.get("source"), op.get("target")
+        c = contracts[t]
+        if c["aliases"].get(src) == dst:
+            continue
+        if dst not in c["columns"] or src in c["columns"] or src in c["aliases"]:
+            failures.append(f"{t}: rename {src}->{dst} conflicts with the contract")
+            continue
+        c["aliases"][src] = dst
+        renamed.setdefault(t, {})[dst] = src
+        amendments.append({"kind": "alias", "table": t, "source": src, "target": dst})
+    for t, claimed in renamed.items():
+        documented = bundle["contracts"][t]["aliases"]
+        unmapped, missing = unmapped_and_missing(bundle, t, documented)
+        options = consistent_mappings(bundle, t, unmapped, missing)
+        relevant = [o for o in options if all(o.get(m) == u for m, u in claimed.items())]
+        if not relevant:
+            failures.append(f"{t}: values of {sorted(claimed.values())} do not fit the documented types of {sorted(claimed)}")
+        elif len(options) > 1:
+            review = review or f"{t}: {len(options)} type-consistent mappings fit the data; the proposed {claimed} cannot be confirmed from evidence"
+    for op in ops:
+        if op.get("op") != "parse_date":
+            continue
+        t, col, fmt = op["table"], op["column"], op.get("format")
+        c = contracts[t]
+        documented = c["date_formats"].get(col)
+        if documented == fmt or documented is None:
+            continue  # documented, or untrusted: _evidence_rows escalates the latter
+        values = _column_values(bundle, t, col, c["aliases"])
+        if values is None:
+            continue  # the coverage check reports the missing source
+        if _parses(values, documented) is not None:
+            failures.append(f"{t}.{col}: data matches the documented format; reinterpreting it with {fmt} is not allowed")
+            continue
+        if _parses(values, fmt) is None:
+            failures.append(f"{t}.{col}: proposed format {fmt} does not read every value")
+            continue
+        readings = date_interpretations(values)
+        if len(readings) > 1:
+            review = review or f"{t}.{col}: {len(readings)} readings of the dates fit the data; {fmt} cannot be confirmed"
+        c["date_formats"][col] = fmt
+        amendments.append({"kind": "date_format", "table": t, "column": col, "documented": documented, "format": fmt})
+    return {**bundle, "contracts": contracts}, amendments, failures, review
+
 def _bag(rows, columns):
     return Counter(tuple(r.get(c, "<MISSING>") for c in columns) for r in rows)
 
@@ -192,9 +374,14 @@ def verify(bundle, outcome, mode="full"):
         return {"decision": "reject" if failures else "accept", "failures": failures}
     if mode != "full":
         raise ValueError("Unknown verification mode")
+    bundle, amendments, amend_failures, review = amend_contracts(bundle, outcome.get("plan"))
+    if amend_failures:
+        return {"decision": "reject", "failures": amend_failures, "amendments": amendments}
+    if review:
+        return {"decision": "human_review", "failures": [review], "amendments": amendments, "suggested_plan": outcome.get("plan")}
     expected, uncertain = _evidence_rows(bundle)
     if uncertain:
-        return {"decision": "human_review", "failures": [uncertain]}
+        return {"decision": "human_review", "failures": [uncertain], "amendments": amendments}
     order_ids = {r["order_id"] for r in tables["orders"]}
     for t, contract in bundle["contracts"].items():
         keys = [tuple(r.get(c) for c in KEYS[t]) for r in tables[t]]
@@ -212,7 +399,8 @@ def verify(bundle, outcome, mode="full"):
     late = sum(r["order_delivered_customer_date"] > r["order_estimated_delivery_date"] for r in eligible)
     if outcome["metrics"]["order_count"] != len(expected["orders"]) or outcome["metrics"]["eligible_delivered_orders"] != len(eligible) or outcome["metrics"]["late_delivered_orders"] != late:
         failures.append("report counts violate source evidence")
-    return {"decision": "reject" if failures else "accept", "failures": failures, "checks": ["schema", "natural_keys", "foreign_keys", "source_coverage_and_values", "replay_exclusion", "report_invariants"]}
+    return {"decision": "reject" if failures else "accept", "failures": failures, "amendments": amendments,
+            "checks": ["contract_amendments", "schema", "natural_keys", "foreign_keys", "source_coverage_and_values", "replay_exclusion", "report_invariants"]}
 
 def attempt(bundle, plan, checker=True, mode="full", db_path=None):
     start = perf_counter()
