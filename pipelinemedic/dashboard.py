@@ -1,8 +1,12 @@
-"""Static monitoring dashboard built from the JSON artifacts.
+"""Monitoring dashboard built from the JSON artifacts and the runtime event log.
 
 Read-only reporting: it never runs repairs and is never an input to the agent or
-the verifier. The output is one self-contained HTML file with the data embedded,
-so it opens from disk with no server or network access.
+the verifier. ``build`` writes one self-contained HTML file with the data
+embedded, so it opens from disk with no server or network access. ``serve``
+rebuilds the page on every request and has the browser reload it, so it shows
+new evaluation results and controller events while they are written (live
+monitoring). Alerts use only runtime signals (escalations, agent errors,
+latency, spend), never gold answers.
 """
 from __future__ import annotations
 import json
@@ -17,7 +21,50 @@ SOURCES = {
     "live": "claude_pilot_results.json",
     "candidates": "candidate_experiment.json",
     "demo": "demo.json",
+    "under": "underspecified_results.json",
+    "live_eval": "live_eval_results.json",
+    "repair": "repair.json",
 }
+
+# Alert thresholds over the most recent WINDOW finished incidents.
+WINDOW = 50
+THRESHOLDS = {"escalation_rate": 0.40, "agent_error_rate": 0.20, "p95_latency_seconds": 60.0, "spend_usd": 5.0}
+
+
+def read_events(artifacts, limit=1000):
+    path = Path(artifacts) / "events.jsonl"
+    if not path.exists():
+        return []
+    events = []
+    for line in path.read_text(encoding="utf-8").splitlines()[-limit:]:
+        try:
+            events.append(json.loads(line))
+        except ValueError:
+            continue  # a partially written last line is skipped, not fatal
+    return events
+
+
+def alerts(events):
+    """Runtime health checks; each alert names the signal, its value and the limit."""
+    finals = [e for e in events if e.get("stage") == "final"][-WINDOW:]
+    agent = [e for e in events if e.get("stage") == "agent"][-WINDOW:]
+    out = []
+
+    def check(name, value, label):
+        limit = THRESHOLDS[name]
+        if value is not None and value > limit:
+            out.append({"signal": name, "value": value, "limit": limit, "message": label})
+
+    if finals:
+        check("escalation_rate", sum(e["decision"] != "accept" for e in finals) / len(finals),
+              "Many incidents are going to human review")
+        lat = sorted(e.get("seconds") or 0 for e in finals)
+        check("p95_latency_seconds", lat[min(len(lat) - 1, int(0.95 * len(lat)))], "Incidents are slow to resolve")
+    if agent:
+        check("agent_error_rate", sum(e["decision"] == "error" for e in agent) / len(agent),
+              "Agent calls are failing; fallbacks are carrying the load")
+    check("spend_usd", sum(e.get("cost_usd") or 0 for e in events if e.get("stage") == "agent"), "Agent spend is over budget")
+    return out
 
 
 def collect(artifacts):
@@ -29,16 +76,55 @@ def collect(artifacts):
             data[key] = json.loads(path.read_text()) if path.exists() else None
         except ValueError:
             data[key] = None
-    data["generated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    data["events"] = read_events(artifacts)
+    data["alerts"] = alerts(data["events"])
+    data["thresholds"] = THRESHOLDS
+    data["generated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
     return data
+
+
+def render(artifacts="artifacts", refresh=None):
+    payload = json.dumps(collect(artifacts), default=str).replace("</", "<\\/")
+    head = f'<meta http-equiv="refresh" content="{int(refresh)}">' if refresh else ""
+    return TEMPLATE.replace("__REFRESH__", head).replace("__DATA__", payload)
 
 
 def build(artifacts="artifacts", output=None):
     output = Path(output) if output else Path(artifacts) / "dashboard.html"
-    payload = json.dumps(collect(artifacts)).replace("</", "<\\/")
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(TEMPLATE.replace("__DATA__", payload), encoding="utf-8")
+    output.write_text(render(artifacts), encoding="utf-8")
     return output
+
+
+def serve(artifacts="artifacts", port=8765, refresh=5):
+    """Serve the live dashboard on localhost only; every request re-reads artifacts."""
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path.split("?")[0] == "/alerts.json":
+                body, kind = json.dumps(alerts(read_events(artifacts))).encode(), "application/json"
+            elif self.path.split("?")[0] in {"/", "/index.html"}:
+                body, kind = render(artifacts, refresh).encode(), "text/html; charset=utf-8"
+            else:
+                self.send_error(404); return
+            self.send_response(200)
+            self.send_header("Content-Type", kind)
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *a):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    print(f"Monitoring http://127.0.0.1:{port}/ (refresh every {refresh}s; Ctrl-C to stop)", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
 
 
 TEMPLATE = r"""<!doctype html>
@@ -46,6 +132,7 @@ TEMPLATE = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+__REFRESH__
 <title>PipelineMedic Monitor</title>
 <style>
 :root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--muted:#6b6b66;--line:#e4e3de;
@@ -79,6 +166,8 @@ th{color:var(--muted);font-weight:500;font-size:12px}
 select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font:inherit}
 code{font-size:12px}
 .small{font-size:12px;color:var(--muted)}
+.alert{border:1px solid var(--bad);background:var(--bad-bg);color:var(--bad);border-radius:10px;padding:10px 14px;margin-bottom:12px}
+.allclear{border:1px solid var(--line);background:var(--ok-bg);color:var(--ok);border-radius:10px;padding:8px 14px;margin-bottom:12px;font-size:13px}
 </style>
 </head>
 <body>
@@ -87,6 +176,7 @@ code{font-size:12px}
   <div><h1>PipelineMedic Monitor</h1><div class="sub">Repair decisions, review queue and verifier health from <code>artifacts/</code></div></div>
   <div class="sub" id="gen"></div>
 </header>
+<div id="alerts"></div>
 <div class="grid kpis" id="kpis"></div>
 <section class="card"><h2>Scorecard</h2><div class="scroll" id="score"></div></section>
 <section class="grid two">
@@ -97,6 +187,9 @@ code{font-size:12px}
   <div class="card"><h2>Live agent</h2><div class="scroll" id="live"></div></div>
   <div class="card"><h2>1-vs-N candidates</h2><div class="scroll" id="cands"></div></div>
 </section>
+<section class="card"><h2>Under-specified contracts</h2><div class="scroll" id="under"></div></section>
+<section class="card"><h2>Scaled live evaluation</h2><div class="scroll" id="liveeval"></div></section>
+<section class="card"><h2>Controller events (retry &amp; fallback)</h2><div class="scroll tall" id="events"></div></section>
 <section class="card"><h2>Verifier negative controls</h2><div class="scroll" id="checker"></div></section>
 <section class="card"><h2>All decisions</h2>
   <div class="filters" id="filters"></div><div class="scroll tall" id="decisions"></div></section>
@@ -121,8 +214,11 @@ $('gen').textContent = 'Generated ' + D.generated_at;
 (() => {
   const m = D.baseline?.metrics, v = D.baseline?.verdict?.decision;
   const live = (D.live?.cases || []).reduce((s, c) => s + (c.estimated_cost_usd || 0), 0)
-    + (D.candidates?.results || []).reduce((s, r) => s + (r.total_cost_usd || 0), 0);
-  const wrong = ['pilot', 'heldout'].reduce((s, k) => s + (D[k]?.summary?.fixed_rules_with_verifier?.incorrect_acceptances || 0), 0);
+    + (D.candidates?.results || []).reduce((s, r) => s + (r.total_cost_usd || 0), 0) + (D.live_eval?.spent_usd || 0);
+  const wrong = ['pilot', 'heldout'].reduce((s, k) => s + (D[k]?.summary?.fixed_rules_with_verifier?.incorrect_acceptances || 0), 0)
+    + (D.under?.summary?.inferring_rules_with_verifier?.incorrect_acceptances || 0)
+    + (D.live_eval?.summary?.all?.agent_with_verifier?.incorrect_acceptances || 0)
+    + (D.live_eval?.summary?.all?.controller?.incorrect_acceptances || 0);
   const k = [
     ['Orders', m ? m.order_count.toLocaleString() : '—'],
     ['Payment total', m ? money(m.payment_total) : '—'],
@@ -240,6 +336,51 @@ $('gen').textContent = 'Generated ' + D.generated_at;
   };
   document.querySelectorAll('#filters select').forEach(s => s.addEventListener('change', render));
   render();
+})();
+
+// Alerts
+(() => {
+  const a = D.alerts || [];
+  const fmt = (s, v) => s.endsWith('rate') ? (v * 100).toFixed(0) + '%' : s.endsWith('usd') ? usd(v) : v.toFixed(1) + 's';
+  if (!(D.events || []).length) { $('alerts').innerHTML = ''; return; }
+  $('alerts').innerHTML = a.length
+    ? a.map(x => `<div class="alert"><b>${esc(x.message)}</b> · ${esc(x.signal)} ${fmt(x.signal, x.value)} (limit ${fmt(x.signal, x.limit)})</div>`).join('')
+    : `<div class="allclear">All runtime signals within limits over the last ${(D.events || []).filter(e => e.stage === 'final').length} incidents.</div>`;
+})();
+
+// Under-specified
+(() => {
+  const u = D.under;
+  if (!u) { $('under').innerHTML = missing('underspecified'); return; }
+  const names = {unrepaired: 'Unrepaired', fixed_rules_with_verifier: 'Documented rules + verifier', inferring_rules: 'Inference rules', inferring_rules_with_verifier: 'Inference rules + verifier'};
+  const rows = Object.entries(u.summary).map(([m, x]) => [names[m] || esc(m), pct(x.correct_recoveries, x.repairable_cases), pct(x.appropriate_reviews, x.review_cases),
+    x.incorrect_acceptances ? `<b style="color:var(--bad)">${x.incorrect_acceptances}</b>` : '0']);
+  $('under').innerHTML = `<p class="small">Faults the contract does not document; ${esc(u.data_split?.split || '')} split (${u.data_split?.orders ?? '?'} orders). Expected handling: ${Object.entries(u.expected_handling).map(([f, e]) => `${esc(f)} → ${esc(e)}`).join(', ')}.</p>` +
+    table(['Method', 'Correct recoveries', 'Appropriate reviews', 'Wrong acceptances'], rows);
+})();
+
+// Scaled live evaluation
+(() => {
+  const L = D.live_eval;
+  if (!L) { $('liveeval').innerHTML = missing('live-eval'); return; }
+  const names = {agent_alone: 'Agent alone', agent_with_verifier: 'Agent + verifier', controller: 'Agent + retry/fallback', inferring_rules_with_verifier: 'Inference rules + verifier', fixed_rules_with_verifier: 'Documented rules + verifier'};
+  const rows = [];
+  for (const [suite, s] of Object.entries(L.summary || {})) for (const [m, x] of Object.entries(s))
+    rows.push([esc(suite), names[m] || esc(m), pct(x.correct_recoveries, x.repairable_cases), pct(x.appropriate_reviews, x.review_cases),
+      x.incorrect_acceptances ? `<b style="color:var(--bad)">${x.incorrect_acceptances}</b>` : '0']);
+  const errs = (L.cases || []).filter(c => c.error).length;
+  $('liveeval').innerHTML = `<p class="small">${(L.cases || []).length} live cases · spent ${usd(L.spent_usd)} of ${usd(L.max_usd)} · ${errs} failed calls${L.stopped ? ' · ' + esc(L.stopped) : ''} · escalated plans that would have been right: ${pct(L.suggestions?.plan_would_have_been_correct || 0, L.suggestions?.escalated_with_plan || 0)}</p>` +
+    table(['Suite', 'Method', 'Correct recoveries', 'Appropriate reviews', 'Wrong acceptances'], rows);
+})();
+
+// Controller events
+(() => {
+  const ev = (D.events || []).slice(-200).reverse();
+  if (!ev.length) { $('events').innerHTML = `<p class="empty">No events yet: <code>./run_local.sh repair --fault undoc_combined --offline</code> or <code>live-eval</code>, then <code>./run_local.sh monitor</code>.</p>`; return; }
+  $('events').innerHTML = `<p class="small">Newest first; ${(D.events || []).length} events in <code>artifacts/events.jsonl</code>.</p>` +
+    table(['Time', 'Case', 'Stage', 'Decision', 'Detail', 'Latency', 'Cost'], ev.map(e => [
+      esc(e.ts), esc(e.case), esc(e.stage) + (e.source ? ' · ' + esc(e.source) : ''), pill(e.decision), `<span class="small">${esc(e.detail || '')}</span>`,
+      e.seconds != null ? Number(e.seconds).toFixed(1) + 's' : '—', usd(e.cost_usd)]));
 })();
 </script>
 </body>
