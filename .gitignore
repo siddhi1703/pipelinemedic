@@ -2,7 +2,8 @@
 .venv/
 __pycache__/
 *.pyc
-data/
+data/*
+!data/olist_5000/
 artifacts/
 PipelineMedic_Proposal.pdf
 PipelineMedic_Progress_Report_2.pdf
