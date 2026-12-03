@@ -106,10 +106,18 @@ class Architecture(Flowable):
     """Vector end-to-end diagram. Implemented components are solid/filled;
     remaining work is drawn with a dashed outline and labelled 'planned'."""
 
-    def __init__(self, width, height=3.42 * inch):
+    # Row 4 boxes; a final report passes its own (title, subtitle) pairs to mark them done.
+    PLANNED = [("Under-specified\ncontracts", "planned"), ("Separate gold\ndata split", "planned"),
+               ("Scaled live\nevaluation", "planned"), ("Retry / fallback\n+ live monitoring", "planned")]
+
+    def __init__(self, width, height=3.42 * inch, row4=None, subs=None):
         super().__init__()
         self.width = width
         self.height = height
+        self.row4 = row4
+        # Subtitles a later report may update; defaults are the progress-report text.
+        self.subs = {"controller": "fixed rules (baseline)", "verifier": "6 source-evidence checks",
+                     "monitor": "NEW: artifacts -> HTML", **(subs or {})}
 
     def _box(self, c, x, y, w, h, title, sub=None, done=True, fill=FILL):
         c.setLineWidth(1.1 if done else 1.0)
@@ -163,7 +171,7 @@ class Architecture(Flowable):
         self._box(c, xs[2], top, bw, bh, "DuckDB storage",
                   "aggregate-then-join reports")
         self._box(c, xs[3], top, bw, bh, "Repair\ncontroller",
-                  "fixed rules (baseline)")
+                  self.subs["controller"])
         for i in range(3):
             self._arrow(c, xs[i] + bw, top + bh / 2, xs[i + 1], top + bh / 2)
 
@@ -173,7 +181,7 @@ class Architecture(Flowable):
         self._box(c, xs[1], mid, bw, bh, "Bounded execution",
                   "deep-copy sandbox")
         self._box(c, xs[2], mid, bw, bh, "Independent\nverifier",
-                  "6 source-evidence checks", fill=FILL2)
+                  self.subs["verifier"], fill=FILL2)
         self._box(c, xs[3], mid, bw, bh, "Accepted outputs",
                   "promoted .duckdb + report")
         # controller feeds plan down into execution; claude also feeds execution
@@ -189,16 +197,14 @@ class Architecture(Flowable):
         self._box(c, xs[1], bot, bw, bh, "Checker\nchallenges",
                   "hand-built neg. controls", fill=FILL2)
         self._box(c, xs[2], bot, bw, bh, "Held-out\nbenchmark", "24 unseen scenarios", fill=FILL2)
-        self._box(c, xs[3], bot, bw, bh, "Monitoring\ndashboard", "NEW: artifacts -> HTML", fill=FILL2)
+        self._box(c, xs[3], bot, bw, bh, "Monitoring\ndashboard", self.subs["monitor"], fill=FILL2)
         self._arrow(c, xs[2] + bw / 2, mid, xs[0] + bw / 2, bot + bh)  # verifier->eval
         for i in range(3):
             self._arrow(c, xs[i] + bw, bot + bh / 2, xs[i + 1], bot + bh / 2)
 
         # Row 4: remaining work
-        self._box(c, xs[0], nxt, bw, bh, "Under-specified\ncontracts", "planned", done=False)
-        self._box(c, xs[1], nxt, bw, bh, "Separate gold\ndata split", "planned", done=False)
-        self._box(c, xs[2], nxt, bw, bh, "Scaled live\nevaluation", "planned", done=False)
-        self._box(c, xs[3], nxt, bw, bh, "Retry / fallback\n+ live monitoring", "planned", done=False)
+        for i, (title, sub) in enumerate(self.row4 or self.PLANNED):
+            self._box(c, xs[i], nxt, bw, bh, title, sub, done=self.row4 is not None)
 
         # legend
         c.setDash()
@@ -209,13 +215,14 @@ class Architecture(Flowable):
         c.roundRect(0, 0, 10, 7, 1.5, stroke=1, fill=1)
         c.setFillColor(MUTED)
         c.drawString(14, 1.2, "implemented & tested")
-        c.setStrokeColor(WARN)
-        c.setFillColor(colors.white)
-        c.setDash(2.4, 2)
-        c.roundRect(1.5 * inch, 0, 10, 7, 1.5, stroke=1, fill=1)
-        c.setDash()
-        c.setFillColor(MUTED)
-        c.drawString(1.5 * inch + 14, 1.2, "planned / remaining work")
+        if self.row4 is None:
+            c.setStrokeColor(WARN)
+            c.setFillColor(colors.white)
+            c.setDash(2.4, 2)
+            c.roundRect(1.5 * inch, 0, 10, 7, 1.5, stroke=1, fill=1)
+            c.setDash()
+            c.setFillColor(MUTED)
+            c.drawString(1.5 * inch + 14, 1.2, "planned / remaining work")
         c.setFillColor(FILL2)
         c.setStrokeColor(GOOD)
         c.roundRect(3.1 * inch, 0, 10, 7, 1.5, stroke=1, fill=1)
@@ -239,7 +246,7 @@ def kpi_table(baseline, prov):
          Paragraph(f"{m['late_delivered_orders']}/{m['eligible_delivered_orders']} delivered w/ valid dates", CELL)],
         [Paragraph("Verifier decision", CELL),
          Paragraph(baseline["verdict"]["decision"], CELLB),
-         Paragraph("all 6 source-evidence checks pass", CELL)],
+         Paragraph(f"all {len(baseline['verdict'].get('checks', [None] * 6))} source-evidence checks pass", CELL)],
     ]
     t = Table(rows, colWidths=[1.5 * inch, 1.35 * inch, 3.85 * inch])
     t.setStyle(TableStyle([
