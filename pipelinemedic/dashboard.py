@@ -151,7 +151,7 @@ header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;
 .kpi .v{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}.kpi .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
 section{margin-top:12px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:7px 8px;overflow-wrap:anywhere;border-bottom:1px solid var(--line);vertical-align:top}
+th,td{text-align:left;padding:7px 8px;overflow-wrap:break-word;word-break:normal;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--muted);font-weight:500;font-size:12px}
 .scroll{overflow-x:auto}.tall{max-height:420px;overflow:auto}
 .pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:500;white-space:nowrap}
