@@ -5,12 +5,11 @@ cd "$PROJECT_ROOT"
 # Make the bundled DuckDB (if present) importable without installation.
 export PYTHONPATH="$PROJECT_ROOT/.deps${PYTHONPATH:+:$PYTHONPATH}"
 
-CODEX_PY="/Users/siddhisandipkakani/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3"
-
-# Pick the first interpreter that can actually import duckdb (either the bundled
-# .deps copy via PYTHONPATH, or one where the user ran 'pip install duckdb').
+# Pick the first interpreter that can import duckdb: $PIPELINEMEDIC_PYTHON, the
+# project's .venv, or a python3 on PATH (the bundled .deps copy, if present, is on
+# PYTHONPATH).
 RUNTIME_PYTHON=""
-for cand in "${PIPELINEMEDIC_PYTHON:-}" "$CODEX_PY" python3.12 python3 python3.11; do
+for cand in "${PIPELINEMEDIC_PYTHON:-}" "$PROJECT_ROOT/.venv/bin/python" python3.12 python3 python3.11; do
     [ -n "$cand" ] || continue
     if command -v "$cand" >/dev/null 2>&1 || [ -x "$cand" ]; then
         if "$cand" -c "import duckdb" >/dev/null 2>&1; then
@@ -22,8 +21,7 @@ done
 
 if [ -z "$RUNTIME_PYTHON" ]; then
     echo "run_local.sh: no Python with duckdb found." >&2
-    echo "  Fix: 'pip install -r requirements.txt' and set PIPELINEMEDIC_PYTHON," >&2
-    echo "  or point PIPELINEMEDIC_PYTHON at a CPython 3.12 (to reuse .deps/)." >&2
+    echo "  Fix: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt" >&2
     RUNTIME_PYTHON="${PIPELINEMEDIC_PYTHON:-python3}"
 fi
 
