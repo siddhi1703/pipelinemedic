@@ -86,7 +86,7 @@ def pct(value):
 
 
 def metric_row(metrics, reference=None):
-    cols = st.columns(4)
+    cols = st.columns([1, 1.9, 1.1, 1.2])
     rows = [("Orders", "order_count", str), ("Payment total", "payment_total", money),
             ("Late deliveries", "late_delivered_orders", str), ("Late delivery rate", "late_delivery_rate", pct)]
     for col, (label, key, fmt) in zip(cols, rows):
@@ -293,6 +293,8 @@ def load(name):
 
 LABELS = {"unrepaired": "No repair", "fixed_rules": "Documented rules", "fixed_rules_with_verifier": "Documented rules + verifier",
           "inferring_rules": "Inference rules", "inferring_rules_with_verifier": "Inference rules + verifier"}
+SHORT = {"unrepaired": "No repair", "fixed_rules": "Rules", "fixed_rules_with_verifier": "Rules + verifier",
+         "inferring_rules": "Inference", "inferring_rules_with_verifier": "Inference + verifier"}
 
 with results_tab:
     st.header("Offline evaluation results")
@@ -320,8 +322,8 @@ with results_tab:
                  "Wrong acceptances": s["incorrect_acceptances"],
                  "Mean seconds": round(s["mean_runtime_seconds"], 3)} for k, s in data["summary"].items()]
         st.dataframe(rows, hide_index=True, width="stretch")
-        st.bar_chart({LABELS.get(k, k): s["correct_recoveries"] / max(s["repairable_cases"], 1) for k, s in data["summary"].items()},
-                     horizontal=True, height=200, x_label="Share of repairable cases recovered")
+        st.bar_chart({SHORT.get(k, k): s["correct_recoveries"] / max(s["repairable_cases"], 1) for k, s in data["summary"].items()},
+                     horizontal=True, height=200, x_label="", y_label="Share of repairable cases recovered")
 
     controls = load("checker_challenges.json")
     if controls:
