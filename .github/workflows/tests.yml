@@ -2,6 +2,7 @@ name: tests
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 jobs:
@@ -27,3 +28,7 @@ jobs:
           ./run_local.sh demo --fault replay
           ./run_local.sh checker-tests
           ./run_local.sh dashboard
+      - name: Web UI smoke test
+        run: |
+          .venv/bin/pip install -r requirements-ui.txt
+          .venv/bin/python tests/ui_smoke.py
