@@ -8,6 +8,15 @@ from pipelinemedic.evaluate import run_live_eval
 from test_completion import rich_fixture
 
 class BudgetTests(unittest.TestCase):
+    def test_authentication_failure_has_no_inference_cost(self):
+        from pipelinemedic.agent import ModelCallError
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger=RequestBudget(Path(tmp)/'b.json',.1,.1)
+            def expired(b,**kw):
+                raise ModelCallError('Failed to authenticate',0.0,True)
+            with self.assertRaises(ModelCallError):ledger.call(expired,{},case='auth')
+            self.assertEqual(float(ledger.accounted),0.0)
+            self.assertEqual(ledger.calls[0]['cost_basis'],'preflight')
     def test_reserves_before_call_and_does_not_start_unaffordable_request(self):
         with tempfile.TemporaryDirectory() as tmp:
             calls=[]

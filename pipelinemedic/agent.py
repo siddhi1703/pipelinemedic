@@ -10,6 +10,12 @@ from time import perf_counter
 from .core import PipelineError, type_ok, validate_plan
 from .data import DATE_COLUMNS, ISO, TYPES, fingerprint
 
+class ModelCallError(PipelineError):
+    def __init__(self,message,reported_cost_usd=None,permanent=False):
+        super().__init__(message)
+        self.reported_cost_usd=reported_cost_usd
+        self.permanent=permanent
+
 PLAN_SCHEMA = {
     "type": "object", "additionalProperties": False,
     "properties": {
@@ -119,7 +125,9 @@ def propose(bundle, audit_path=None, timeout=90, budget_usd=0.50, feedback=None)
     except (ValueError, StopIteration) as e:
         raise PipelineError(f"Claude did not return JSON (exit {response.returncode}); no candidate accepted") from e
     if response.returncode or envelope.get("is_error"):
-        raise PipelineError(str(envelope.get("result", "Claude failed; check sign-in and connectivity"))[:300])
+        message=str(envelope.get("result", "Claude failed; check sign-in and connectivity"))[:300]
+        preflight=any(s in message.lower() for s in ["failed to authenticate", "oauth session expired", "not logged in"])
+        raise ModelCallError(message,0.0 if preflight else envelope.get("total_cost_usd"),permanent=preflight)
     plan = envelope.get("structured_output")
     if plan is None:
         try:

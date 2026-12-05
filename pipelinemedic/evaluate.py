@@ -371,6 +371,9 @@ def run_live_eval(bases, output, variants=1, max_usd=2.0, retries=1, proposer=No
             spent = float(budget.accounted)
             log.emit(case=case_id, stage="agent", attempt=1, decision="error", detail=str(e)[:200], seconds=perf_counter() - t0, cost_usd=None)
             write()
+            if getattr(e,"permanent",False):
+                stopped=f"Authentication or configuration blocked: {e}"
+                break
             continue
         plan, audit = first
         runs = {}

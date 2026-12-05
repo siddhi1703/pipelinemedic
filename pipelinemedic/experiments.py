@@ -53,6 +53,11 @@ def run_quality(base, output, variants=2, n=3, max_usd=3.0, call_budget_usd=.10,
                     break
                 except Exception as exc:
                     candidate={"plan":None,"audit":None,"error":str(exc)[:300]}
+                    if getattr(exc,"permanent",False):
+                        pool["blocked_attempts"]=pool.get("blocked_attempts",[])+[candidate]
+                        save_json(pool_path,pool)
+                        stopped=f"Authentication or configuration blocked before model inference: {exc}"
+                        break
                 pool["candidates"].append(candidate)
                 save_json(pool_path,pool)
             pools.append(pool)

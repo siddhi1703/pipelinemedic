@@ -57,6 +57,12 @@ class RequestBudget:
             plan, audit = proposer(bundle, **kwargs)
         except Exception as exc:
             record.update(status="failed", error=str(exc)[:300])
+            reported=getattr(exc,"reported_cost_usd",None)
+            if reported is not None:
+                cost=_money(reported)
+                record.update(reported_cost_usd=float(cost),accounted_usd=float(cost),
+                    cost_basis="preflight" if getattr(exc,"permanent",False) else "reported_error")
+            record["permanent"]=getattr(exc,"permanent",False)
             self.save()
             raise
         reported = audit.get("estimated_cost_usd")

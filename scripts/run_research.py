@@ -20,5 +20,7 @@ full=load_sample('data/olist_5000')
 bases={s:split_bundle(full,s) for s in ['dev','test']}
 quality=run_quality(bases['test'],a.output,variants=a.variants,n=3,max_usd=a.max_usd)
 print('PAIRED STUDY',json.dumps(quality['summary']),flush=True)
+if quality['stopped']:
+    raise SystemExit(quality['stopped'])
 live=run_live_eval(bases,a.output,variants=a.variants,max_usd=a.max_usd,call_budget_usd=.10,retries=1)
 print('LIVE EVALUATION',json.dumps(live['summary']['all']),flush=True)

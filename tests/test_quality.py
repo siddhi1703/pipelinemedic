@@ -9,6 +9,18 @@ from pipelinemedic.underspecified import inject_underspecified
 from test_completion import rich_fixture
 
 class PairedStudyTests(unittest.TestCase):
+    def test_expired_authentication_stops_after_one_request(self):
+        from pipelinemedic.agent import ModelCallError
+        calls=[]
+        def expired(b,**kw):
+            calls.append(1)
+            raise ModelCallError('OAuth session expired',0.0,True)
+        with tempfile.TemporaryDirectory() as tmp:
+            r=run_quality(rich_fixture(),tmp,proposer=expired)
+            self.assertEqual(len(calls),1)
+            self.assertEqual(r['summary'],{})
+            self.assertIn('blocked',r['stopped'])
+
     def test_shared_model_pool_is_drawn_once_and_selection_does_not_use_gold(self):
         base=rich_fixture();b=inject_heldout(base,'replay_orders',0)
         plans=[NOOP,fixed_plan(b),NOOP];calls=[]
