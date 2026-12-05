@@ -11,7 +11,7 @@ APP = str(Path(__file__).resolve().parent.parent / "app.py")
 CASES = [
     ("Pilot", "replay", "Documented rules", "ACCEPTED"),
     ("Pilot", "ambiguous", "Documented rules", "HUMAN REVIEW"),
-    ("Under-specified", "undoc_combined", "Inference rules", "ACCEPTED"),
+    ("Under-specified", "undoc_combined", "Inference rules", "HUMAN REVIEW"),
     ("Under-specified", "undoc_rename_item_pair", "Retry + fallback controller (offline)", "HUMAN REVIEW"),
     ("Held-out", "triple_items", "Retry + fallback controller (offline)", "ACCEPTED"),
 ]

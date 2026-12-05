@@ -5,8 +5,7 @@
 PipelineMedic investigates failures in e‑commerce data pipelines (renamed
 columns, changed date formats, replayed ingestion batches, and combinations of
 these), proposes a *bounded* repair plan, executes it on a sandboxed copy, and
-gates every change behind a separate Python verifier so an automated fix can
-never silently corrupt valid data.
+gates every change behind a separate Python verifier to reduce the risk of silently changing valid data.
 
 Team: **Siddhi Sandip Kakani**, **Bernice Mercy Sharon Malaiarasu**.
 
@@ -266,9 +265,9 @@ runtime agent, controller or verifier).
   evidence determines, and a deterministic search can find those repairs too.
   The agent adds value in the review queue: its plans for evidence‑ambiguous
   cases were right 2/2 times.
-- A unique, type‑consistent mapping is accepted. If a real column were
-  dropped and an unrelated column of the same type appeared, the verifier could
-  accept the mapping. Amendments are recorded in every verdict for audit.
+- Undocumented column mappings require human review, even when only one
+  type-consistent mapping exists. Types do not establish column meaning.
+  Documented source aliases remain eligible for automatic repair.
 - The monitor binds to 127.0.0.1 only, and its alert thresholds are constants in
   `dashboard.py`.
 - Ambiguous dates with no documented source format are escalated to human

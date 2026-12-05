@@ -299,13 +299,14 @@ def _evidence_rows(bundle):
     return expected, None
 
 def amend_contracts(bundle, plan):
-    """Test the contract amendments a plan implies against source evidence alone.
+    """Check a plan's interpretation against trusted source evidence.
 
     A plan may rename a column the contract never documented, or parse a date
     with a format other than the documented one (only when the documented one
     demonstrably fails on the data). Each such claim is checked here without
-    gold: renamed values must fit the target's documented type, a new format
-    must read every value, and the evidence must determine the claim uniquely.
+    gold. Types can disprove a rename but cannot establish its meaning: every
+    undocumented rename requires review, even if there is only one type match.
+    A replacement date format must read every value with a unique reading.
     Returns (amended bundle, amendments, failures, review_reason).
     """
     contracts = copy.deepcopy(bundle["contracts"])
@@ -332,8 +333,10 @@ def amend_contracts(bundle, plan):
         relevant = [o for o in options if all(o.get(m) == u for m, u in claimed.items())]
         if not relevant:
             failures.append(f"{t}: values of {sorted(claimed.values())} do not fit the documented types of {sorted(claimed)}")
-        elif len(options) > 1:
-            review = review or f"{t}: {len(options)} type-consistent mappings fit the data; the proposed {claimed} cannot be confirmed from evidence"
+        else:
+            review = review or (
+                f"{t}: undocumented mapping {claimed} requires trusted source evidence; "
+                f"{len(options)} type-consistent mapping(s) do not establish column meaning")
     for op in ops:
         if op.get("op") != "parse_date":
             continue

@@ -106,6 +106,36 @@ class UnderspecifiedTests(unittest.TestCase):
         self.assertEqual(v["decision"], "reject")
         self.assertIn("do not fit the documented types", v["failures"][0])
 
+    def test_unique_numeric_mapping_is_not_proof_of_meaning(self):
+        b = copy.deepcopy(self.base)
+        original = execute(self.base, NOOP)["metrics"]["payment_total"]
+        for batch in b["batches"]:
+            if batch["table"] == "payments":
+                for row in batch["rows"]:
+                    row.pop("payment_value")
+                    row["unrelated_amount"] = "999.99"
+        guess = plan(op_rename("payments", "unrelated_amount", "payment_value"))
+        unverified = attempt(b, guess, checker=False)
+        self.assertNotEqual(unverified["outcome"]["metrics"]["payment_total"], original)
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "accepted.duckdb"
+            checked = attempt(b, guess, db_path=target)
+            self.assertEqual(checked["verdict"]["decision"], "human_review")
+            self.assertIn("trusted source evidence", checked["verdict"]["failures"][0])
+            self.assertFalse(target.exists())
+
+    def test_even_a_correct_undocumented_rename_needs_review(self):
+        b = inject_underspecified(self.base, "undoc_rename_payments")
+        guess = plan(op_rename("payments", "amount_brl", "payment_value"))
+        checked = attempt(b, guess)
+        self.assertEqual(checked["verdict"]["decision"], "human_review")
+        self.assertEqual(checked["verdict"]["suggested_plan"], guess)
+
+    def test_documented_alias_is_still_accepted(self):
+        b = inject_underspecified(self.base, "undoc_rename_payments")
+        b["contracts"]["payments"]["aliases"]["amount_brl"] = "payment_value"
+        self.assertEqual(attempt(b, fixed_plan(b))["verdict"]["decision"], "accept")
+
     def test_stale_format_amendment_is_accepted_and_recorded(self):
         b = inject_underspecified(self.base, "stale_date_orders", 0)
         run = attempt(b, infer_plan(b))
@@ -160,7 +190,7 @@ class ControllerTests(unittest.TestCase):
         self.base = rich_fixture()
 
     def test_failed_calls_are_retried_then_fallback_is_verified(self):
-        b = inject_underspecified(self.base, "undoc_rename_payments", 0)
+        b = inject_underspecified(self.base, "stale_date_orders", 0)
         calls = []
 
         def broken(bundle, feedback=None):
@@ -177,6 +207,8 @@ class ControllerTests(unittest.TestCase):
 
     def test_rejected_plan_is_retried_with_verifier_feedback(self):
         b = inject_underspecified(self.base, "undoc_rename_typed", 0)
+        b["contracts"]["payments"]["aliases"].update(
+            {"pay_method": "payment_type", "num_installments": "payment_installments"})
         bad = plan(op_rename("payments", "pay_method", "payment_installments"), op_rename("payments", "num_installments", "payment_type"))
         good = plan(op_rename("payments", "pay_method", "payment_type"), op_rename("payments", "num_installments", "payment_installments"))
         seen = []
@@ -188,7 +220,7 @@ class ControllerTests(unittest.TestCase):
         r = repair(b, "t", agent, retries=2, fallbacks=(), backoff=0)
         self.assertEqual((r["decision"], r["source"]), ("accept", "agent"))
         self.assertIsNone(seen[0])
-        self.assertIn("do not fit the documented types", seen[1]["verifier_findings"][0])
+        self.assertIn("conflicts with the contract", seen[1]["verifier_findings"][0])
         self.assertAlmostEqual(r["cost_usd"], 0.02)
 
     def test_review_stops_retries_and_nothing_unverified_is_promoted(self):
