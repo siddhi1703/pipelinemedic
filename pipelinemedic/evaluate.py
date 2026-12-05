@@ -16,10 +16,12 @@ NOOP = {"operations": [], "human_review": False, "reason": "Unrepaired input"}
 
 def score(run, gold, expect_review=False):
     verdict, outcome = run["verdict"]["decision"], run["outcome"]
-    if expect_review:
-        return {"correct_recovery": False, "appropriate_review": verdict == "human_review", "incorrect_acceptance": verdict == "accept", "payment_error": None, "valid_record_changes": None}
+    accepted = verdict == "accept"
     if "tables" not in outcome:
-        return {"correct_recovery": False, "appropriate_review": False, "incorrect_acceptance": False, "payment_error": None, "valid_record_changes": None}
+        return {"correct_recovery": False, "appropriate_review": expect_review and verdict == "human_review",
+                "incorrect_acceptance": accepted, "unsupported_acceptance": accepted and expect_review,
+                "wrong_data_acceptance": False, "data_matches_reference": None,
+                "payment_error": None, "valid_record_changes": None}
     changes = 0
     for t, rows in gold["tables"].items():
         columns = sorted(rows[0])
@@ -27,7 +29,11 @@ def score(run, gold, expect_review=False):
         a, b = bag(rows), bag(outcome["tables"][t])
         changes += sum((a-b).values()) + sum((b-a).values())
     correct = changes == 0 and outcome["metrics"] == gold["metrics"]
-    return {"correct_recovery": verdict == "accept" and correct, "appropriate_review": False, "incorrect_acceptance": verdict == "accept" and not correct,
+    return {"correct_recovery": accepted and correct and not expect_review,
+            "appropriate_review": expect_review and verdict == "human_review",
+            "incorrect_acceptance": accepted and (not correct or expect_review),
+            "unsupported_acceptance": accepted and expect_review,
+            "wrong_data_acceptance": accepted and not correct, "data_matches_reference": correct,
             "payment_error": str(abs(Decimal(outcome["metrics"]["payment_total"])-Decimal(gold["metrics"]["payment_total"]))), "valid_record_changes": changes}
 
 def save_json(path, obj):
@@ -54,6 +60,8 @@ def run_pilot(base, output, split="dev"):
         selected = [x for x in rows if x["method"] == name]
         summaries[name] = {"scenarios": len(selected), "repairable_cases": sum(x["family"] != "ambiguous" for x in selected), "correct_recoveries": sum(x["correct_recovery"] for x in selected),
             "review_cases": sum(x["family"] == "ambiguous" for x in selected), "appropriate_reviews": sum(x["appropriate_review"] for x in selected), "incorrect_acceptances": sum(x["incorrect_acceptance"] for x in selected),
+            "wrong_data_acceptances":sum(x.get("wrong_data_acceptance",False) for x in selected),
+            "unsupported_acceptances":sum(x.get("unsupported_acceptance",False) for x in selected),
             "mean_runtime_seconds": sum(x["seconds"] for x in selected)/len(selected)}
     result = {"benchmark_status": "development pilot; NOT a held-out final evaluation", "suite": "30 synthetic scenarios: six variants each of rename, date, replay, combined, and ambiguous", "data_split": _split_info(base, split), "reference_metrics": gold["metrics"], "summary": summaries, "cases": rows}
     save_json(output / "pilot_results.json", result)
@@ -91,6 +99,8 @@ def _summaries(rows, review_family):
             "review_cases": sum(x["family"] == review_family for x in sel),
             "appropriate_reviews": sum(x["appropriate_review"] for x in sel),
             "incorrect_acceptances": sum(x["incorrect_acceptance"] for x in sel),
+            "wrong_data_acceptances":sum(x.get("wrong_data_acceptance",False) for x in sel),
+            "unsupported_acceptances":sum(x.get("unsupported_acceptance",False) for x in sel),
             "mean_runtime_seconds": sum(x["seconds"] for x in sel) / len(sel) if sel else 0,
         }
     return out
@@ -228,6 +238,8 @@ def _summarize(rows, methods, review_of):
             "review_cases": sum(review_of(x) for x in sel),
             "appropriate_reviews": sum(x["appropriate_review"] for x in sel),
             "incorrect_acceptances": sum(x["incorrect_acceptance"] for x in sel),
+            "wrong_data_acceptances":sum(x.get("wrong_data_acceptance",False) for x in sel),
+            "unsupported_acceptances":sum(x.get("unsupported_acceptance",False) for x in sel),
             "mean_runtime_seconds": sum(x["seconds"] for x in sel) / len(sel),
         }
     return out
@@ -311,7 +323,7 @@ def run_live_eval(bases, output, variants=1, max_usd=2.0, retries=1, proposer=No
     done = {c["case"] for c in cases if "error" not in c}
     golds = {split: execute(b, NOOP) for split, b in bases.items()}
     log = EventLog(output / "events.jsonl")
-    budget = RequestBudget(output / "live_budget.json", max_usd, call_budget_usd)
+    budget = RequestBudget(output / "requests_budget.json", max_usd, call_budget_usd)
     if previous and cases and not budget.calls:
         raise ValueError("Legacy live results have no budget ledger; use a new output directory rather than resetting spend")
     spent = float(budget.accounted)
@@ -330,7 +342,7 @@ def run_live_eval(bases, output, variants=1, max_usd=2.0, retries=1, proposer=No
                          "variants": variants, "max_usd": max_usd, "spent_usd": spent, "stopped": stopped, "retries": retries,
                          "data_splits": {s: _split_info(b, s) for s, b in bases.items()},
                          "summary": summary,
-                         "attempt_history": history, "budget_ledger": "live_budget.json",
+                         "attempt_history": history, "budget_ledger": "requests_budget.json",
                          "reserved_or_reported_spend_usd": float(budget.accounted),
                          "failed_calls": sum(c["status"] == "failed" for c in budget.calls),
                          "suggestions": {"escalated_with_plan": len(reviewed), "plan_would_have_been_correct": sum(c["suggestion_correct"] for c in reviewed)},

@@ -4,6 +4,7 @@ import json
 import re
 import shutil
 import subprocess
+from functools import lru_cache
 from pathlib import Path
 from time import perf_counter
 from .core import PipelineError, type_ok, validate_plan
@@ -50,6 +51,13 @@ def _kind(values):
 
 def _shape(value):
     return re.sub(r"\d", "d", re.sub(r"[A-Za-z]", "a", value))
+
+@lru_cache(maxsize=1)
+def cli_version():
+    try:
+        return subprocess.run(["claude", "--version"], capture_output=True, text=True, timeout=10).stdout.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        return "unavailable"
 
 def observe(bundle):
     """Send headers, formats and value profiles, never customer/order rows.
@@ -120,6 +128,7 @@ def propose(bundle, audit_path=None, timeout=90, budget_usd=0.50, feedback=None)
             raise PipelineError("No structured repair plan returned") from e
     validate_plan(plan)
     audit = {"provider": "Claude CLI", "evidence_sha256": fingerprint(evidence), "plan": plan, "feedback": feedback, "seconds": perf_counter()-started,
+             "cli_version": cli_version(), "model_ids": sorted(envelope.get("modelUsage", {})),
              "estimated_cost_usd": envelope.get("total_cost_usd"), "usage": envelope.get("usage"), "budget_usd": budget_usd,
              "tools_enabled": False, "hidden_reference_access": False}
     if audit_path:

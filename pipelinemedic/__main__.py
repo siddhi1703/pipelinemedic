@@ -42,6 +42,11 @@ def main():
     cand = with_split("candidate-experiment", "dev")
     cand.add_argument("--families", nargs="+", default=["date", "rename"], choices=PILOT_FAULTS)
     cand.add_argument("--n", type=int, default=3)
+    quality=with_split("verifier-study", "test", help="shared candidate pools under full and weakened verification")
+    quality.add_argument("--variants",type=int,default=2)
+    quality.add_argument("--n",type=int,default=3)
+    quality.add_argument("--max-usd",type=float,default=3.0)
+    quality.add_argument("--call-budget-usd",type=float,default=.10)
     rep = with_split("repair", "test", help="one incident through retry + fallback, logged to artifacts/events.jsonl")
     rep.add_argument("--fault", required=True, choices=PILOT_FAULTS + HELDOUT_FAULTS + list(FAMILIES))
     rep.add_argument("--variant", type=int, default=0); rep.add_argument("--retries", type=int, default=2)
@@ -80,6 +85,10 @@ def main():
                           "suggestions": result["suggestions"]}, indent=2))
     elif args.cmd == "candidate-experiment":
         print(json.dumps(run_candidate_experiment(base, out, tuple(args.families), args.n), indent=2))
+    elif args.cmd == "verifier-study":
+        from .experiments import run_quality
+        result=run_quality(base,out,args.variants,args.n,args.max_usd,args.call_budget_usd,split=args.split)
+        print(json.dumps({"summary":result["summary"],"stopped":result["stopped"]},indent=2))
     elif args.cmd == "repair":
         from .controller import EventLog, repair
         maker = inject if args.fault in PILOT_FAULTS else inject_heldout if args.fault in HELDOUT_FAULTS else inject_underspecified
