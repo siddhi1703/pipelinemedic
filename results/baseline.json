@@ -1,0 +1,25 @@
+{
+  "verdict": {
+    "decision": "accept",
+    "failures": [],
+    "amendments": [],
+    "checks": [
+      "contract_amendments",
+      "schema",
+      "natural_keys",
+      "foreign_keys",
+      "source_coverage_and_values",
+      "replay_exclusion",
+      "report_invariants"
+    ]
+  },
+  "metrics": {
+    "order_count": 5000,
+    "payment_total": "804051.47",
+    "eligible_delivered_orders": 4864,
+    "late_delivered_orders": 408,
+    "late_delivery_rate": 0.08388157894736842
+  },
+  "seconds": 4.375996165996185,
+  "split": "all"
+}

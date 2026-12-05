@@ -1,0 +1,48 @@
+{
+  "provider": "Claude CLI",
+  "evidence_sha256": "14629e9f717b3707d31c0c747d8c1f866aed024a94769d4cd5802cde8a78ef7c",
+  "plan": {
+    "operations": [],
+    "human_review": true,
+    "reason": "The contract's required date_format for orders.order_delivered_customer_date is null, and its samples mix \"%Y-%m-%d %H:%M:%S\" with \"%m/%d/%Y %H:%M:%S\", so the interpretation cannot be inferred and needs human review. No aliases are needed, and all three batches are distinct initial loads (no matching replayed table/ID/hash to skip)."
+  },
+  "seconds": 6.457955582998693,
+  "estimated_cost_usd": 0.036945,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2786,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 363,
+    "output_tokens_details": {
+      "thinking_tokens": 137
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2786,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 363,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2786,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2786
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "budget_usd": 0.5,
+  "tools_enabled": false,
+  "hidden_reference_access": false
+}

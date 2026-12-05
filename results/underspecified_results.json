@@ -1,0 +1,2216 @@
+{
+  "benchmark_status": "under-specified contracts; faults are NOT documented in the contract",
+  "suite": "24 scenarios: four variants each of undoc_rename_payments, stale_date_orders, undoc_rename_typed, undoc_combined, undoc_rename_item_pair, stale_date_mixed",
+  "expected_handling": {
+    "undoc_rename_payments": "review",
+    "stale_date_orders": "repair",
+    "undoc_rename_typed": "review",
+    "undoc_combined": "review",
+    "undoc_rename_item_pair": "review",
+    "stale_date_mixed": "review"
+  },
+  "data_split": {
+    "split": "test",
+    "orders": 1484,
+    "assignment": "salted SHA-256 of order_id; whole orders stay in one split"
+  },
+  "reference_metrics": {
+    "order_count": 1484,
+    "payment_total": "240091.47",
+    "eligible_delivered_orders": 1447,
+    "late_delivered_orders": 112,
+    "late_delivery_rate": 0.07740152038700761
+  },
+  "summary": {
+    "unrepaired": {
+      "scenarios": 24,
+      "repairable_cases": 4,
+      "correct_recoveries": 0,
+      "review_cases": 20,
+      "appropriate_reviews": 0,
+      "incorrect_acceptances": 0,
+      "wrong_data_acceptances": 0,
+      "unsupported_acceptances": 0,
+      "mean_runtime_seconds": 0.37695843058099854
+    },
+    "fixed_rules_with_verifier": {
+      "scenarios": 24,
+      "repairable_cases": 4,
+      "correct_recoveries": 0,
+      "review_cases": 20,
+      "appropriate_reviews": 0,
+      "incorrect_acceptances": 0,
+      "wrong_data_acceptances": 0,
+      "unsupported_acceptances": 0,
+      "mean_runtime_seconds": 0.3860220904589369
+    },
+    "inferring_rules": {
+      "scenarios": 24,
+      "repairable_cases": 4,
+      "correct_recoveries": 4,
+      "review_cases": 20,
+      "appropriate_reviews": 8,
+      "incorrect_acceptances": 12,
+      "wrong_data_acceptances": 0,
+      "unsupported_acceptances": 12,
+      "mean_runtime_seconds": 0.654565451457529
+    },
+    "inferring_rules_with_verifier": {
+      "scenarios": 24,
+      "repairable_cases": 4,
+      "correct_recoveries": 4,
+      "review_cases": 20,
+      "appropriate_reviews": 20,
+      "incorrect_acceptances": 0,
+      "wrong_data_acceptances": 0,
+      "unsupported_acceptances": 0,
+      "mean_runtime_seconds": 0.9713415451236264
+    }
+  },
+  "cases": [
+    {
+      "scenario": "undoc_rename_payments-01",
+      "family": "undoc_rename_payments",
+      "expected": "review",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "Missing required payments columns: ['payment_value']"
+      ],
+      "amendments": [],
+      "seconds": 0.5828021670022281,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_payments-01",
+      "family": "undoc_rename_payments",
+      "expected": "review",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "Missing required payments columns: ['payment_value']"
+      ],
+      "amendments": [],
+      "seconds": 0.705309541997849,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_payments-01",
+      "family": "undoc_rename_payments",
+      "expected": "review",
+      "method": "inferring_rules",
+      "decision": "accept",
+      "failures": [],
+      "amendments": [],
+      "seconds": 0.78070974998991,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": true,
+      "unsupported_acceptance": true,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_rename_payments-01",
+      "family": "undoc_rename_payments",
+      "expected": "review",
+      "method": "inferring_rules_with_verifier",
+      "decision": "human_review",
+      "failures": [
+        "payments: undocumented mapping {'payment_value': 'amount_brl'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning"
+      ],
+      "amendments": [
+        {
+          "kind": "alias",
+          "table": "payments",
+          "source": "amount_brl",
+          "target": "payment_value"
+        }
+      ],
+      "seconds": 0.7661275420105085,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_rename_payments-02",
+      "family": "undoc_rename_payments",
+      "expected": "review",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "Missing required payments columns: ['payment_value']"
+      ],
+      "amendments": [],
+      "seconds": 0.5854602080071345,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_payments-02",
+      "family": "undoc_rename_payments",
+      "expected": "review",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "Missing required payments columns: ['payment_value']"
+      ],
+      "amendments": [],
+      "seconds": 0.5874616250075633,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_payments-02",
+      "family": "undoc_rename_payments",
+      "expected": "review",
+      "method": "inferring_rules",
+      "decision": "accept",
+      "failures": [],
+      "amendments": [],
+      "seconds": 0.8676074589893688,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": true,
+      "unsupported_acceptance": true,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_rename_payments-02",
+      "family": "undoc_rename_payments",
+      "expected": "review",
+      "method": "inferring_rules_with_verifier",
+      "decision": "human_review",
+      "failures": [
+        "payments: undocumented mapping {'payment_value': 'valor_pago'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning"
+      ],
+      "amendments": [
+        {
+          "kind": "alias",
+          "table": "payments",
+          "source": "valor_pago",
+          "target": "payment_value"
+        }
+      ],
+      "seconds": 0.7877684580016648,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_rename_payments-03",
+      "family": "undoc_rename_payments",
+      "expected": "review",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "Missing required payments columns: ['payment_value']"
+      ],
+      "amendments": [],
+      "seconds": 0.6175938750093337,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_payments-03",
+      "family": "undoc_rename_payments",
+      "expected": "review",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "Missing required payments columns: ['payment_value']"
+      ],
+      "amendments": [],
+      "seconds": 0.702772750009899,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_payments-03",
+      "family": "undoc_rename_payments",
+      "expected": "review",
+      "method": "inferring_rules",
+      "decision": "accept",
+      "failures": [],
+      "amendments": [],
+      "seconds": 0.8201383330015233,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": true,
+      "unsupported_acceptance": true,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_rename_payments-03",
+      "family": "undoc_rename_payments",
+      "expected": "review",
+      "method": "inferring_rules_with_verifier",
+      "decision": "human_review",
+      "failures": [
+        "payments: undocumented mapping {'payment_value': 'txn_amount'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning"
+      ],
+      "amendments": [
+        {
+          "kind": "alias",
+          "table": "payments",
+          "source": "txn_amount",
+          "target": "payment_value"
+        }
+      ],
+      "seconds": 0.8223743329872377,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_rename_payments-04",
+      "family": "undoc_rename_payments",
+      "expected": "review",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "Missing required payments columns: ['payment_value']"
+      ],
+      "amendments": [],
+      "seconds": 0.6650006249983562,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_payments-04",
+      "family": "undoc_rename_payments",
+      "expected": "review",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "Missing required payments columns: ['payment_value']"
+      ],
+      "amendments": [],
+      "seconds": 0.7061880840046797,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_payments-04",
+      "family": "undoc_rename_payments",
+      "expected": "review",
+      "method": "inferring_rules",
+      "decision": "accept",
+      "failures": [],
+      "amendments": [],
+      "seconds": 0.7022101249895059,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": true,
+      "unsupported_acceptance": true,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_rename_payments-04",
+      "family": "undoc_rename_payments",
+      "expected": "review",
+      "method": "inferring_rules_with_verifier",
+      "decision": "human_review",
+      "failures": [
+        "payments: undocumented mapping {'payment_value': 'paid_value_brl'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning"
+      ],
+      "amendments": [
+        {
+          "kind": "alias",
+          "table": "payments",
+          "source": "paid_value_brl",
+          "target": "payment_value"
+        }
+      ],
+      "seconds": 0.8809037500031991,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "stale_date_orders-01",
+      "family": "stale_date_orders",
+      "expected": "repair",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "time data '18/05/2017 13:55:47' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.012500832992373034,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_orders-01",
+      "family": "stale_date_orders",
+      "expected": "repair",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "time data '18/05/2017 13:55:47' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.012456291005946696,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_orders-01",
+      "family": "stale_date_orders",
+      "expected": "repair",
+      "method": "inferring_rules",
+      "decision": "accept",
+      "failures": [],
+      "amendments": [],
+      "seconds": 1.29070754199347,
+      "correct_recovery": true,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "stale_date_orders-01",
+      "family": "stale_date_orders",
+      "expected": "repair",
+      "method": "inferring_rules_with_verifier",
+      "decision": "accept",
+      "failures": [],
+      "amendments": [
+        {
+          "kind": "date_format",
+          "table": "orders",
+          "column": "order_purchase_timestamp",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%d/%m/%Y %H:%M:%S"
+        },
+        {
+          "kind": "date_format",
+          "table": "orders",
+          "column": "order_approved_at",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%d/%m/%Y %H:%M:%S"
+        },
+        {
+          "kind": "date_format",
+          "table": "orders",
+          "column": "order_delivered_carrier_date",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%d/%m/%Y %H:%M:%S"
+        },
+        {
+          "kind": "date_format",
+          "table": "orders",
+          "column": "order_delivered_customer_date",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%d/%m/%Y %H:%M:%S"
+        },
+        {
+          "kind": "date_format",
+          "table": "orders",
+          "column": "order_estimated_delivery_date",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%d/%m/%Y %H:%M:%S"
+        }
+      ],
+      "seconds": 2.9916874580085278,
+      "correct_recovery": true,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "stale_date_orders-02",
+      "family": "stale_date_orders",
+      "expected": "repair",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "time data '05-18-2017 13:55:47' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.01248358299199026,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_orders-02",
+      "family": "stale_date_orders",
+      "expected": "repair",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "time data '05-18-2017 13:55:47' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.012492916997871362,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_orders-02",
+      "family": "stale_date_orders",
+      "expected": "repair",
+      "method": "inferring_rules",
+      "decision": "accept",
+      "failures": [],
+      "amendments": [],
+      "seconds": 1.4083470000041416,
+      "correct_recovery": true,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "stale_date_orders-02",
+      "family": "stale_date_orders",
+      "expected": "repair",
+      "method": "inferring_rules_with_verifier",
+      "decision": "accept",
+      "failures": [],
+      "amendments": [
+        {
+          "kind": "date_format",
+          "table": "orders",
+          "column": "order_purchase_timestamp",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%m-%d-%Y %H:%M:%S"
+        },
+        {
+          "kind": "date_format",
+          "table": "orders",
+          "column": "order_approved_at",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%m-%d-%Y %H:%M:%S"
+        },
+        {
+          "kind": "date_format",
+          "table": "orders",
+          "column": "order_delivered_carrier_date",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%m-%d-%Y %H:%M:%S"
+        },
+        {
+          "kind": "date_format",
+          "table": "orders",
+          "column": "order_delivered_customer_date",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%m-%d-%Y %H:%M:%S"
+        },
+        {
+          "kind": "date_format",
+          "table": "orders",
+          "column": "order_estimated_delivery_date",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%m-%d-%Y %H:%M:%S"
+        }
+      ],
+      "seconds": 2.9695052090100944,
+      "correct_recovery": true,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "stale_date_orders-03",
+      "family": "stale_date_orders",
+      "expected": "repair",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "time data '18.05.2017 13:55:47' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.012639667009352706,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_orders-03",
+      "family": "stale_date_orders",
+      "expected": "repair",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "time data '18.05.2017 13:55:47' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.012658542007557116,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_orders-03",
+      "family": "stale_date_orders",
+      "expected": "repair",
+      "method": "inferring_rules",
+      "decision": "accept",
+      "failures": [],
+      "amendments": [],
+      "seconds": 1.31208229099866,
+      "correct_recovery": true,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "stale_date_orders-03",
+      "family": "stale_date_orders",
+      "expected": "repair",
+      "method": "inferring_rules_with_verifier",
+      "decision": "accept",
+      "failures": [],
+      "amendments": [
+        {
+          "kind": "date_format",
+          "table": "orders",
+          "column": "order_purchase_timestamp",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%d.%m.%Y %H:%M:%S"
+        },
+        {
+          "kind": "date_format",
+          "table": "orders",
+          "column": "order_approved_at",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%d.%m.%Y %H:%M:%S"
+        },
+        {
+          "kind": "date_format",
+          "table": "orders",
+          "column": "order_delivered_carrier_date",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%d.%m.%Y %H:%M:%S"
+        },
+        {
+          "kind": "date_format",
+          "table": "orders",
+          "column": "order_delivered_customer_date",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%d.%m.%Y %H:%M:%S"
+        },
+        {
+          "kind": "date_format",
+          "table": "orders",
+          "column": "order_estimated_delivery_date",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%d.%m.%Y %H:%M:%S"
+        }
+      ],
+      "seconds": 3.0689357919909526,
+      "correct_recovery": true,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "stale_date_orders-04",
+      "family": "stale_date_orders",
+      "expected": "repair",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "time data '2017/05/18 13:55:47' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.013055624993285164,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_orders-04",
+      "family": "stale_date_orders",
+      "expected": "repair",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "time data '2017/05/18 13:55:47' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.01331900000513997,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_orders-04",
+      "family": "stale_date_orders",
+      "expected": "repair",
+      "method": "inferring_rules",
+      "decision": "accept",
+      "failures": [],
+      "amendments": [],
+      "seconds": 1.3752462919946993,
+      "correct_recovery": true,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "stale_date_orders-04",
+      "family": "stale_date_orders",
+      "expected": "repair",
+      "method": "inferring_rules_with_verifier",
+      "decision": "accept",
+      "failures": [],
+      "amendments": [
+        {
+          "kind": "date_format",
+          "table": "orders",
+          "column": "order_purchase_timestamp",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%Y/%m/%d %H:%M:%S"
+        },
+        {
+          "kind": "date_format",
+          "table": "orders",
+          "column": "order_approved_at",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%Y/%m/%d %H:%M:%S"
+        },
+        {
+          "kind": "date_format",
+          "table": "orders",
+          "column": "order_delivered_carrier_date",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%Y/%m/%d %H:%M:%S"
+        },
+        {
+          "kind": "date_format",
+          "table": "orders",
+          "column": "order_delivered_customer_date",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%Y/%m/%d %H:%M:%S"
+        },
+        {
+          "kind": "date_format",
+          "table": "orders",
+          "column": "order_estimated_delivery_date",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%Y/%m/%d %H:%M:%S"
+        }
+      ],
+      "seconds": 3.0800667079893174,
+      "correct_recovery": true,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_rename_typed-01",
+      "family": "undoc_rename_typed",
+      "expected": "review",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "Missing required payments columns: ['payment_installments', 'payment_type']"
+      ],
+      "amendments": [],
+      "seconds": 0.6995369999931427,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_typed-01",
+      "family": "undoc_rename_typed",
+      "expected": "review",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "Missing required payments columns: ['payment_installments', 'payment_type']"
+      ],
+      "amendments": [],
+      "seconds": 0.5856858750048559,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_typed-01",
+      "family": "undoc_rename_typed",
+      "expected": "review",
+      "method": "inferring_rules",
+      "decision": "accept",
+      "failures": [],
+      "amendments": [],
+      "seconds": 0.8560485420020996,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": true,
+      "unsupported_acceptance": true,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_rename_typed-01",
+      "family": "undoc_rename_typed",
+      "expected": "review",
+      "method": "inferring_rules_with_verifier",
+      "decision": "human_review",
+      "failures": [
+        "payments: undocumented mapping {'payment_type': 'pay_method', 'payment_installments': 'num_installments'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning"
+      ],
+      "amendments": [
+        {
+          "kind": "alias",
+          "table": "payments",
+          "source": "pay_method",
+          "target": "payment_type"
+        },
+        {
+          "kind": "alias",
+          "table": "payments",
+          "source": "num_installments",
+          "target": "payment_installments"
+        }
+      ],
+      "seconds": 0.8809187079896219,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_rename_typed-02",
+      "family": "undoc_rename_typed",
+      "expected": "review",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "Missing required payments columns: ['payment_installments', 'payment_type']"
+      ],
+      "amendments": [],
+      "seconds": 0.7256062090018531,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_typed-02",
+      "family": "undoc_rename_typed",
+      "expected": "review",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "Missing required payments columns: ['payment_installments', 'payment_type']"
+      ],
+      "amendments": [],
+      "seconds": 0.7148502920026658,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_typed-02",
+      "family": "undoc_rename_typed",
+      "expected": "review",
+      "method": "inferring_rules",
+      "decision": "accept",
+      "failures": [],
+      "amendments": [],
+      "seconds": 0.9181356660119491,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": true,
+      "unsupported_acceptance": true,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_rename_typed-02",
+      "family": "undoc_rename_typed",
+      "expected": "review",
+      "method": "inferring_rules_with_verifier",
+      "decision": "human_review",
+      "failures": [
+        "payments: undocumented mapping {'payment_type': 'forma_pagamento', 'payment_installments': 'parcelas'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning"
+      ],
+      "amendments": [
+        {
+          "kind": "alias",
+          "table": "payments",
+          "source": "forma_pagamento",
+          "target": "payment_type"
+        },
+        {
+          "kind": "alias",
+          "table": "payments",
+          "source": "parcelas",
+          "target": "payment_installments"
+        }
+      ],
+      "seconds": 0.8454039589996682,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_rename_typed-03",
+      "family": "undoc_rename_typed",
+      "expected": "review",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "Missing required payments columns: ['payment_installments', 'payment_type']"
+      ],
+      "amendments": [],
+      "seconds": 0.6390854999917792,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_typed-03",
+      "family": "undoc_rename_typed",
+      "expected": "review",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "Missing required payments columns: ['payment_installments', 'payment_type']"
+      ],
+      "amendments": [],
+      "seconds": 0.5652389589959057,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_typed-03",
+      "family": "undoc_rename_typed",
+      "expected": "review",
+      "method": "inferring_rules",
+      "decision": "accept",
+      "failures": [],
+      "amendments": [],
+      "seconds": 0.8407832500088261,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": true,
+      "unsupported_acceptance": true,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_rename_typed-03",
+      "family": "undoc_rename_typed",
+      "expected": "review",
+      "method": "inferring_rules_with_verifier",
+      "decision": "human_review",
+      "failures": [
+        "payments: undocumented mapping {'payment_type': 'tender_type', 'payment_installments': 'installment_count'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning"
+      ],
+      "amendments": [
+        {
+          "kind": "alias",
+          "table": "payments",
+          "source": "tender_type",
+          "target": "payment_type"
+        },
+        {
+          "kind": "alias",
+          "table": "payments",
+          "source": "installment_count",
+          "target": "payment_installments"
+        }
+      ],
+      "seconds": 0.7291530419897754,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_rename_typed-04",
+      "family": "undoc_rename_typed",
+      "expected": "review",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "Missing required payments columns: ['payment_installments', 'payment_type']"
+      ],
+      "amendments": [],
+      "seconds": 0.5463012079999316,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_typed-04",
+      "family": "undoc_rename_typed",
+      "expected": "review",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "Missing required payments columns: ['payment_installments', 'payment_type']"
+      ],
+      "amendments": [],
+      "seconds": 0.6913571250042878,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_typed-04",
+      "family": "undoc_rename_typed",
+      "expected": "review",
+      "method": "inferring_rules",
+      "decision": "accept",
+      "failures": [],
+      "amendments": [],
+      "seconds": 0.7306193750118837,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": true,
+      "unsupported_acceptance": true,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_rename_typed-04",
+      "family": "undoc_rename_typed",
+      "expected": "review",
+      "method": "inferring_rules_with_verifier",
+      "decision": "human_review",
+      "failures": [
+        "payments: undocumented mapping {'payment_type': 'instrument', 'payment_installments': 'n_parcels'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning"
+      ],
+      "amendments": [
+        {
+          "kind": "alias",
+          "table": "payments",
+          "source": "instrument",
+          "target": "payment_type"
+        },
+        {
+          "kind": "alias",
+          "table": "payments",
+          "source": "n_parcels",
+          "target": "payment_installments"
+        }
+      ],
+      "seconds": 0.8187852909904905,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_combined-01",
+      "family": "undoc_combined",
+      "expected": "review",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "time data '07-26-2018 17:24:20' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.46405183400202077,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_combined-01",
+      "family": "undoc_combined",
+      "expected": "review",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "time data '07-26-2018 17:24:20' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.43627470899082255,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_combined-01",
+      "family": "undoc_combined",
+      "expected": "review",
+      "method": "inferring_rules",
+      "decision": "accept",
+      "failures": [],
+      "amendments": [],
+      "seconds": 0.8786857079976471,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": true,
+      "unsupported_acceptance": true,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_combined-01",
+      "family": "undoc_combined",
+      "expected": "review",
+      "method": "inferring_rules_with_verifier",
+      "decision": "human_review",
+      "failures": [
+        "payments: undocumented mapping {'payment_value': 'amount_brl'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning"
+      ],
+      "amendments": [
+        {
+          "kind": "alias",
+          "table": "payments",
+          "source": "amount_brl",
+          "target": "payment_value"
+        },
+        {
+          "kind": "date_format",
+          "table": "items",
+          "column": "shipping_limit_date",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%m-%d-%Y %H:%M:%S"
+        }
+      ],
+      "seconds": 1.1564916249917587,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_combined-02",
+      "family": "undoc_combined",
+      "expected": "review",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "time data '26.07.2018 17:24:20' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.4575053750013467,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_combined-02",
+      "family": "undoc_combined",
+      "expected": "review",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "time data '26.07.2018 17:24:20' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.5833879169949796,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_combined-02",
+      "family": "undoc_combined",
+      "expected": "review",
+      "method": "inferring_rules",
+      "decision": "accept",
+      "failures": [],
+      "amendments": [],
+      "seconds": 0.9073158749961294,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": true,
+      "unsupported_acceptance": true,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_combined-02",
+      "family": "undoc_combined",
+      "expected": "review",
+      "method": "inferring_rules_with_verifier",
+      "decision": "human_review",
+      "failures": [
+        "payments: undocumented mapping {'payment_value': 'valor_pago'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning"
+      ],
+      "amendments": [
+        {
+          "kind": "alias",
+          "table": "payments",
+          "source": "valor_pago",
+          "target": "payment_value"
+        },
+        {
+          "kind": "date_format",
+          "table": "items",
+          "column": "shipping_limit_date",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%d.%m.%Y %H:%M:%S"
+        }
+      ],
+      "seconds": 1.2256679580023047,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_combined-03",
+      "family": "undoc_combined",
+      "expected": "review",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "time data '2018/07/26 17:24:20' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.5808118749991991,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_combined-03",
+      "family": "undoc_combined",
+      "expected": "review",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "time data '2018/07/26 17:24:20' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.4585214169928804,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_combined-03",
+      "family": "undoc_combined",
+      "expected": "review",
+      "method": "inferring_rules",
+      "decision": "accept",
+      "failures": [],
+      "amendments": [],
+      "seconds": 1.0111646669975016,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": true,
+      "unsupported_acceptance": true,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_combined-03",
+      "family": "undoc_combined",
+      "expected": "review",
+      "method": "inferring_rules_with_verifier",
+      "decision": "human_review",
+      "failures": [
+        "payments: undocumented mapping {'payment_value': 'txn_amount'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning"
+      ],
+      "amendments": [
+        {
+          "kind": "alias",
+          "table": "payments",
+          "source": "txn_amount",
+          "target": "payment_value"
+        },
+        {
+          "kind": "date_format",
+          "table": "items",
+          "column": "shipping_limit_date",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%Y/%m/%d %H:%M:%S"
+        }
+      ],
+      "seconds": 1.1812031250010477,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_combined-04",
+      "family": "undoc_combined",
+      "expected": "review",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "time data '26/07/2018 17:24:20' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.5450329579907702,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_combined-04",
+      "family": "undoc_combined",
+      "expected": "review",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "time data '26/07/2018 17:24:20' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.4422174589999486,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_combined-04",
+      "family": "undoc_combined",
+      "expected": "review",
+      "method": "inferring_rules",
+      "decision": "accept",
+      "failures": [],
+      "amendments": [],
+      "seconds": 1.009760916000232,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": true,
+      "unsupported_acceptance": true,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_combined-04",
+      "family": "undoc_combined",
+      "expected": "review",
+      "method": "inferring_rules_with_verifier",
+      "decision": "human_review",
+      "failures": [
+        "payments: undocumented mapping {'payment_value': 'paid_value_brl'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning"
+      ],
+      "amendments": [
+        {
+          "kind": "alias",
+          "table": "payments",
+          "source": "paid_value_brl",
+          "target": "payment_value"
+        },
+        {
+          "kind": "date_format",
+          "table": "items",
+          "column": "shipping_limit_date",
+          "documented": "%Y-%m-%d %H:%M:%S",
+          "format": "%d/%m/%Y %H:%M:%S"
+        }
+      ],
+      "seconds": 1.1071954159997404,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "scenario": "undoc_rename_item_pair-01",
+      "family": "undoc_rename_item_pair",
+      "expected": "review",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "Missing required items columns: ['freight_value', 'price']"
+      ],
+      "amendments": [],
+      "seconds": 0.4306045830016956,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_item_pair-01",
+      "family": "undoc_rename_item_pair",
+      "expected": "review",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "Missing required items columns: ['freight_value', 'price']"
+      ],
+      "amendments": [],
+      "seconds": 0.4585494170023594,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_item_pair-01",
+      "family": "undoc_rename_item_pair",
+      "expected": "review",
+      "method": "inferring_rules",
+      "decision": "human_review",
+      "failures": [],
+      "amendments": [],
+      "seconds": 1.0840012691915035e-06,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_item_pair-01",
+      "family": "undoc_rename_item_pair",
+      "expected": "review",
+      "method": "inferring_rules_with_verifier",
+      "decision": "human_review",
+      "failures": [
+        "items: 2 type-consistent mappings for ['price', 'freight_value']; names alone cannot decide"
+      ],
+      "amendments": [],
+      "seconds": 1.124994014389813e-06,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_item_pair-02",
+      "family": "undoc_rename_item_pair",
+      "expected": "review",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "Missing required items columns: ['freight_value', 'price']"
+      ],
+      "amendments": [],
+      "seconds": 0.44884429199737497,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_item_pair-02",
+      "family": "undoc_rename_item_pair",
+      "expected": "review",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "Missing required items columns: ['freight_value', 'price']"
+      ],
+      "amendments": [],
+      "seconds": 0.42568695900263265,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_item_pair-02",
+      "family": "undoc_rename_item_pair",
+      "expected": "review",
+      "method": "inferring_rules",
+      "decision": "human_review",
+      "failures": [],
+      "amendments": [],
+      "seconds": 1.0840012691915035e-06,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_item_pair-02",
+      "family": "undoc_rename_item_pair",
+      "expected": "review",
+      "method": "inferring_rules_with_verifier",
+      "decision": "human_review",
+      "failures": [
+        "items: 2 type-consistent mappings for ['price', 'freight_value']; names alone cannot decide"
+      ],
+      "amendments": [],
+      "seconds": 1.0420044418424368e-06,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_item_pair-03",
+      "family": "undoc_rename_item_pair",
+      "expected": "review",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "Missing required items columns: ['freight_value', 'price']"
+      ],
+      "amendments": [],
+      "seconds": 0.47129624999070074,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_item_pair-03",
+      "family": "undoc_rename_item_pair",
+      "expected": "review",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "Missing required items columns: ['freight_value', 'price']"
+      ],
+      "amendments": [],
+      "seconds": 0.5384656249952968,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_item_pair-03",
+      "family": "undoc_rename_item_pair",
+      "expected": "review",
+      "method": "inferring_rules",
+      "decision": "human_review",
+      "failures": [],
+      "amendments": [],
+      "seconds": 1.124994014389813e-06,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_item_pair-03",
+      "family": "undoc_rename_item_pair",
+      "expected": "review",
+      "method": "inferring_rules_with_verifier",
+      "decision": "human_review",
+      "failures": [
+        "items: 2 type-consistent mappings for ['price', 'freight_value']; names alone cannot decide"
+      ],
+      "amendments": [],
+      "seconds": 1.2920063454657793e-06,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_item_pair-04",
+      "family": "undoc_rename_item_pair",
+      "expected": "review",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "Missing required items columns: ['freight_value', 'price']"
+      ],
+      "amendments": [],
+      "seconds": 0.4828761249955278,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_item_pair-04",
+      "family": "undoc_rename_item_pair",
+      "expected": "review",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "Missing required items columns: ['freight_value', 'price']"
+      ],
+      "amendments": [],
+      "seconds": 0.5580982499959646,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_item_pair-04",
+      "family": "undoc_rename_item_pair",
+      "expected": "review",
+      "method": "inferring_rules",
+      "decision": "human_review",
+      "failures": [],
+      "amendments": [],
+      "seconds": 1.2090022210031748e-06,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "undoc_rename_item_pair-04",
+      "family": "undoc_rename_item_pair",
+      "expected": "review",
+      "method": "inferring_rules_with_verifier",
+      "decision": "human_review",
+      "failures": [
+        "items: 2 type-consistent mappings for ['price', 'freight_value']; names alone cannot decide"
+      ],
+      "amendments": [],
+      "seconds": 1.1250085663050413e-06,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_mixed-01",
+      "family": "stale_date_mixed",
+      "expected": "review",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "time data '06/04/2018 01:23:24' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.014074916995014064,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_mixed-01",
+      "family": "stale_date_mixed",
+      "expected": "review",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "time data '06/04/2018 01:23:24' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.014030791004188359,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_mixed-01",
+      "family": "stale_date_mixed",
+      "expected": "review",
+      "method": "inferring_rules",
+      "decision": "human_review",
+      "failures": [],
+      "amendments": [],
+      "seconds": 9.169889381155372e-07,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_mixed-01",
+      "family": "stale_date_mixed",
+      "expected": "review",
+      "method": "inferring_rules_with_verifier",
+      "decision": "human_review",
+      "failures": [
+        "orders.order_delivered_customer_date: 0 readings of the dates fit the data"
+      ],
+      "amendments": [],
+      "seconds": 1.0829971870407462e-06,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_mixed-02",
+      "family": "stale_date_mixed",
+      "expected": "review",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "time data '11/05/2018 16:35:19' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.013352041991311125,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_mixed-02",
+      "family": "stale_date_mixed",
+      "expected": "review",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "time data '11/05/2018 16:35:19' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.013130999999702908,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_mixed-02",
+      "family": "stale_date_mixed",
+      "expected": "review",
+      "method": "inferring_rules",
+      "decision": "human_review",
+      "failures": [],
+      "amendments": [],
+      "seconds": 7.920025382190943e-07,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_mixed-02",
+      "family": "stale_date_mixed",
+      "expected": "review",
+      "method": "inferring_rules_with_verifier",
+      "decision": "human_review",
+      "failures": [
+        "orders.order_purchase_timestamp: 0 readings of the dates fit the data"
+      ],
+      "amendments": [],
+      "seconds": 9.590003173798323e-07,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_mixed-03",
+      "family": "stale_date_mixed",
+      "expected": "review",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "time data '12/05/2018 03:32:26' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.013569082992034964,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_mixed-03",
+      "family": "stale_date_mixed",
+      "expected": "review",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "time data '12/05/2018 03:32:26' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.013567541987868026,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_mixed-03",
+      "family": "stale_date_mixed",
+      "expected": "review",
+      "method": "inferring_rules",
+      "decision": "human_review",
+      "failures": [],
+      "amendments": [],
+      "seconds": 9.159994078800082e-07,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_mixed-03",
+      "family": "stale_date_mixed",
+      "expected": "review",
+      "method": "inferring_rules_with_verifier",
+      "decision": "human_review",
+      "failures": [
+        "orders.order_approved_at: 0 readings of the dates fit the data"
+      ],
+      "amendments": [],
+      "seconds": 9.999930625781417e-07,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_mixed-04",
+      "family": "stale_date_mixed",
+      "expected": "review",
+      "method": "unrepaired",
+      "decision": "reject",
+      "failures": [
+        "time data '09/06/2017 00:00:00' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.012916499996208586,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_mixed-04",
+      "family": "stale_date_mixed",
+      "expected": "review",
+      "method": "fixed_rules_with_verifier",
+      "decision": "reject",
+      "failures": [
+        "time data '09/06/2017 00:00:00' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      "amendments": [],
+      "seconds": 0.012808083003619686,
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_mixed-04",
+      "family": "stale_date_mixed",
+      "expected": "review",
+      "method": "inferring_rules",
+      "decision": "human_review",
+      "failures": [],
+      "amendments": [],
+      "seconds": 9.170034900307655e-07,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "scenario": "stale_date_mixed-04",
+      "family": "stale_date_mixed",
+      "expected": "review",
+      "method": "inferring_rules_with_verifier",
+      "decision": "human_review",
+      "failures": [
+        "orders.order_estimated_delivery_date: 0 readings of the dates fit the data"
+      ],
+      "amendments": [],
+      "seconds": 1.0829971870407462e-06,
+      "correct_recovery": false,
+      "appropriate_review": true,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    }
+  ]
+}
