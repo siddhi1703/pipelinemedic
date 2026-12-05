@@ -278,7 +278,7 @@ class LiveEvalTests(unittest.TestCase):
             raise PipelineError("Claude CLI is not installed")
 
         with tempfile.TemporaryDirectory() as tmp:
-            out = run_live_eval(self.bases, tmp, max_usd=2.0, proposer=expensive)
+            out = run_live_eval(self.bases, tmp, max_usd=2.0, proposer=expensive, call_budget_usd=1.0)
             self.assertEqual(len(out["cases"]), 2)
             self.assertIn("budget", out["stopped"])
         with tempfile.TemporaryDirectory() as tmp:

@@ -10,6 +10,7 @@ from .core import attempt, execute, fixed_plan, make_reports, verify
 from .data import fingerprint
 from .heldout import heldout_suite, inject_heldout
 from .scenarios import inject, pilot_suite
+from .budget import RequestBudget, BudgetExceeded
 
 NOOP = {"operations": [], "human_review": False, "reason": "Unrepaired input"}
 
@@ -30,8 +31,11 @@ def score(run, gold, expect_review=False):
             "payment_error": str(abs(Decimal(outcome["metrics"]["payment_total"])-Decimal(gold["metrics"]["payment_total"]))), "valid_record_changes": changes}
 
 def save_json(path, obj):
-    Path(path).parent.mkdir(parents=True, exist_ok=True)
-    Path(path).write_text(json.dumps(obj, indent=2))
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(obj, indent=2))
+    tmp.replace(path)
 
 def run_pilot(base, output, split="dev"):
     output = Path(output)
@@ -279,7 +283,7 @@ def live_scenarios(variants=1):
     return out
 
 
-def run_live_eval(bases, output, variants=1, max_usd=2.0, retries=1, proposer=None, only=None):
+def run_live_eval(bases, output, variants=1, max_usd=2.0, retries=1, proposer=None, only=None, call_budget_usd=0.10):
     """Scaled live evaluation: the agent on every fault family, budget-capped and resumable.
 
     For each scenario it records the agent's first plan alone and behind the
@@ -296,11 +300,21 @@ def run_live_eval(bases, output, variants=1, max_usd=2.0, retries=1, proposer=No
     proposer = proposer or propose
     path = output / "live_eval_results.json"
     previous = json.loads(path.read_text()) if path.exists() else {}
-    cases = [c for c in previous.get("cases", []) if "error" not in c]
-    done = {c["case"] for c in cases}
+    from .agent import SYSTEM
+    identity = fingerprint({"policy":"source-evidence-v2", "bases":bases, "prompt":SYSTEM})
+    if previous and previous.get("evaluation_identity") != identity:
+        raise ValueError("Saved live results use different data, prompt, or verifier policy; archive them and use a new output directory")
+    cases = previous.get("cases", [])
+    history = previous.get("attempt_history", [])
+    if not history:
+        history = [{"case":c["case"], "status":"failed" if "error" in c else "complete", "error":c.get("error")} for c in cases]
+    done = {c["case"] for c in cases if "error" not in c}
     golds = {split: execute(b, NOOP) for split, b in bases.items()}
     log = EventLog(output / "events.jsonl")
-    spent = sum(c.get("cost_usd") or 0 for c in cases)
+    budget = RequestBudget(output / "live_budget.json", max_usd, call_budget_usd)
+    if previous and cases and not budget.calls:
+        raise ValueError("Legacy live results have no budget ledger; use a new output directory rather than resetting spend")
+    spent = float(budget.accounted)
     stopped = None
 
     def write():
@@ -312,27 +326,37 @@ def run_live_eval(bases, output, variants=1, max_usd=2.0, retries=1, proposer=No
         summary["all"] = _summarize(flat, methods, lambda x: x["review"])
         reviewed = [c for c in cases if c.get("suggestion_correct") is not None]
         save_json(path, {"status": "scaled live evaluation; pilot families on the dev split, held-out and under-specified on the test split",
+                         "evaluation_identity": identity,
                          "variants": variants, "max_usd": max_usd, "spent_usd": spent, "stopped": stopped, "retries": retries,
                          "data_splits": {s: _split_info(b, s) for s, b in bases.items()},
                          "summary": summary,
+                         "attempt_history": history, "budget_ledger": "live_budget.json",
+                         "reserved_or_reported_spend_usd": float(budget.accounted),
+                         "failed_calls": sum(c["status"] == "failed" for c in budget.calls),
                          "suggestions": {"escalated_with_plan": len(reviewed), "plan_would_have_been_correct": sum(c["suggestion_correct"] for c in reviewed)},
                          "cases": cases})
 
     for case_id, suite, kind, split, review, make in live_scenarios(variants):
         if case_id in done or (only and suite not in only):
             continue
-        if spent >= max_usd:
-            stopped = f"budget of ${max_usd:.2f} reached before {case_id}"
+        if budget.accounted + budget.per_call > budget.maximum:
+            stopped = f"budget cannot reserve ${call_budget_usd:.2f} before {case_id}"
             break
         print(f"Live: {case_id}", flush=True)
         bundle, gold = make(bases[split]), golds[split]
         trace = output / "live_traces" / f"{case_id.replace('/', '_')}.json"
         t0 = perf_counter()
         try:
-            first = proposer(bundle, trace)
+            first = budget.call(proposer, bundle, case=case_id, audit_path=trace)
+        except BudgetExceeded as e:
+            stopped = str(e)
+            break
         except Exception as e:  # a failed call is a recorded failure, not a fabricated plan
+            cases[:] = [c for c in cases if c["case"] != case_id]
             cases.append({"case": case_id, "suite": suite, "family": kind, "split": split, "expected_review": review,
                           "error": str(e)[:300], "seconds": perf_counter() - t0})
+            history.append({"case":case_id, "status":"failed", "error":str(e)[:300]})
+            spent = float(budget.accounted)
             log.emit(case=case_id, stage="agent", attempt=1, decision="error", detail=str(e)[:200], seconds=perf_counter() - t0, cost_usd=None)
             write()
             continue
@@ -346,7 +370,7 @@ def run_live_eval(bases, output, variants=1, max_usd=2.0, retries=1, proposer=No
             suggestion_correct = score(attempt(bundle, plan, checker=False), gold)["correct_recovery"]
 
         def retry_proposer(b, feedback=None):
-            return proposer(b, trace.with_name(trace.stem + "_retry.json"), feedback=feedback)
+            return budget.call(proposer, b, case=case_id, audit_path=trace.with_name(trace.stem + "_retry.json"), feedback=feedback)
 
         final = repair(bundle, case_id, retry_proposer, retries=retries, first=first, log=log, backoff=0)
         final_run = final["run"] or {"verdict": {"decision": "human_review", "failures": final["reasons"]}, "outcome": {}}
@@ -356,7 +380,9 @@ def run_live_eval(bases, output, variants=1, max_usd=2.0, retries=1, proposer=No
             run = attempt(bundle, fn(bundle))
             runs[name] = {"decision": run["verdict"]["decision"], "failures": run["verdict"]["failures"][:3], "seconds": run["seconds"], **score(run, gold, review)}
         cost = final["cost_usd"]
-        spent += cost
+        spent = float(budget.accounted)
+        cases[:] = [c for c in cases if c["case"] != case_id]
+        history.append({"case":case_id, "status":"complete", "error":None})
         cases.append({"case": case_id, "suite": suite, "family": kind, "split": split, "expected_review": review,
                       "plan": plan, "claude_seconds": audit.get("seconds"), "cost_usd": cost,
                       "suggestion_correct": suggestion_correct, "controller_trail": [{k: v for k, v in s.items() if k != "plan"} for s in final["trail"]],

@@ -37,6 +37,7 @@ def main():
     lev = sub.add_parser("live-eval", help="agent on every fault family; budget-capped and resumable")
     lev.add_argument("--variants", type=int, default=1); lev.add_argument("--max-usd", type=float, default=2.0)
     lev.add_argument("--retries", type=int, default=1)
+    lev.add_argument("--call-budget-usd", type=float, default=0.10)
     lev.add_argument("--suites", nargs="+", choices=["pilot", "heldout", "underspecified"])
     cand = with_split("candidate-experiment", "dev")
     cand.add_argument("--families", nargs="+", default=["date", "rename"], choices=PILOT_FAULTS)
@@ -74,7 +75,7 @@ def main():
         print(json.dumps(run_live_pilot(base, out, args.max_cases), indent=2))
     elif args.cmd == "live-eval":
         bases = {"dev": split_bundle(full, "dev"), "test": split_bundle(full, "test")}
-        result = run_live_eval(bases, out, args.variants, args.max_usd, args.retries, only=args.suites)
+        result = run_live_eval(bases, out, args.variants, args.max_usd, args.retries, only=args.suites, call_budget_usd=args.call_budget_usd)
         print(json.dumps({"spent_usd": result["spent_usd"], "stopped": result["stopped"], "summary": result["summary"]["all"],
                           "suggestions": result["suggestions"]}, indent=2))
     elif args.cmd == "candidate-experiment":
