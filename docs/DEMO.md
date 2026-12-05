@@ -1,0 +1,114 @@
+# PipelineMedic demo and submission guide
+
+The demo below uses the bundled public Olist sample and makes no model calls.
+Run commands from the repository root. Python 3.11+ is required.
+
+## Setup
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt -r requirements-ui.txt
+```
+
+## Five-minute demonstration
+
+1. Establish the clean report.
+
+   ```bash
+   ./run_local.sh baseline
+   ```
+
+   Expected: 5,000 orders, payment total `804051.47`, and 408 late deliveries
+   out of 4,864 eligible delivered orders. Late delivery excludes orders
+   without a delivered status or valid actual and estimated dates.
+
+2. Show an exact replay and its repair.
+
+   ```bash
+   ./run_local.sh demo --fault replay
+   ```
+
+   Expected: the unrepaired payment batch is duplicated. Excluding the exact
+   replay returns the total to `804051.47`. The checked repair is accepted.
+   Explain that multiple legitimate payments for an order remain in the data.
+   Replay detection uses table, batch identifier and payload hash together.
+
+3. Show why a plausible repair sometimes needs review.
+
+   ```bash
+   ./run_local.sh repair --fault undoc_combined --offline
+   ```
+
+   Expected: `human_review`. The source contract does not confirm the new
+   column meanings. The system keeps the original data and records its reasons.
+   This command defaults to the test split, so its totals need not match the
+   full-sample baseline. Review is a separate outcome from successful recovery.
+
+4. Open the interface.
+
+   ```bash
+   .venv/bin/streamlit run app.py
+   ```
+
+   Use Live repair demo for repair examples, and Results for the published
+   measurements. A fresh clone loads `results/` when local `artifacts/` files
+   are absent. Local runs take precedence. Keep historical model replay
+   separate from newly generated model outputs when presenting the results.
+
+## Tests and independent evidence
+
+```bash
+.venv/bin/python scripts/run_checks.py --ui
+.venv/bin/python scripts/verify_results.py --allow-historical
+.venv/bin/python scripts/replay_historical.py --archive results/historical_traces --output artifacts/replayed
+```
+
+The test runner records actual execution. Evidence validation checks file
+hashes and experiment labels. Historical replay reconstructs original model
+inputs and verifies their hashes before executing the saved plans. It needs
+no login. It does not measure a new model's performance.
+
+## Presentation
+
+The final ten-slide presentation is saved in the connected Slides viewer as
+**PipelineMedic Final Presentation**. It contains speaker notes explaining
+each result. Download a PowerPoint copy using the viewer's export control.
+The editable authoring source is [build_presentation.mjs](build_presentation.mjs).
+Its measurements come directly from the published result JSON files.
+
+Saved presentation page: `page_90f7ae31348081919c46bc0b549fee47`.
+
+The slides cover the problem, data, architecture, semantic verification,
+offline results, historical candidate comparison, checker controls, demo,
+limitations and team contributions. Source references appear in the notes
+and in the [four-page report](PipelineMedic_Final_Report.pdf).
+
+## Work still requiring a Claude login
+
+The broader live evaluation and twelve-pool candidate study are implemented,
+but their fresh model runs remain pending because authentication expired.
+The archived two-pool comparison shows no gain from three candidates over one.
+It cannot support a claim that the agent outperforms deterministic rules.
+
+After `claude auth login` succeeds:
+
+```bash
+.venv/bin/python scripts/run_research.py --allow-model-calls --max-usd 3 --variants 2
+```
+
+The shared ledger reserves estimated usage before each request. The configured
+budget may stop a run before completion. Authentication errors stop immediately.
+Review actual outcomes before publishing them, then run `publish_results.py`,
+`verify_results.py`, and `make_final_report.py`. Update slide 7 and the README
+to describe those fresh results. Never replace failures with assumed success.
+
+## Submission checklist
+
+- Submit `docs/PipelineMedic_Final_Report.pdf` as the final report if its stated
+  historical-evidence limitation is acceptable for the assignment.
+- Export the saved ten-slide deck from the viewer for presentation.
+- Include the repository URL: https://github.com/siddhi1703/pipelinemedic.
+- Verify that the team names and shared contributions are accurate.
+- Retain all failures, review outcomes and evidence labels when describing results.
+
+Both team members shared implementation, testing, analysis and writing equally.

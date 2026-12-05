@@ -328,6 +328,7 @@ def run_live_eval(bases, output, variants=1, max_usd=2.0, retries=1, proposer=No
         raise ValueError("Legacy live results have no budget ledger; use a new output directory rather than resetting spend")
     spent = float(budget.accounted)
     stopped = None
+    expected_ids = {c[0] for c in live_scenarios(variants) if not only or c[1] in only}
 
     def write():
         methods = ["agent_alone", "agent_with_verifier", "controller", "inferring_rules_with_verifier", "fixed_rules_with_verifier"]
@@ -340,6 +341,10 @@ def run_live_eval(bases, output, variants=1, max_usd=2.0, retries=1, proposer=No
         save_json(path, {"status": "scaled live evaluation; pilot families on the dev split, held-out and under-specified on the test split",
                          "evaluation_identity": identity,
                          "variants": variants, "max_usd": max_usd, "spent_usd": spent, "stopped": stopped, "retries": retries,
+                         "expected_cases": len(expected_ids),
+                         "completed_cases": sum(c["case"] in expected_ids and "runs" in c for c in cases),
+                         "failed_cases": sum(c["case"] in expected_ids and "error" in c for c in cases),
+                         "summary_denominator": "completed cases only; failed and pending cases are counted separately",
                          "data_splits": {s: _split_info(b, s) for s, b in bases.items()},
                          "summary": summary,
                          "attempt_history": history, "budget_ledger": "requests_budget.json",

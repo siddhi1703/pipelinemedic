@@ -109,13 +109,14 @@ def main():
         print(json.dumps(summary, indent=2))
     else:
         b = inject(base, args.fault)
+        before = attempt(b, NOOP, checker=False)
         if args.agent:
             from .agent import propose
             plan, _ = propose(b, out / "demo_claude.json")
         else:
             plan = fixed_plan(b)
         run = attempt(b, plan, db_path=out / "accepted.duckdb")
-        save_json(out / "demo.json", {"fault": args.fault, "method": "Claude CLI" if args.agent else "fixed rules", "plan": plan, "decision": run["verdict"], "metrics": run["outcome"].get("metrics"), "ledger": run["outcome"].get("ledger")})
+        save_json(out / "demo.json", {"fault": args.fault, "method": "Claude CLI" if args.agent else "fixed rules", "unchecked_before_metrics":before["outcome"].get("metrics"), "plan": plan, "decision": run["verdict"], "metrics": run["outcome"].get("metrics"), "ledger": run["outcome"].get("ledger")})
         print((out / "demo.json").read_text())
 
 if __name__ == "__main__":

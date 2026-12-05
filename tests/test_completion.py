@@ -261,6 +261,9 @@ class LiveEvalTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = run_live_eval(self.bases, tmp, proposer=agent)
             self.assertEqual(len(out["cases"]), 17)
+            self.assertEqual(out["expected_cases"],17)
+            self.assertEqual(out["completed_cases"],17)
+            self.assertEqual(out["failed_cases"],0)
             first = len(calls)
             again = run_live_eval(self.bases, tmp, proposer=agent)
             self.assertEqual(len(calls), first)  # finished cases are not re-billed
@@ -285,6 +288,9 @@ class LiveEvalTests(unittest.TestCase):
             out = run_live_eval(self.bases, tmp, proposer=broken, only=["heldout"])
             self.assertEqual(len(out["cases"]), 6)
             self.assertTrue(all(c["error"] == "Claude CLI is not installed" for c in out["cases"]))
+            self.assertEqual(out["expected_cases"],6)
+            self.assertEqual(out["completed_cases"],0)
+            self.assertEqual(out["failed_cases"],6)
 
 
 class MonitoringTests(unittest.TestCase):
