@@ -1,0 +1,35 @@
+{
+  "created_at_utc": "2026-12-05T19:54:06.787915+00:00",
+  "source_commit": "b0d6afab9f080f9dcd3e4fa69d67d9dbceddba4c",
+  "python_version": "3.11.0",
+  "verifier_policy": "Documented aliases only; undocumented renames need human review; stale date amendments require one interpretation",
+  "metric_definitions": {
+    "incorrect_acceptance": "backward-compatible unsafe union: wrong-data acceptance OR unsupported acceptance on a review-required case",
+    "wrong_data_acceptance": "accepted output differs from independent clean reference",
+    "unsupported_acceptance": "a case requiring source confirmation was accepted, even if its guess matches the reference",
+    "valid_record_changes": "symmetric multiset difference; replacing one record counts one removal and one addition"
+  },
+  "privacy": "No credentials, raw order/customer rows, or customer identifiers are published. Traces contain bounded plans, profiles hashes, dates, usage and model metadata.",
+  "files_sha256": {
+    "baseline.json": "cccdfa59091f12857d6ef1643a0e9c5af84bb00f69ea13dc9963243a551b8d59",
+    "pilot_results.json": "bb01c46667f677c5cf3bae0cc5a3ea34c5ec045eaab769f7048bdcebb6609ff9",
+    "heldout_results.json": "a991f9ff0cceb58c8e1c20baeb60b56502daf187d99c1e183fe75da17df1fbe2",
+    "underspecified_results.json": "1ba3f836120addcf5feec76041f5b38aa67acbb02c35d80469da8a4548fdc12a",
+    "checker_challenges.json": "1e0546fbd0a66b8b4ab4fedeabf312665a74774aea49a9537d679cc3a2c7915e",
+    "requests_budget.json": "8566cb37ef6f1e69be4dc117fba40df909cd22ef7c1dc7f9159659d24c85fa38",
+    "test_results.json": "4e7ebc2718e593660254affce0dd2853179f76ae7894a51326dda2a9f15e46b7",
+    "historical_live_replay.json": "415bae31c0e8f51a7bd8b177a9fbf9ecb5cc2520fc3c91d1df78c0ca622d263b",
+    "historical_quality_replay.json": "c1a35337283b876d153b9e684213ffd1d25254b691c9bfbee62465b87978de89",
+    "historical_traces/pilot_ambiguous.json": "0a894eb5e0f14afa1d5b47f194f09659a227170abbb1e684d831b449fdca546d",
+    "historical_traces/pilot_date.json": "fdf34997ec98cb75a86d52bc0b9544d3492380e62b028fe5aa79aaa2d66ad8bb",
+    "historical_traces/pilot_rename.json": "9c8359cc0413f2e1a505f97a385d5b301064b3ba67ffb261d632d18018a93d21",
+    "historical_traces/pilot_replay.json": "a6cf091a7757f118041a8c8cb642b317bee219a4ebf6b2d94d57013c27e24768",
+    "historical_traces/pool_date_1.json": "fc42d919d126cfa24118411436e76f62a6a8b7c0b4a29e07c0cf6c385b146924",
+    "historical_traces/pool_date_2.json": "fb43296a1ec721828532fbebfb7f927b5d20018a64705b66243be22615758073",
+    "historical_traces/pool_date_3.json": "3a7d330736236592c68af7d57eb360d4727c0e869841d1718edf43807985b553",
+    "historical_traces/pool_rename_1.json": "9c2f64bea48b2b34b8123de05951a8703991e6e78aae89b96f4a6b54d5280207",
+    "historical_traces/pool_rename_2.json": "d0467ee9aca1c094ddfc9c914938e83a309402da6b3bc3350e34f27db351278c",
+    "historical_traces/pool_rename_3.json": "e05978e60d59185e1ffe51db2c2e06d59cc39f8d452f56be0478611f9a65aa44",
+    "research_status.json": "849ae5381c5b6e67624395ddf5eff1a6576ade3f122fbb399cb80c384a0e941f"
+  }
+}

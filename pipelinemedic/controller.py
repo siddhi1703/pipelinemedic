@@ -76,7 +76,7 @@ def repair(bundle, case="incident", proposer=None, retries=2, fallbacks=("inferr
                     "seconds": time.perf_counter() - t0, "cost_usd": None}
             trail.append(step)
             log.emit(case=case, **step)
-            if proposer is None:
+            if proposer is None or getattr(e,"permanent",False):
                 break
             time.sleep(backoff * (2 ** i) if backoff else 0)
             continue

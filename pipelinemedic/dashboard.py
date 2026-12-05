@@ -24,6 +24,9 @@ SOURCES = {
     "under": "underspecified_results.json",
     "live_eval": "live_eval_results.json",
     "repair": "repair.json",
+    "quality": "verifier_quality_results.json",
+    "historical_live": "historical_live_replay.json",
+    "historical_quality": "historical_quality_replay.json",
 }
 
 # Alert thresholds over the most recent WINDOW finished incidents.
@@ -72,6 +75,9 @@ def collect(artifacts):
     data = {}
     for key, name in SOURCES.items():
         path = artifacts / name
+        published=Path(__file__).resolve().parent.parent/'results'/name
+        if not path.exists() and artifacts.resolve()==(Path(__file__).resolve().parent.parent/'artifacts').resolve() and published.exists():
+            path=published
         try:
             data[key] = json.loads(path.read_text()) if path.exists() else None
         except ValueError:
@@ -224,7 +230,7 @@ $('gen').textContent = 'Generated ' + D.generated_at;
     ['Payment total', m ? money(m.payment_total) : '—'],
     ['Late delivery rate', m?.late_delivery_rate != null ? (m.late_delivery_rate * 100).toFixed(2) + '%' : '—'],
     ['Baseline verdict', v ? pill(v) : '—'],
-    ['Wrong acceptances (verified)', String(wrong)],
+    ['Unsafe acceptances (verified)', String(wrong)],
     ['Live agent spend', usd(live)],
   ];
   $('kpis').innerHTML = k.map(([l, v]) => `<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div></div>`).join('');
@@ -249,7 +255,7 @@ $('gen').textContent = 'Generated ' + D.generated_at;
       pct(rev.filter(c => c.runs[run].appropriate_review).length, rev.length),
       wrong ? `<b style="color:var(--bad)">${wrong}</b>` : '0', '—']);
   }
-  $('score').innerHTML = rows.length ? table(['Suite', 'Method', 'Correct recoveries', 'Appropriate reviews', 'Wrong acceptances', 'Mean runtime'], rows) : missing('evaluate');
+  $('score').innerHTML = rows.length ? table(['Suite', 'Method', 'Correct recoveries', 'Appropriate reviews', 'Unsafe acceptances', 'Mean runtime'], rows) : missing('evaluate');
 })();
 
 // Human-review queue
@@ -291,16 +297,23 @@ $('gen').textContent = 'Generated ' + D.generated_at;
 
 // Live agent
 (() => {
-  const cs = D.live?.cases;
+  const historical = !D.live?.cases && D.historical_live?.cases;
+  const cs = D.live?.cases || D.historical_live?.cases;
   if (!cs) { $('live').innerHTML = missing('live-pilot'); return; }
-  $('live').innerHTML = table(['Fault', 'Agent alone', 'With verifier', 'Correct', 'Latency', 'Cost'], cs.map(c => c.runs ? [
+  $('live').innerHTML = (historical ? '<p>Historical trace replay; no new model calls. The archived date proposal fails.</p>' : '') + table(['Fault', 'Agent alone', 'With verifier', 'Correct', 'Latency', 'Cost'], cs.map(c => c.runs ? [
     esc(c.family), pill(c.runs.agent_alone.decision), pill(c.runs.agent_with_verifier.decision),
     (c.family === 'ambiguous' ? c.runs.agent_with_verifier.appropriate_review : c.runs.agent_with_verifier.correct_recovery) ? '✓' : '✗',
-    c.claude_seconds.toFixed(1) + 's', usd(c.estimated_cost_usd)] : [esc(c.family), pill('error'), '', esc(c.error), '', '']));
+    (c.claude_seconds ?? c.original_model_seconds ?? 0).toFixed(1) + 's', usd(c.estimated_cost_usd ?? c.reported_original_cost_usd)] : [esc(c.family), pill('error'), '', esc(c.error), '', '']));
 })();
 
 // Candidates
 (() => {
+  const quality = D.quality && D.quality?.complete_pools === D.quality?.expected_pools && !D.quality?.stopped ? D.quality : D.historical_quality;
+  if (quality?.summary) {
+    $('cands').innerHTML = '<p>' + esc(quality.status) + '</p>' + table(['Checker / N', 'Cases', 'Correct recoveries', 'Correct reviews', 'Unsafe acceptances'],
+      Object.entries(quality.summary).map(([k,r]) => [esc(k),r.cases,r.correct_recoveries,r.appropriate_reviews ?? 'n/a',r.unsafe_acceptances]));
+    return;
+  }
   const rs = D.candidates?.results;
   if (!rs) { $('cands').innerHTML = missing('candidate-experiment'); return; }
   $('cands').innerHTML = table(['Fault', 'N', 'Candidates', '1 candidate', 'Best of N', 'Distinct plans', 'Cost'], rs.map(r => [
@@ -356,7 +369,7 @@ $('gen').textContent = 'Generated ' + D.generated_at;
   const rows = Object.entries(u.summary).map(([m, x]) => [names[m] || esc(m), pct(x.correct_recoveries, x.repairable_cases), pct(x.appropriate_reviews, x.review_cases),
     x.incorrect_acceptances ? `<b style="color:var(--bad)">${x.incorrect_acceptances}</b>` : '0']);
   $('under').innerHTML = `<p class="small">Faults the contract does not document; ${esc(u.data_split?.split || '')} split (${u.data_split?.orders ?? '?'} orders). Expected handling: ${Object.entries(u.expected_handling).map(([f, e]) => `${esc(f)} → ${esc(e)}`).join(', ')}.</p>` +
-    table(['Method', 'Correct recoveries', 'Appropriate reviews', 'Wrong acceptances'], rows);
+    table(['Method', 'Correct recoveries', 'Appropriate reviews', 'Unsafe acceptances'], rows);
 })();
 
 // Scaled live evaluation
@@ -370,7 +383,7 @@ $('gen').textContent = 'Generated ' + D.generated_at;
       x.incorrect_acceptances ? `<b style="color:var(--bad)">${x.incorrect_acceptances}</b>` : '0']);
   const errs = (L.cases || []).filter(c => c.error).length;
   $('liveeval').innerHTML = `<p class="small">${(L.cases || []).length} live cases · spent ${usd(L.spent_usd)} of ${usd(L.max_usd)} · ${errs} failed calls${L.stopped ? ' · ' + esc(L.stopped) : ''} · escalated plans that would have been right: ${pct(L.suggestions?.plan_would_have_been_correct || 0, L.suggestions?.escalated_with_plan || 0)}</p>` +
-    table(['Suite', 'Method', 'Correct recoveries', 'Appropriate reviews', 'Wrong acceptances'], rows);
+    table(['Suite', 'Method', 'Correct recoveries', 'Appropriate reviews', 'Unsafe acceptances'], rows);
 })();
 
 // Controller events
