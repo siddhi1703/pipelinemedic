@@ -47,6 +47,8 @@ def main():
     quality.add_argument("--n",type=int,default=3)
     quality.add_argument("--max-usd",type=float,default=3.0)
     quality.add_argument("--call-budget-usd",type=float,default=.10)
+    quality.add_argument("--cached-only",action="store_true")
+    quality.add_argument("--output-dir",default="artifacts")
     rep = with_split("repair", "test", help="one incident through retry + fallback, logged to artifacts/events.jsonl")
     rep.add_argument("--fault", required=True, choices=PILOT_FAULTS + HELDOUT_FAULTS + list(FAMILIES))
     rep.add_argument("--variant", type=int, default=0); rep.add_argument("--retries", type=int, default=2)
@@ -87,7 +89,7 @@ def main():
         print(json.dumps(run_candidate_experiment(base, out, tuple(args.families), args.n), indent=2))
     elif args.cmd == "verifier-study":
         from .experiments import run_quality
-        result=run_quality(base,out,args.variants,args.n,args.max_usd,args.call_budget_usd,split=args.split)
+        result=run_quality(base,args.output_dir,args.variants,args.n,args.max_usd,args.call_budget_usd,split=args.split,cached_only=args.cached_only)
         print(json.dumps({"summary":result["summary"],"stopped":result["stopped"]},indent=2))
     elif args.cmd == "repair":
         from .controller import EventLog, repair

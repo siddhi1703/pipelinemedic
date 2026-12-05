@@ -16,7 +16,7 @@ QUALITY_FAMILIES = [
     ("underspecified", "undoc_rename_item_pair")]
 
 def run_quality(base, output, variants=2, n=3, max_usd=3.0, call_budget_usd=.10,
-                proposer=None, families=None, split="test"):
+                proposer=None, families=None, split="test", cached_only=False):
     from .agent import propose, SYSTEM
     if variants < 1 or n < 2:
         raise ValueError("Use at least one variant and two candidates")
@@ -40,6 +40,8 @@ def run_quality(base, output, variants=2, n=3, max_usd=3.0, call_budget_usd=.10,
             if pool.get("identity") != identity or pool.get("input_sha256") != fingerprint(bundle):
                 raise ValueError("Candidate cache uses different data, prompt, or policy; use a new output directory")
             while len(pool["candidates"]) < n:
+                if cached_only:
+                    raise ValueError(f"Missing complete cached pool for {case}; cached-only mode never calls a model")
                 index = len(pool["candidates"])
                 try:
                     print(f"Candidate pool: {case} draw {index+1}/{n}", flush=True)
