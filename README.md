@@ -200,3 +200,9 @@ with source knowledge. Repair operations use copies, decisions are audited,
 and model requests omit customer rows and identifiers.
 
 Both team members shared implementation, testing, analysis and writing equally.
+
+## License
+
+PipelineMedic source code is available under the [MIT License](LICENSE).
+The bundled Olist sample remains under CC BY-NC-SA 4.0, separately from the
+code. See [the data license](data/olist_5000/LICENSE.md) for attribution and terms.
