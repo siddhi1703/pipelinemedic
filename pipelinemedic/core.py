@@ -175,12 +175,19 @@ def validate_plan(plan):
     if len(plan["operations"]) > 20:
         raise PipelineError("Operation budget exceeded")
     for op in plan["operations"]:
+        if not isinstance(op, dict):
+            raise PipelineError("Each operation must be a JSON object")
         if op.get("op") not in {"rename_column", "parse_date", "skip_replayed_batches"}:
             raise PipelineError("Operation is not approved")
         if op["op"] != "skip_replayed_batches" and op.get("table") not in KEYS:
             raise PipelineError("Unknown table")
-        if op["op"] == "parse_date" and op.get("column") not in DATE_COLUMNS[op["table"]]:
-            raise PipelineError("Only declared date fields may be parsed")
+        if op["op"] == "rename_column" and not all(isinstance(op.get(k), str) and op[k] for k in ("source", "target")):
+            raise PipelineError("rename_column needs non-empty string source and target")
+        if op["op"] == "parse_date":
+            if op.get("column") not in DATE_COLUMNS[op["table"]]:
+                raise PipelineError("Only declared date fields may be parsed")
+            if not isinstance(op.get("format"), str) or not op["format"]:
+                raise PipelineError("parse_date needs a non-empty string format")
     return plan
 
 def execute(bundle, plan, db_path=None):
