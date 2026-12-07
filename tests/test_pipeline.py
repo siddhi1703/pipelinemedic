@@ -105,6 +105,10 @@ class PipelineTests(unittest.TestCase):
         bad_ops = [
             "rename_column",                                                         # not an object
             None,
+            {"op": []},
+            {"op": {}},
+            {"op": "rename_column", "table": [], "source": "a", "target": "b"},
+            {"op": "parse_date", "table": {}, "column": "order_purchase_timestamp", "format": "%Y-%m-%d"},
             {"op": "rename_column", "table": "payments", "target": "payment_value"},  # no source
             {"op": "rename_column", "table": "payments", "source": 3, "target": "payment_value"},
             {"op": "parse_date", "table": "orders", "column": "order_purchase_timestamp"},  # no format
@@ -127,6 +131,18 @@ class PipelineTests(unittest.TestCase):
         for planner in (fixed_plan, infer_plan):
             with self.subTest(planner=planner.__name__):
                 self.assertNotEqual(attempt(bundle, planner(bundle))["verdict"]["decision"], "accept")
+
+    @patch("pipelinemedic.agent.shutil.which", return_value="/mock/claude")
+    @patch("pipelinemedic.agent.subprocess.run")
+    def test_malformed_cli_operation_reaches_verified_fallback(self, run, which):
+        from pipelinemedic.controller import repair
+        bad_plan = {"operations": [{"op": []}], "human_review": False}
+        run.return_value = SimpleNamespace(returncode=0, stdout=json.dumps({"structured_output": bad_plan}))
+        result = repair(self.base, proposer=propose, retries=0, backoff=0)
+        self.assertEqual(result["trail"][0]["decision"], "error")
+        self.assertEqual(result["decision"], "accept")
+        self.assertNotEqual(result["source"], "agent")
+        self.assertEqual(result["run"]["outcome"]["metrics"]["payment_total"], "50.00")
 
     def test_column_collision_cannot_overwrite_valid_data(self):
         p={"operations":[{"op":"rename_column","table":"payments","source":"payment_sequential","target":"payment_value"}],"human_review":False}

@@ -281,3 +281,9 @@ must confirm every valid source record and report total is preserved before a
 candidate is promoted; ambiguous cases go to a human; the model sees no customer
 rows and executes no code; failed live calls are recorded as failures, never
 replaced with fabricated successes.
+
+## License
+
+PipelineMedic source code is available under the [MIT License](LICENSE).
+The bundled Olist sample remains under CC BY-NC-SA 4.0, separately from the
+code. See [the data license](data/olist_5000/LICENSE.md) for attribution and terms.
