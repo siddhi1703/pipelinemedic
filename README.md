@@ -112,8 +112,8 @@ the full checker rejects three corrupt outputs while schema-only checks accept
 all three. These controls do not estimate how often an agent produces them.
 
 The broader paired-study implementation covers six families and two variants
-on the test split (12 pools, three proposals each). Fresh execution is pending
-renewed Claude authentication. It does not substitute mocks or generated
+on the test split (12 pools, three proposals each). Fresh execution remains
+pending. It does not substitute mocks or generated
 numbers for live results.
 
 ### Metric definitions
@@ -153,7 +153,8 @@ numbers for live results.
 `results/test_results.json` records actual executed tests and UI outcomes.
 The report does not equate test discovery with test success.
 
-For a **new live run**, first authenticate with `claude auth login`, then:
+For a **new live run**, first authenticate with `claude auth login` and confirm
+your account's usage coverage and authorization, then:
 
 ```bash
 .venv/bin/python scripts/run_research.py --allow-model-calls --max-usd 3 --variants 2

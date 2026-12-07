@@ -83,14 +83,16 @@ offline results, historical candidate comparison, checker controls, demo,
 limitations and team contributions. Source references appear in the notes
 and in the [four-page report](PipelineMedic_Final_Report.pdf).
 
-## Work still requiring a Claude login
+## Remaining live-model evaluation
 
 The broader live evaluation and twelve-pool candidate study are implemented,
-but their fresh model runs remain pending because authentication expired.
+but their fresh model runs remain pending. The previous attempt failed because
+authentication expired; signing in alone does not confirm usage coverage.
 The archived two-pool comparison shows no gain from three candidates over one.
 It cannot support a claim that the agent outperforms deterministic rules.
 
-After `claude auth login` succeeds:
+After `claude auth login` succeeds and usage coverage and execution permission
+are confirmed:
 
 ```bash
 .venv/bin/python scripts/run_research.py --allow-model-calls --max-usd 3 --variants 2

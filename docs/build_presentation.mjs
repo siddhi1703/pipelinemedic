@@ -100,11 +100,11 @@ export default async function build({ presentation, input }) {
       const x=q.summary[key];rows.push([label,String(n),`${x.correct_recoveries}/${x.cases}`,String(x.unsafe_acceptances)]);
     }
     const s=slide('Extra candidates showed no gain',7,
-      'Historical model evidence, not a fresh study. Source: results/historical_quality_replay.json and historical_traces. Two original full-sample cases, renamed column and changed dates, each have three genuine saved proposals. Original input hashes are reconstructed and verified. Budget one evaluates the first candidate. Budget three chooses the first accepted plan, then review, then rejection. Full and schema-only checkers use the same pool, so model sampling cannot explain a difference between checker conditions. All four settings recover only the renamed-column case. The saved date proposals fail. Original model identity was not recorded. Fresh 12-pool testing is pending renewed authentication.');
+      'Historical model evidence, not a fresh study. Source: results/historical_quality_replay.json and historical_traces. Two original full-sample cases, renamed column and changed dates, each have three genuine saved proposals. Original input hashes are reconstructed and verified. Budget one evaluates the first candidate. Budget three chooses the first accepted plan, then review, then rejection. Full and schema-only checkers use the same pool, so model sampling cannot explain a difference between checker conditions. All four settings recover only the renamed-column case. The saved date proposals fail. Original model identity was not recorded. Fresh 12-pool testing remains pending.');
     text(s,'Historical Claude proposals: 2 cases, 3 saved plans per case',64,135,1140,65,25);
     table(s,rows,[290,260,300,302],220,300,22);
     text(s,'Both checkers reuse the same saved plans. The date case fails.',64,555,1140,55,24,true);
-    text(s,'Fresh 12-pool study awaits login. Original model version is unavailable.',64,620,1140,40,21);
+    text(s,'Fresh 12-pool study remains pending. Original model version is unavailable.',64,620,1140,40,21);
   }
   if (input.start <= 8 && input.end >= 8) {
     const s=slide('The full checker catches these known corrupt outputs',8,
