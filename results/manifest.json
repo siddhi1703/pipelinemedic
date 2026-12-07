@@ -1,6 +1,6 @@
 {
-  "created_at_utc": "2026-12-05T19:54:06.787915+00:00",
-  "source_commit": "b0d6afab9f080f9dcd3e4fa69d67d9dbceddba4c",
+  "created_at_utc": "2026-12-07T22:54:09.581862+00:00",
+  "source_commit": "c0e9cf52dbd5264e1b162bba1f4da17463f72fd7",
   "python_version": "3.11.0",
   "verifier_policy": "Documented aliases only; undocumented renames need human review; stale date amendments require one interpretation",
   "metric_definitions": {
@@ -17,7 +17,7 @@
     "underspecified_results.json": "1ba3f836120addcf5feec76041f5b38aa67acbb02c35d80469da8a4548fdc12a",
     "checker_challenges.json": "1e0546fbd0a66b8b4ab4fedeabf312665a74774aea49a9537d679cc3a2c7915e",
     "requests_budget.json": "8566cb37ef6f1e69be4dc117fba40df909cd22ef7c1dc7f9159659d24c85fa38",
-    "test_results.json": "4e7ebc2718e593660254affce0dd2853179f76ae7894a51326dda2a9f15e46b7",
+    "test_results.json": "c0cd29367d0e2ad63997450358802a01181374d09b761c665d9891f864d78802",
     "historical_live_replay.json": "415bae31c0e8f51a7bd8b177a9fbf9ecb5cc2520fc3c91d1df78c0ca622d263b",
     "historical_quality_replay.json": "c1a35337283b876d153b9e684213ffd1d25254b691c9bfbee62465b87978de89",
     "historical_traces/pilot_ambiguous.json": "0a894eb5e0f14afa1d5b47f194f09659a227170abbb1e684d831b449fdca546d",
@@ -30,6 +30,6 @@
     "historical_traces/pool_rename_1.json": "9c2f64bea48b2b34b8123de05951a8703991e6e78aae89b96f4a6b54d5280207",
     "historical_traces/pool_rename_2.json": "d0467ee9aca1c094ddfc9c914938e83a309402da6b3bc3350e34f27db351278c",
     "historical_traces/pool_rename_3.json": "e05978e60d59185e1ffe51db2c2e06d59cc39f8d452f56be0478611f9a65aa44",
-    "research_status.json": "849ae5381c5b6e67624395ddf5eff1a6576ade3f122fbb399cb80c384a0e941f"
+    "research_status.json": "ee3e40776b907b9826af2e4c2944e42d44fd8dd59f2e4ff1448242d56b9c7320"
   }
 }
