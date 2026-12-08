@@ -1,0 +1,55 @@
+{
+  "provider": "Claude CLI",
+  "evidence_sha256": "988ab8d3f3e06bd9c5611bdfb298a2a00906fc5d1c1da17df9ca8ebd9e597ba3",
+  "plan": {
+    "operations": [
+      {
+        "op": "rename_column",
+        "table": "payments",
+        "source": "pay_method",
+        "target": "payment_type"
+      },
+      {
+        "op": "rename_column",
+        "table": "payments",
+        "source": "num_installments",
+        "target": "payment_installments"
+      }
+    ],
+    "human_review": true,
+    "reason": "payments table has undocumented column renames: batch contains 'pay_method' and 'num_installments' but contract expects 'payment_type' and 'payment_installments'. Types match (text and integer respectively), suggesting logical equivalence, but lack of documented aliases prevents confident automated repair. All date columns across tables are already in target format; no date parsing required."
+  },
+  "feedback_categories_only": false,
+  "privacy_policy": "metadata-only-v1",
+  "isolated_working_directory": true,
+  "seconds": 37.907791166973766,
+  "cli_version": "2.1.283 (Claude Code)",
+  "model_ids": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "estimated_cost_usd": 0.022203,
+  "usage": {
+    "input_tokens": 3283,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 3784,
+    "output_tokens_details": {
+      "thinking_tokens": 3241
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "budget_usd": 0.1,
+  "tools_enabled": false,
+  "hidden_reference_access": false
+}

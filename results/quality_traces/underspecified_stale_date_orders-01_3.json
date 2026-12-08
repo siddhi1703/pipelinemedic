@@ -1,0 +1,73 @@
+{
+  "provider": "Claude CLI",
+  "evidence_sha256": "f5d516282a3ddd2c9c72b685ae8a7994d48323c3449ea171655acc8ddc1c3f7f",
+  "plan": {
+    "operations": [
+      {
+        "op": "parse_date",
+        "table": "orders",
+        "column": "order_purchase_timestamp",
+        "format": "%d/%m/%Y %H:%M:%S"
+      },
+      {
+        "op": "parse_date",
+        "table": "orders",
+        "column": "order_approved_at",
+        "format": "%d/%m/%Y %H:%M:%S"
+      },
+      {
+        "op": "parse_date",
+        "table": "orders",
+        "column": "order_delivered_carrier_date",
+        "format": "%d/%m/%Y %H:%M:%S"
+      },
+      {
+        "op": "parse_date",
+        "table": "orders",
+        "column": "order_delivered_customer_date",
+        "format": "%d/%m/%Y %H:%M:%S"
+      },
+      {
+        "op": "parse_date",
+        "table": "orders",
+        "column": "order_estimated_delivery_date",
+        "format": "%d/%m/%Y %H:%M:%S"
+      }
+    ],
+    "reason": "orders table contains 5 date columns stored in European format (dd/mm/yyyy with slashes) that differ from both the documented and target ISO formats (yyyy-mm-dd). Each column shows exactly one consistent shape and one unambiguous candidate format; no day/month ambiguity exists. Convert to target format using the confirmed source format %d/%m/%Y %H:%M:%S. items.shipping_limit_date and payments require no changes.",
+    "human_review": false
+  },
+  "feedback_categories_only": false,
+  "privacy_policy": "metadata-only-v1",
+  "isolated_working_directory": true,
+  "seconds": 29.15844854200259,
+  "cli_version": "2.1.283 (Claude Code)",
+  "model_ids": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "estimated_cost_usd": 0.01948,
+  "usage": {
+    "input_tokens": 3275,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 3241,
+    "output_tokens_details": {
+      "thinking_tokens": 2490
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "budget_usd": 0.1,
+  "tools_enabled": false,
+  "hidden_reference_access": false
+}

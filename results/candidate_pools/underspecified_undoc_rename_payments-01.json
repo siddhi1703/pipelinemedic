@@ -1,0 +1,179 @@
+{
+  "case": "underspecified/undoc_rename_payments-01",
+  "suite": "underspecified",
+  "family": "undoc_rename_payments",
+  "variant": 0,
+  "expected_review": true,
+  "identity": "caa4766c3d06dfeca5b98ac03fdd01bfbfd437f485ea13646be93f6f78d82688",
+  "input_sha256": "47f638d9a0bf7a2f90c798f7a308ed05d4643abd67b4f2af0b5f4943bc4124f2",
+  "source": "Claude CLI",
+  "candidates": [
+    {
+      "plan": {
+        "operations": [],
+        "human_review": true,
+        "reason": "Payments table schema mismatch: batch manifest contains column 'amount_brl' but contract expects 'payment_value'. No alias documented. Undocumented column rename requires human verification to confirm this is the correct mapping before repair proceeds."
+      },
+      "audit": {
+        "provider": "Claude CLI",
+        "evidence_sha256": "11623d1f2a16f87a566411b2a6f6a8588bfb5be84e2465d8f4d421bc757c4a90",
+        "plan": {
+          "operations": [],
+          "human_review": true,
+          "reason": "Payments table schema mismatch: batch manifest contains column 'amount_brl' but contract expects 'payment_value'. No alias documented. Undocumented column rename requires human verification to confirm this is the correct mapping before repair proceeds."
+        },
+        "feedback_categories_only": false,
+        "privacy_policy": "metadata-only-v1",
+        "isolated_working_directory": true,
+        "seconds": 47.41507095901761,
+        "cli_version": "2.1.283 (Claude Code)",
+        "model_ids": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "estimated_cost_usd": 0.029549,
+        "usage": {
+          "input_tokens": 3284,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 5253,
+          "output_tokens_details": {
+            "thinking_tokens": 4698
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "budget_usd": 0.1,
+        "tools_enabled": false,
+        "hidden_reference_access": false,
+        "budget_request_id": 20
+      },
+      "error": null
+    },
+    {
+      "plan": {
+        "operations": [
+          {
+            "op": "rename_column",
+            "table": "payments",
+            "source": "amount_brl",
+            "target": "payment_value"
+          }
+        ],
+        "human_review": true,
+        "reason": "Payments table schema mismatch: batch received column 'amount_brl' but contract specifies 'payment_value'. This is an undocumented rename. While both are decimal type at the same position, the semantic meaning ('amount_brl' suggests Brazilian Real currency) requires human verification that this correctly maps to the documented 'payment_value' field."
+      },
+      "audit": {
+        "provider": "Claude CLI",
+        "evidence_sha256": "11623d1f2a16f87a566411b2a6f6a8588bfb5be84e2465d8f4d421bc757c4a90",
+        "plan": {
+          "operations": [
+            {
+              "op": "rename_column",
+              "table": "payments",
+              "source": "amount_brl",
+              "target": "payment_value"
+            }
+          ],
+          "human_review": true,
+          "reason": "Payments table schema mismatch: batch received column 'amount_brl' but contract specifies 'payment_value'. This is an undocumented rename. While both are decimal type at the same position, the semantic meaning ('amount_brl' suggests Brazilian Real currency) requires human verification that this correctly maps to the documented 'payment_value' field."
+        },
+        "feedback_categories_only": false,
+        "privacy_policy": "metadata-only-v1",
+        "isolated_working_directory": true,
+        "seconds": 42.12988029199187,
+        "cli_version": "2.1.283 (Claude Code)",
+        "model_ids": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "estimated_cost_usd": 0.024018,
+        "usage": {
+          "input_tokens": 3288,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 4146,
+          "output_tokens_details": {
+            "thinking_tokens": 3588
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "budget_usd": 0.1,
+        "tools_enabled": false,
+        "hidden_reference_access": false,
+        "budget_request_id": 21
+      },
+      "error": null
+    },
+    {
+      "plan": {
+        "operations": [],
+        "human_review": true,
+        "reason": "Payments table has undocumented column mismatch: batch contains 'amount_brl' at position 5, but contract specifies 'payment_value'. Although both are decimal type at the same position, this rename is undocumented and requires human review to confirm the mapping (names and types alone do not establish column meaning). All documented date columns in orders and items tables have formats already matching the target ISO format '%Y-%m-%d %H:%M:%S' and require no conversion."
+      },
+      "audit": {
+        "provider": "Claude CLI",
+        "evidence_sha256": "11623d1f2a16f87a566411b2a6f6a8588bfb5be84e2465d8f4d421bc757c4a90",
+        "plan": {
+          "operations": [],
+          "human_review": true,
+          "reason": "Payments table has undocumented column mismatch: batch contains 'amount_brl' at position 5, but contract specifies 'payment_value'. Although both are decimal type at the same position, this rename is undocumented and requires human review to confirm the mapping (names and types alone do not establish column meaning). All documented date columns in orders and items tables have formats already matching the target ISO format '%Y-%m-%d %H:%M:%S' and require no conversion."
+        },
+        "feedback_categories_only": false,
+        "privacy_policy": "metadata-only-v1",
+        "isolated_working_directory": true,
+        "seconds": 65.00006874999963,
+        "cli_version": "2.1.283 (Claude Code)",
+        "model_ids": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "estimated_cost_usd": 0.038102,
+        "usage": {
+          "input_tokens": 3287,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 6963,
+          "output_tokens_details": {
+            "thinking_tokens": 6341
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "budget_usd": 0.1,
+        "tools_enabled": false,
+        "hidden_reference_access": false,
+        "budget_request_id": 22
+      },
+      "error": null
+    }
+  ]
+}

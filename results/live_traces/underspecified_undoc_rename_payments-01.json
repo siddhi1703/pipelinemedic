@@ -1,0 +1,49 @@
+{
+  "provider": "Claude CLI",
+  "evidence_sha256": "11623d1f2a16f87a566411b2a6f6a8588bfb5be84e2465d8f4d421bc757c4a90",
+  "plan": {
+    "operations": [
+      {
+        "op": "rename_column",
+        "table": "payments",
+        "source": "amount_brl",
+        "target": "payment_value"
+      }
+    ],
+    "human_review": true,
+    "reason": "Schema mismatch in payments table: batch contains column 'amount_brl' but contract specifies 'payment_value' (no alias documented). All date columns in orders and items tables have documented formats that match both the target_date_format and candidate_format_groups\u2014no date parsing required as data is already in canonical %Y-%m-%d %H:%M:%S form."
+  },
+  "feedback_categories_only": false,
+  "privacy_policy": "metadata-only-v1",
+  "isolated_working_directory": true,
+  "seconds": 22.86538616695907,
+  "cli_version": "2.1.283 (Claude Code)",
+  "model_ids": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "estimated_cost_usd": 0.014827000000000002,
+  "usage": {
+    "input_tokens": 3287,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2308,
+    "output_tokens_details": {
+      "thinking_tokens": 1775
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "budget_usd": 0.1,
+  "tools_enabled": false,
+  "hidden_reference_access": false
+}

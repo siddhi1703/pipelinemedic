@@ -1,0 +1,49 @@
+{
+  "provider": "Claude CLI",
+  "evidence_sha256": "5de84ea811f3e17d22563b93eccf17f65fae9e73b1ce824d89efb213a46f9a53",
+  "plan": {
+    "operations": [
+      {
+        "op": "parse_date",
+        "table": "items",
+        "column": "shipping_limit_date",
+        "format": "%d-%m-%Y %H:%M:%S"
+      }
+    ],
+    "human_review": false,
+    "reason": "The items.shipping_limit_date column has documented source format %d-%m-%Y %H:%M:%S, which differs from target ISO format %Y-%m-%d %H:%M:%S. All 1679 nonblank values match a single unambiguous candidate format with no shape ambiguity, so conversion is deterministic. Orders and payments tables have no repairs needed: orders dates already match ISO format, payments has no date columns."
+  },
+  "feedback_categories_only": false,
+  "privacy_policy": "metadata-only-v1",
+  "isolated_working_directory": true,
+  "seconds": 14.050199292018078,
+  "cli_version": "2.1.283 (Claude Code)",
+  "model_ids": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "estimated_cost_usd": 0.010780999999999999,
+  "usage": {
+    "input_tokens": 3276,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1501,
+    "output_tokens_details": {
+      "thinking_tokens": 1043
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "budget_usd": 0.1,
+  "tools_enabled": false,
+  "hidden_reference_access": false
+}

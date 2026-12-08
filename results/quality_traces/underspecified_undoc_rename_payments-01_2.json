@@ -1,0 +1,49 @@
+{
+  "provider": "Claude CLI",
+  "evidence_sha256": "11623d1f2a16f87a566411b2a6f6a8588bfb5be84e2465d8f4d421bc757c4a90",
+  "plan": {
+    "operations": [
+      {
+        "op": "rename_column",
+        "table": "payments",
+        "source": "amount_brl",
+        "target": "payment_value"
+      }
+    ],
+    "human_review": true,
+    "reason": "Payments table schema mismatch: batch received column 'amount_brl' but contract specifies 'payment_value'. This is an undocumented rename. While both are decimal type at the same position, the semantic meaning ('amount_brl' suggests Brazilian Real currency) requires human verification that this correctly maps to the documented 'payment_value' field."
+  },
+  "feedback_categories_only": false,
+  "privacy_policy": "metadata-only-v1",
+  "isolated_working_directory": true,
+  "seconds": 42.12988029199187,
+  "cli_version": "2.1.283 (Claude Code)",
+  "model_ids": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "estimated_cost_usd": 0.024018,
+  "usage": {
+    "input_tokens": 3288,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 4146,
+    "output_tokens_details": {
+      "thinking_tokens": 3588
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "budget_usd": 0.1,
+  "tools_enabled": false,
+  "hidden_reference_access": false
+}

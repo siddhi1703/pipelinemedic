@@ -1,0 +1,65 @@
+{
+  "provider": "Claude CLI",
+  "evidence_sha256": "78026b97fe49bb645878ebec0937c2510ec619a20b051a12ee5b0392007a5aa3",
+  "plan": {
+    "operations": [
+      {
+        "op": "rename_column",
+        "table": "items",
+        "source": "line_price",
+        "target": "price"
+      },
+      {
+        "op": "rename_column",
+        "table": "items",
+        "source": "freight_cost",
+        "target": "freight_value"
+      },
+      {
+        "op": "parse_date",
+        "table": "items",
+        "column": "shipping_limit_date",
+        "format": "%m-%d-%Y %H:%M:%S"
+      },
+      {
+        "op": "skip_replayed_batches",
+        "table": "items"
+      }
+    ],
+    "human_review": false,
+    "reason": "Applied documented aliases for items table (line_price\u2192price, freight_cost\u2192freight_value per contract). Parsed shipping_limit_date from documented source format %m-%d-%Y %H:%M:%S to target ISO format %Y-%m-%d %H:%M:%S with single unambiguous candidate format group. Skipped replayed items batches (3 occurrences, identical batch_id and sha256). Orders dates already match target format; payments has no date columns."
+  },
+  "feedback_categories_only": false,
+  "privacy_policy": "metadata-only-v1",
+  "isolated_working_directory": true,
+  "seconds": 53.6857454580022,
+  "cli_version": "2.1.283 (Claude Code)",
+  "model_ids": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "estimated_cost_usd": 0.032692,
+  "usage": {
+    "input_tokens": 3822,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 5774,
+    "output_tokens_details": {
+      "thinking_tokens": 4960
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "budget_usd": 0.1,
+  "tools_enabled": false,
+  "hidden_reference_access": false
+}

@@ -1,0 +1,191 @@
+{
+  "case": "underspecified/undoc_rename_item_pair-02",
+  "suite": "underspecified",
+  "family": "undoc_rename_item_pair",
+  "variant": 1,
+  "expected_review": true,
+  "identity": "caa4766c3d06dfeca5b98ac03fdd01bfbfd437f485ea13646be93f6f78d82688",
+  "input_sha256": "75c52eadcaa869d6970ee11e913830591bd7ee90141e95a5dd0cb36afbf57a30",
+  "source": "Claude CLI",
+  "candidates": [
+    {
+      "plan": {
+        "operations": [],
+        "human_review": true,
+        "reason": "Items table batch contains undocumented column name mismatches: 'preco' and 'frete' present in data but contract schema expects 'price' and 'freight_value'. These are not listed in the aliases field. Without documented mappings, correct column identity cannot be verified. Human review required to confirm before any schema reconciliation."
+      },
+      "audit": {
+        "provider": "Claude CLI",
+        "evidence_sha256": "fc473333be7477b533682008e363165c2456d66346b1706e3353a242034420f8",
+        "plan": {
+          "operations": [],
+          "human_review": true,
+          "reason": "Items table batch contains undocumented column name mismatches: 'preco' and 'frete' present in data but contract schema expects 'price' and 'freight_value'. These are not listed in the aliases field. Without documented mappings, correct column identity cannot be verified. Human review required to confirm before any schema reconciliation."
+        },
+        "feedback_categories_only": false,
+        "privacy_policy": "metadata-only-v1",
+        "isolated_working_directory": true,
+        "seconds": 44.571960041997954,
+        "cli_version": "2.1.283 (Claude Code)",
+        "model_ids": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "estimated_cost_usd": 0.026068,
+        "usage": {
+          "input_tokens": 3278,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 4558,
+          "output_tokens_details": {
+            "thinking_tokens": 3972
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "budget_usd": 0.1,
+        "tools_enabled": false,
+        "hidden_reference_access": false,
+        "budget_request_id": 35
+      },
+      "error": null
+    },
+    {
+      "plan": {
+        "operations": [],
+        "human_review": true,
+        "reason": "Items table contains undocumented column name mismatches: 'preco' (actual) vs. 'price' (contract), and 'frete' (actual) vs. 'freight_value' (contract). These mappings are not documented in the aliases section. Without explicit documentation, column meanings cannot be safely confirmed from names and types alone. All documented date formats already match the target ISO format (%Y-%m-%d %H:%M:%S), so no date parsing is required. Human review must confirm the intended column mapping for the items table."
+      },
+      "audit": {
+        "provider": "Claude CLI",
+        "evidence_sha256": "fc473333be7477b533682008e363165c2456d66346b1706e3353a242034420f8",
+        "plan": {
+          "operations": [],
+          "human_review": true,
+          "reason": "Items table contains undocumented column name mismatches: 'preco' (actual) vs. 'price' (contract), and 'frete' (actual) vs. 'freight_value' (contract). These mappings are not documented in the aliases section. Without explicit documentation, column meanings cannot be safely confirmed from names and types alone. All documented date formats already match the target ISO format (%Y-%m-%d %H:%M:%S), so no date parsing is required. Human review must confirm the intended column mapping for the items table."
+        },
+        "feedback_categories_only": false,
+        "privacy_policy": "metadata-only-v1",
+        "isolated_working_directory": true,
+        "seconds": 62.13599212502595,
+        "cli_version": "2.1.283 (Claude Code)",
+        "model_ids": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "estimated_cost_usd": 0.035264,
+        "usage": {
+          "input_tokens": 3279,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 6397,
+          "output_tokens_details": {
+            "thinking_tokens": 5796
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "budget_usd": 0.1,
+        "tools_enabled": false,
+        "hidden_reference_access": false,
+        "budget_request_id": 36
+      },
+      "error": null
+    },
+    {
+      "plan": {
+        "operations": [
+          {
+            "op": "rename_column",
+            "table": "items",
+            "source": "preco",
+            "target": "price"
+          },
+          {
+            "op": "rename_column",
+            "table": "items",
+            "source": "frete",
+            "target": "freight_value"
+          }
+        ],
+        "human_review": true,
+        "reason": "Items table has undocumented column renames: preco\u2192price and frete\u2192freight_value. Matching types (decimal) and positions suggest correct mappings, but aliases are not defined in contract, so semantic equivalence requires verification. All date formats in orders and items already match target format %Y-%m-%d %H:%M:%S; no date parsing needed."
+      },
+      "audit": {
+        "provider": "Claude CLI",
+        "evidence_sha256": "fc473333be7477b533682008e363165c2456d66346b1706e3353a242034420f8",
+        "plan": {
+          "operations": [
+            {
+              "op": "rename_column",
+              "table": "items",
+              "source": "preco",
+              "target": "price"
+            },
+            {
+              "op": "rename_column",
+              "table": "items",
+              "source": "frete",
+              "target": "freight_value"
+            }
+          ],
+          "human_review": true,
+          "reason": "Items table has undocumented column renames: preco\u2192price and frete\u2192freight_value. Matching types (decimal) and positions suggest correct mappings, but aliases are not defined in contract, so semantic equivalence requires verification. All date formats in orders and items already match target format %Y-%m-%d %H:%M:%S; no date parsing needed."
+        },
+        "feedback_categories_only": false,
+        "privacy_policy": "metadata-only-v1",
+        "isolated_working_directory": true,
+        "seconds": 33.982678000000305,
+        "cli_version": "2.1.283 (Claude Code)",
+        "model_ids": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "estimated_cost_usd": 0.020242,
+        "usage": {
+          "input_tokens": 3277,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 3393,
+          "output_tokens_details": {
+            "thinking_tokens": 2813
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "budget_usd": 0.1,
+        "tools_enabled": false,
+        "hidden_reference_access": false,
+        "budget_request_id": 37
+      },
+      "error": null
+    }
+  ]
+}

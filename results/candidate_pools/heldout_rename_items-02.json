@@ -1,0 +1,243 @@
+{
+  "case": "heldout/rename_items-02",
+  "suite": "heldout",
+  "family": "rename_items",
+  "variant": 1,
+  "expected_review": false,
+  "identity": "caa4766c3d06dfeca5b98ac03fdd01bfbfd437f485ea13646be93f6f78d82688",
+  "input_sha256": "4cc1c67b7651c62f78ef9021ca87668c19821d28bc36091e06266599c664d4c8",
+  "source": "Claude CLI",
+  "candidates": [
+    {
+      "plan": {
+        "operations": [
+          {
+            "op": "rename_column",
+            "table": "items",
+            "source": "line_price",
+            "target": "price"
+          },
+          {
+            "op": "rename_column",
+            "table": "items",
+            "source": "freight_cost",
+            "target": "freight_value"
+          }
+        ],
+        "human_review": false,
+        "reason": "Items table columns line_price and freight_cost must be renamed to match contract expectations (price, freight_value) per documented aliases. All date columns across tables already have source formats matching the target ISO format, requiring no parsing. No ambiguities or undocumented changes present."
+      },
+      "audit": {
+        "provider": "Claude CLI",
+        "evidence_sha256": "935c8e0e98860e9eff7ad0fce29a5850b8410aed3831d954ffe5f93b49339826",
+        "plan": {
+          "operations": [
+            {
+              "op": "rename_column",
+              "table": "items",
+              "source": "line_price",
+              "target": "price"
+            },
+            {
+              "op": "rename_column",
+              "table": "items",
+              "source": "freight_cost",
+              "target": "freight_value"
+            }
+          ],
+          "human_review": false,
+          "reason": "Items table columns line_price and freight_cost must be renamed to match contract expectations (price, freight_value) per documented aliases. All date columns across tables already have source formats matching the target ISO format, requiring no parsing. No ambiguities or undocumented changes present."
+        },
+        "feedback_categories_only": false,
+        "privacy_policy": "metadata-only-v1",
+        "isolated_working_directory": true,
+        "seconds": 15.717210083035752,
+        "cli_version": "2.1.283 (Claude Code)",
+        "model_ids": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "estimated_cost_usd": 0.011506,
+        "usage": {
+          "input_tokens": 3301,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 1641,
+          "output_tokens_details": {
+            "thinking_tokens": 1133
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "budget_usd": 0.1,
+        "tools_enabled": false,
+        "hidden_reference_access": false,
+        "budget_request_id": 5
+      },
+      "error": null
+    },
+    {
+      "plan": {
+        "operations": [
+          {
+            "op": "rename_column",
+            "table": "items",
+            "source": "line_price",
+            "target": "price"
+          },
+          {
+            "op": "rename_column",
+            "table": "items",
+            "source": "freight_cost",
+            "target": "freight_value"
+          }
+        ],
+        "human_review": false,
+        "reason": "Items table batch uses raw column names (line_price, freight_cost) instead of their documented aliases (price, freight_value). All date columns have documented formats matching the target ISO format, so no parsing is needed. Date profiles confirm single unambiguous format for shipping_limit_date."
+      },
+      "audit": {
+        "provider": "Claude CLI",
+        "evidence_sha256": "935c8e0e98860e9eff7ad0fce29a5850b8410aed3831d954ffe5f93b49339826",
+        "plan": {
+          "operations": [
+            {
+              "op": "rename_column",
+              "table": "items",
+              "source": "line_price",
+              "target": "price"
+            },
+            {
+              "op": "rename_column",
+              "table": "items",
+              "source": "freight_cost",
+              "target": "freight_value"
+            }
+          ],
+          "human_review": false,
+          "reason": "Items table batch uses raw column names (line_price, freight_cost) instead of their documented aliases (price, freight_value). All date columns have documented formats matching the target ISO format, so no parsing is needed. Date profiles confirm single unambiguous format for shipping_limit_date."
+        },
+        "feedback_categories_only": false,
+        "privacy_policy": "metadata-only-v1",
+        "isolated_working_directory": true,
+        "seconds": 16.938701208971906,
+        "cli_version": "2.1.283 (Claude Code)",
+        "model_ids": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "estimated_cost_usd": 0.011976,
+        "usage": {
+          "input_tokens": 3301,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 1735,
+          "output_tokens_details": {
+            "thinking_tokens": 1227
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "budget_usd": 0.1,
+        "tools_enabled": false,
+        "hidden_reference_access": false,
+        "budget_request_id": 6
+      },
+      "error": null
+    },
+    {
+      "plan": {
+        "operations": [
+          {
+            "op": "rename_column",
+            "table": "items",
+            "source": "line_price",
+            "target": "price"
+          },
+          {
+            "op": "rename_column",
+            "table": "items",
+            "source": "freight_cost",
+            "target": "freight_value"
+          }
+        ],
+        "human_review": false,
+        "reason": "Items table columns renamed per documented aliases (line_price\u2192price, freight_cost\u2192freight_value). All date columns already match target format %Y-%m-%d %H:%M:%S across all three tables; no conversions needed. No batch replays detected."
+      },
+      "audit": {
+        "provider": "Claude CLI",
+        "evidence_sha256": "935c8e0e98860e9eff7ad0fce29a5850b8410aed3831d954ffe5f93b49339826",
+        "plan": {
+          "operations": [
+            {
+              "op": "rename_column",
+              "table": "items",
+              "source": "line_price",
+              "target": "price"
+            },
+            {
+              "op": "rename_column",
+              "table": "items",
+              "source": "freight_cost",
+              "target": "freight_value"
+            }
+          ],
+          "human_review": false,
+          "reason": "Items table columns renamed per documented aliases (line_price\u2192price, freight_cost\u2192freight_value). All date columns already match target format %Y-%m-%d %H:%M:%S across all three tables; no conversions needed. No batch replays detected."
+        },
+        "feedback_categories_only": false,
+        "privacy_policy": "metadata-only-v1",
+        "isolated_working_directory": true,
+        "seconds": 26.18915529100923,
+        "cli_version": "2.1.283 (Claude Code)",
+        "model_ids": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "estimated_cost_usd": 0.016502,
+        "usage": {
+          "input_tokens": 3302,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 2640,
+          "output_tokens_details": {
+            "thinking_tokens": 2048
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "budget_usd": 0.1,
+        "tools_enabled": false,
+        "hidden_reference_access": false,
+        "budget_request_id": 7
+      },
+      "error": null
+    }
+  ]
+}

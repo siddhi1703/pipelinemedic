@@ -1,0 +1,55 @@
+{
+  "provider": "Claude CLI",
+  "evidence_sha256": "935c8e0e98860e9eff7ad0fce29a5850b8410aed3831d954ffe5f93b49339826",
+  "plan": {
+    "operations": [
+      {
+        "op": "rename_column",
+        "table": "items",
+        "source": "line_price",
+        "target": "price"
+      },
+      {
+        "op": "rename_column",
+        "table": "items",
+        "source": "freight_cost",
+        "target": "freight_value"
+      }
+    ],
+    "human_review": false,
+    "reason": "Items table columns renamed per documented aliases (line_price\u2192price, freight_cost\u2192freight_value). All date columns already match target format %Y-%m-%d %H:%M:%S across all three tables; no conversions needed. No batch replays detected."
+  },
+  "feedback_categories_only": false,
+  "privacy_policy": "metadata-only-v1",
+  "isolated_working_directory": true,
+  "seconds": 26.18915529100923,
+  "cli_version": "2.1.283 (Claude Code)",
+  "model_ids": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "estimated_cost_usd": 0.016502,
+  "usage": {
+    "input_tokens": 3302,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2640,
+    "output_tokens_details": {
+      "thinking_tokens": 2048
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "budget_usd": 0.1,
+  "tools_enabled": false,
+  "hidden_reference_access": false
+}

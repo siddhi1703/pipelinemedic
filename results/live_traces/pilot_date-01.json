@@ -1,0 +1,73 @@
+{
+  "provider": "Claude CLI",
+  "evidence_sha256": "9ffa7dcc42595a86c66df8bb7b8d522ea23d4a36a5532e9493310d2c2944099e",
+  "plan": {
+    "operations": [
+      {
+        "op": "parse_date",
+        "table": "orders",
+        "column": "order_purchase_timestamp",
+        "format": "%d/%m/%Y %H:%M:%S"
+      },
+      {
+        "op": "parse_date",
+        "table": "orders",
+        "column": "order_approved_at",
+        "format": "%d/%m/%Y %H:%M:%S"
+      },
+      {
+        "op": "parse_date",
+        "table": "orders",
+        "column": "order_delivered_carrier_date",
+        "format": "%d/%m/%Y %H:%M:%S"
+      },
+      {
+        "op": "parse_date",
+        "table": "orders",
+        "column": "order_delivered_customer_date",
+        "format": "%d/%m/%Y %H:%M:%S"
+      },
+      {
+        "op": "parse_date",
+        "table": "orders",
+        "column": "order_estimated_delivery_date",
+        "format": "%d/%m/%Y %H:%M:%S"
+      }
+    ],
+    "reason": "Five date columns in the orders table are documented in DD/MM/YYYY HH:MM:SS format with batch data confirming this shape. Parse each using its documented format to convert to the target ISO format YYYY-MM-DD HH:MM:SS. Items table shipping_limit_date is already in ISO format. Payments has no date columns.",
+    "human_review": false
+  },
+  "feedback_categories_only": false,
+  "privacy_policy": "metadata-only-v1",
+  "isolated_working_directory": true,
+  "seconds": 15.44708295899909,
+  "cli_version": "2.1.283 (Claude Code)",
+  "model_ids": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "estimated_cost_usd": 0.011711,
+  "usage": {
+    "input_tokens": 3281,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1686,
+    "output_tokens_details": {
+      "thinking_tokens": 926
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "budget_usd": 0.1,
+  "tools_enabled": false,
+  "hidden_reference_access": false
+}

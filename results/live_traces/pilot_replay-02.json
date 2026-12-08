@@ -1,0 +1,46 @@
+{
+  "provider": "Claude CLI",
+  "evidence_sha256": "bbdb1b9be10a5e48385fd8b3b7afca4f1ca7c5ed6ff8a0821f87bae28f7502cc",
+  "plan": {
+    "operations": [
+      {
+        "op": "skip_replayed_batches"
+      }
+    ],
+    "human_review": false,
+    "reason": "All date columns have documented formats (%Y-%m-%d %H:%M:%S) already matching the target ISO format, so no parsing is needed. The payments table is replayed identically three times (batch-1a381aa5a9b130e0, same sha256) and should be deduplicated."
+  },
+  "feedback_categories_only": false,
+  "privacy_policy": "metadata-only-v1",
+  "isolated_working_directory": true,
+  "seconds": 18.1616668329807,
+  "cli_version": "2.1.283 (Claude Code)",
+  "model_ids": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "estimated_cost_usd": 0.013182,
+  "usage": {
+    "input_tokens": 3607,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1915,
+    "output_tokens_details": {
+      "thinking_tokens": 1365
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "budget_usd": 0.1,
+  "tools_enabled": false,
+  "hidden_reference_access": false
+}

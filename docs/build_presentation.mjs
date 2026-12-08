@@ -114,10 +114,10 @@ export default async function build({ presentation, input }) {
     for(const [key,label,n]of[['full_n1','Full',1],['full_n3','Full',3],['schema_only_n1','Schema only',1],['schema_only_n3','Schema only',3]]){
       const x=q.summary[key];rows.push([`${label} / ${n}`,`${x.correct_recoveries}/${x.repairable_cases ?? x.cases}`,`${x.appropriate_reviews ?? 0}/${x.review_cases ?? 0}`,String(x.unsafe_acceptances)]);
     }
-    const s=slide('One plan versus three: reuse identical candidates',7, fresh ?
+    const s=slide('One plan versus three',7, fresh ?
       'Fresh paired exploratory study from results/verifier_quality_results.json and candidate_pools. Twelve cases each have three attempted Claude draws. Failed draws remain rejected slots, with no invented proposal. Both full and schema-only checkers receive exactly the same saved pool. Budget one uses the first plan. Budget three selects the first accepted plan, otherwise the first review, otherwise rejection. Gold is used only after selection. Compare correct recovery, appropriate review and unsafe acceptance separately. Report observed differences without assuming more plans are better. Model IDs and costs are retained in traces. Historical results remain separately labeled in the repository.' :
       'Historical model evidence, not a fresh study. Source: results/historical_quality_replay.json and historical_traces. Two original full-sample cases, renamed column and changed dates, each have three genuine saved proposals. Original input hashes are reconstructed and verified. Budget one evaluates the first candidate. Budget three chooses the first accepted plan, then review, then rejection. Full and schema-only checkers use the same pool, so model sampling cannot explain a difference between checker conditions. All four settings recover only the renamed-column case. The saved date proposals fail. Original model identity was not recorded. Fresh 12-pool testing remains pending.');
-    text(s,fresh ? `${q.complete_pools} cases, 3 attempted draws each; ${q.failed_draws ?? 0} failed draw(s)` : 'Historical Claude proposals: 2 cases, 3 saved plans per case',64,135,1140,65,25);
+    text(s,fresh ? `${q.complete_pools} cases × 3 attempted draws; failed draws: ${q.failed_draws ?? 0}` : 'Historical Claude proposals: 2 cases, 3 saved plans per case',64,135,1140,65,25);
     table(s,rows,[290,260,300,302],220,300,22);
     text(s,'Both checkers reuse the same plans; only selection checks change.',64,555,1140,55,24,true);
     text(s,fresh ? `Model: ${(q.models || []).join(', ')}. Small exploratory study.` : 'Historical model version unavailable; fresh study pending.',64,620,1140,40,21);
@@ -137,14 +137,14 @@ export default async function build({ presentation, input }) {
     text(s,'2. Optional Claude: review metadata and confirm sharing.',64,265,1140,85,28);
     text(s,'3. The checker accepts the repair or requests human review.',64,385,1140,85,28);
     text(s,`${t.tests_run} unit tests and ${t.ui.cases_passed} UI checks passed.`,64,520,1140,60,32,true);
-    text(s,'UI path tested with a mocked provider; real upload smoke not run.',64,610,1140,45,24);
+    text(s,'Dashboard tested with simulated responses; live upload test pending.',64,610,1140,45,24);
   }
   if (input.start <= 10 && input.end >= 10) {
     const s=slide('Evidence guides automatic repair',10,
       'Conclude that bounded automatic repair is useful when source evidence supports it, and review is the correct outcome for unresolved meaning. This project does not establish an accuracy advantage for the agent over deterministic baselines. Further research should add genuinely new evaluation cases, natural failures and larger unfamiliar schemas. Contributions confirmed by the team: Siddhi Sandip Kakani and Bernice Mercy Sharon Malaiarasu shared implementation, testing, analysis and writing equally. References: Olist https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce ; DuckDB https://duckdb.org/docs/stable/ ; Anthropic Claude Code https://code.claude.com/docs/en/headless ; Streamlit https://docs.streamlit.io/ . Full report and evidence at https://github.com/siddhi1703/pipelinemedic .');
     text(s,'Documented changes can support automatic recovery.',64,165,1140,65,30,true);
     text(s,'Unresolved meaning needs source confirmation.',64,265,1140,65,30,true);
-    text(s,'Next: real upload smoke, new faults and larger schemas.',64,385,1140,70,27);
+    text(s,'Next: live upload test, new faults and larger schemas.',64,385,1140,70,27);
     text(s,'Both team members shared implementation, testing, analysis and writing equally.',64,490,1140,90,24);
     text(s,'github.com/siddhi1703/pipelinemedic',64,610,1140,50,25,true);
   }

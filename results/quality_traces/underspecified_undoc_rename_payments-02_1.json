@@ -1,0 +1,49 @@
+{
+  "provider": "Claude CLI",
+  "evidence_sha256": "d98ab31d735aa991814ebb27b16b409d0157b1fde2f8f4721d63fe3fd400a814",
+  "plan": {
+    "operations": [
+      {
+        "op": "rename_column",
+        "table": "payments",
+        "source": "valor_pago",
+        "target": "payment_value"
+      }
+    ],
+    "human_review": true,
+    "reason": "The payments table batch data has column 'valor_pago' but the contract specifies 'payment_value'. This is an undocumented column rename (no aliases defined); while the type (decimal) and position match, the semantic equivalence requires human verification. All documented date columns in orders and items tables already have formats matching target_date_format %Y-%m-%d %H:%M:%S, so no date parsing is needed."
+  },
+  "feedback_categories_only": false,
+  "privacy_policy": "metadata-only-v1",
+  "isolated_working_directory": true,
+  "seconds": 43.533517291012686,
+  "cli_version": "2.1.283 (Claude Code)",
+  "model_ids": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "estimated_cost_usd": 0.025389,
+  "usage": {
+    "input_tokens": 3279,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 4422,
+    "output_tokens_details": {
+      "thinking_tokens": 3909
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "budget_usd": 0.1,
+  "tools_enabled": false,
+  "hidden_reference_access": false
+}
