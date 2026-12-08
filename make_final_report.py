@@ -72,7 +72,7 @@ def build(results='results',output='docs/PipelineMedic_Final_Report.pdf',allow_h
  fresh=bool(freshq and not freshq.get('stopped') and freshq.get('expected_pools',0)>0
   and freshq.get('complete_pools')==freshq.get('expected_pools')
   and freshlive and not freshlive.get('stopped') and freshlive.get('expected_cases',0)>0
-  and freshlive.get('completed_cases')==freshlive.get('expected_cases') and not freshlive.get('failed_cases'))
+  and freshlive.get('completed_cases',0)+freshlive.get('failed_cases',0)==freshlive.get('expected_cases'))
  if not fresh and not allow_historical:raise SystemExit('Fresh research is incomplete. Renew authentication and rerun, or explicitly use --allow-historical for a labeled archive replay.')
  q=freshq if fresh else load(root,'historical_quality_replay.json')
  live=freshlive if fresh else load(root,'historical_live_replay.json')
@@ -104,7 +104,7 @@ def build(results='results',output='docs/PipelineMedic_Final_Report.pdf',allow_h
   rows=[['Method','Correct recovery','Appropriate review','Unsafe accept']]
   for name,title in [('fixed_rules_with_verifier','Documented + checker'),('inferring_rules_with_verifier','Inference + checker'),('agent_alone','Agent alone'),('agent_with_verifier','Agent + checker'),('controller','Retry / fallback')]:
    s=live['summary']['all'][name];rows.append([title,frac(s['correct_recoveries'],s['repairable_cases']),frac(s['appropriate_reviews'],s['review_cases']),s['incorrect_acceptances']])
-  e += [P(f"Fresh evaluation covers {len(live['cases'])} scenarios. Claude CLI [3] runs isolated, with tools, hooks and MCP disabled. Requests contain schema, counts, hashes, masked shapes and local format checks, without raw cells. Costs, model IDs, versions and failures are saved."),table(rows,[210,100,110,91])]
+  e += [P(f"Fresh evaluation attempted {live['expected_cases']} scenarios: {live['completed_cases']} completed and {live['failed_cases']} failed. The table compares methods on completed cases only. Claude CLI [3] receives metadata, masked shapes and local format checks, without raw cells. Costs, model IDs, versions and failures are saved."),table(rows,[210,100,110,91])]
  else:
   rows=[['Archived fault','Agent alone','Current full checker']]
   for c in live['cases']:rows.append([c['family'],c['runs']['agent_alone']['decision'],c['runs']['agent_with_verifier']['decision']])
@@ -120,17 +120,17 @@ def build(results='results',output='docs/PipelineMedic_Final_Report.pdf',allow_h
  e += [P('Separate negative controls',H2),table(rows,[331,90,90]),Spacer(1,5),P('Constructed controls test retained replays, deleted payments and swapped dates. They do not measure how often a model makes these mistakes.')]
  if fresh:
   ledger=load(root,'requests_budget.json')
-  e += [P(f"Usage accounting: ${float(ledger['accounted_usd']):.3f} conservatively accounted against a ${float(ledger['maximum_usd']):.2f} estimated-usage budget across both studies and public-data smoke checks. Unknown-cost failures retain their reservation; reported overruns stop further calls. These estimates are not a billing guarantee.",SMALL)]
+  e += [P(f"Usage accounting: ${float(ledger['accounted_usd']):.3f} conservatively accounted against a ${float(ledger['maximum_usd']):.2f} estimated-usage budget across both studies and the development smoke check. Unknown-cost failures retain their reservation; reported overruns stop further calls. These estimates are not a billing guarantee.",SMALL)]
   calls=[c['claude_seconds'] for c in live['cases'] if c.get('claude_seconds') is not None]
-  local=[c['runs']['agent_with_verifier']['seconds'] for c in live['cases']]
-  controller=[c['runs']['controller']['seconds'] for c in live['cases']]
+  local=[c['runs']['agent_with_verifier']['seconds'] for c in live['cases'] if 'runs' in c]
+  controller=[c['runs']['controller']['seconds'] for c in live['cases'] if 'runs' in c]
   if calls:e += [P(f"Median times: initial model request {median(calls):.2f}s; local checked execution {median(local):.2f}s; controller after the first proposal {median(controller):.2f}s. Controller time includes retries if any, but excludes the initial model request. Model: {', '.join(q.get('models',[]))}.",SMALL)]
  else:e += [P('Replay made no model calls. Original trace costs are retained as historical metadata, not charged again. Fresh authentication failures are recorded separately and excluded from model-performance claims.',SMALL)]
  e += [PageBreak(),H('5 Findings, limitations and engineering checks')]
  e += [P('The main result is that parsing and type consistency do not establish meaning. The numeric-column regression originally accepted a payment total of 299.97 instead of 50.00 in a small fixture. The corrected verifier routes that unproven mapping to review and prevents promotion. Complete contracts allow deterministic rules to solve the selected faults; the experiments do not establish an accuracy advantage for the agent over the relevant deterministic baseline.')]
  e += [P('Limitations include synthetic fault injection, repeated use of the test partition during development, a finite date-format search, dependence on trustworthy contracts, and small model candidate pools. Exhaustive column permutations can also become expensive with large schemas. The runtime bounds operations, not every possible dataset size. The system is a course prototype, not a production or universal self-healing guarantee.')]
  e += [P(f"Actual execution recorded {tests['tests_run']} unit tests with {tests['failures']} failures and {tests['errors']} errors. UI checks executed: {tests.get('ui',{}).get('cases_passed',0)} passing cases. The published test record identifies its source commit and timestamp; the generator does not infer passing tests from discovery alone. Evidence integrity is checked by SHA-256 hashes in results/manifest.json.")]
- e += [P('The upload dashboard inspects arbitrary CSVs for duplicates and verifies copies against confirmed record IDs. Full reporting requires the three documented Olist tables. Optional Claude use requires request review and confirmation of sharing and usage coverage. One reviewed request is allowed per click; changed inputs invalidate the preview. A checked offline fallback is labeled separately. Authentication failures stop immediately; unknown costs retain conservative reservations.')]
+ e += [P('The upload dashboard inspects CSV duplicates and verifies copies against confirmed record IDs. Full reporting requires three documented Olist tables. Optional Claude use requires request review and confirmation of sharing and usage coverage. Changed inputs invalidate the preview; one reviewed request is allowed per click. A checked fallback is labeled separately. UI integration uses a mocked provider in tests; the real upload smoke check was not executed.')]
  upload=load(root,'upload_smoke.json',False)
  if upload:e += [P(f"Public CSV integration check: {upload['duplicate_rows_detected']} repeated row(s) detected; duplicate-copy check {upload['duplicate_copy_verdict']['decision']}; final source {upload['plan_source']}; independent clean-reference match {upload['score']['correct_recovery']}. This is a functional smoke test, not a separate benchmark.",SMALL)]
  e += [H('6 Ethical consideration'),P('A silent repair could change valid payments or dates and produce misleading financial reports. We reduce that risk with bounded operations, copies, independent source checks, audit logs, and human review when meaning is unresolved. Model requests omit customer rows and identifiers. Published traces contain plans, usage and evidence hashes, not credentials or raw customer records. These safeguards reduce risk; they do not guarantee detection of every defect.')]

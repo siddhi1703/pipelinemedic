@@ -157,6 +157,16 @@ appropriate reviews and zero unsafe acceptances. More draws and the full checker
 showed no outcome improvement on these particular model pools. The broader live
 comparison is recorded separately in `live_eval_results.json` when complete.
 
+The new live cohort attempted all 34 scenarios: 33 returned usable plans and
+one timed out. Among those 33 completed cases, Claude alone, Claude plus the
+checker, the retry/fallback controller and inference rules each achieved 20
+correct repairs and 13 appropriate reviews, with no unsafe acceptances.
+Documented rules achieved 18 repairs and four appropriate reviews on that same
+subset. These are completed-case counts; the separate timeout remains a failure,
+not a review or repair. The real upload smoke check was not executed; its UI
+integration tests use a mocked provider. Actual Claude calls were tested in the
+development smoke check and the research cohorts.
+
 ### Metric definitions
 
 - **Correct recovery:** accepted records and reports match the independent clean reference.

@@ -16,7 +16,7 @@ fresh_live=json.loads((model_src/'live_eval_results.json').read_text()) if (mode
 fresh_complete=bool(fresh_quality and not fresh_quality.get('stopped') and fresh_quality.get('expected_pools',0)>0
  and fresh_quality.get('complete_pools')==fresh_quality.get('expected_pools')
  and fresh_live and not fresh_live.get('stopped') and fresh_live.get('expected_cases',0)>0
- and fresh_live.get('completed_cases')==fresh_live.get('expected_cases') and not fresh_live.get('failed_cases'))
+ and fresh_live.get('completed_cases',0)+fresh_live.get('failed_cases',0)==fresh_live.get('expected_cases'))
 for name in NAMES:
  source=(model_src if name in MODEL_NAMES else src)/name
  if name in ['live_eval_results.json','verifier_quality_results.json'] and not fresh_complete:continue
@@ -28,7 +28,9 @@ for folder in ['candidate_pools','quality_traces','live_traces','historical_trac
  if folder_src.exists():
   shutil.copytree(folder_src,dst/folder,dirs_exist_ok=True)
   for f in sorted((dst/folder).glob('*.json')):files[str(f.relative_to(dst))]=hashlib.sha256(f.read_bytes()).hexdigest()
-status={'fresh_paired_study_complete':fresh_complete,'fresh_model_evaluation':'complete' if fresh_complete else a.pending_reason,'available_replay':'historical traces with verified input hashes'}
+status={'fresh_paired_study_complete':fresh_complete,'fresh_model_evaluation':'all scenarios attempted; failures retained' if fresh_complete else a.pending_reason,
+ 'completed_live_cases':fresh_live.get('completed_cases',0),'failed_live_cases':fresh_live.get('failed_cases',0),
+ 'available_replay':'historical traces with verified input hashes'}
 (dst/'research_status.json').write_text(json.dumps(status,indent=2))
 files['research_status.json']=hashlib.sha256((dst/'research_status.json').read_bytes()).hexdigest()
 # Remove only obsolete files owned by the preceding generated manifest.

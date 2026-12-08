@@ -86,10 +86,10 @@ export default async function build({ presentation, input }) {
         rows.push([label,`${x.correct_recoveries}/${x.repairable_cases}`,`${x.appropriate_reviews}/${x.review_cases}`,String(x.incorrect_acceptances)]);
       }
       const s=slide('Compare rules, Claude and independent checks',6,
-        'Fresh exploratory evaluation from results/live_eval_results.json. Every method sees the same scenario. Agent alone executes the first model plan without the full verifier; agent plus checker checks that same plan. The controller can retry rejected proposals, then use checked deterministic fallbacks. Recovery, review and unsafe acceptance are separate measures. Gold is used only after runtime decisions. The separate 78-case offline suite produced 48 recoveries and 30 appropriate reviews for selected checked controllers. Test orders were revisited during development. No broad agent advantage or production reliability is established.');
-      text(s,`${live.cases.length} fresh scenarios; the same inputs for every method`,64,132,1140,50,25);
+        'Fresh exploratory evaluation from results/live_eval_results.json: 34 scenarios attempted, 33 completed and one initial call timed out without a retry. The table compares methods only on the 33 cases with a returned first plan; the failed case remains separate. Agent alone executes the first plan without the full verifier; agent plus checker checks the same plan. The controller can retry rejected plans, then use checked fallbacks. Recovery, review and unsafe acceptance are separate. Gold is used only afterward. The separate 78-case offline suite produced 48 recoveries and 30 appropriate reviews for selected checked controllers. Test orders were revisited during development. No broad agent advantage or production reliability is established.');
+      text(s,`${live.expected_cases} attempted; ${live.completed_cases} completed; ${live.failed_cases} failed (excluded below)`,64,132,1140,50,25);
       table(s,rows,[580,170,170,232],205,345,21);
-      text(s,'A checked fallback is reported separately from an AI repair.',64,585,1140,55,25,true);
+      text(s,'Failed calls stay in the study. The table covers completed cases.',64,585,1140,55,25,true);
     } else {
     const rows=[['Suite and checked controller','Recovery','Review','Unsafe accept']];
     for(const [label,source,method] of [
@@ -137,14 +137,14 @@ export default async function build({ presentation, input }) {
     text(s,'2. Optional Claude: review metadata and confirm sharing.',64,265,1140,85,28);
     text(s,'3. The checker accepts the repair or requests human review.',64,385,1140,85,28);
     text(s,`${t.tests_run} unit tests and ${t.ui.cases_passed} UI checks passed.`,64,520,1140,60,32,true);
-    text(s,'Default checks are local. No raw cells enter the AI prompt.',64,610,1140,45,24);
+    text(s,'UI path tested with a mocked provider; real upload smoke not run.',64,610,1140,45,24);
   }
   if (input.start <= 10 && input.end >= 10) {
     const s=slide('Evidence guides automatic repair',10,
       'Conclude that bounded automatic repair is useful when source evidence supports it, and review is the correct outcome for unresolved meaning. This project does not establish an accuracy advantage for the agent over deterministic baselines. Further research should add genuinely new evaluation cases, natural failures and larger unfamiliar schemas. Contributions confirmed by the team: Siddhi Sandip Kakani and Bernice Mercy Sharon Malaiarasu shared implementation, testing, analysis and writing equally. References: Olist https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce ; DuckDB https://duckdb.org/docs/stable/ ; Anthropic Claude Code https://code.claude.com/docs/en/headless ; Streamlit https://docs.streamlit.io/ . Full report and evidence at https://github.com/siddhi1703/pipelinemedic .');
     text(s,'Documented changes can support automatic recovery.',64,165,1140,65,30,true);
     text(s,'Unresolved meaning needs source confirmation.',64,265,1140,65,30,true);
-    text(s,'Next: new real-world faults and larger, unfamiliar schemas.',64,385,1140,70,27);
+    text(s,'Next: real upload smoke, new faults and larger schemas.',64,385,1140,70,27);
     text(s,'Both team members shared implementation, testing, analysis and writing equally.',64,490,1140,90,24);
     text(s,'github.com/siddhi1703/pipelinemedic',64,610,1140,50,25,true);
   }
