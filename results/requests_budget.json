@@ -1,7 +1,7 @@
 {
   "maximum_usd": 3.0,
   "per_call_usd": 0.1,
-  "accounted_usd": 1.8550625,
+  "accounted_usd": 1.8919105,
   "calls": [
     {
       "id": 1,
@@ -642,6 +642,24 @@
       "reserved_usd": 0.1,
       "accounted_usd": 0.019598,
       "reported_cost_usd": 0.019598,
+      "overrun": false
+    },
+    {
+      "id": 72,
+      "case": "uploaded-olist",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.0249,
+      "reported_cost_usd": 0.0249,
+      "overrun": false
+    },
+    {
+      "id": 73,
+      "case": "uploaded-olist",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.011948,
+      "reported_cost_usd": 0.011948,
       "overrun": false
     }
   ]

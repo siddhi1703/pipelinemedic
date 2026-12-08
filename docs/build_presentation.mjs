@@ -131,20 +131,22 @@ export default async function build({ presentation, input }) {
   }
   if (input.start <= 9 && input.end >= 9) {
     const t=input['test_results.json'];
+    const liveUpload=input['upload_ui_smoke.json'];
     const s=slide('Upload files, review a request, check the repair',9,
       'Detailed steps are in docs/DEMO.md. Upload the three public example CSVs. Inspect repeated payments and confirm the composite record identifiers before creating a checked copy. The default report mode is offline. To demonstrate AI, enable Claude, inspect the exact application request, and confirm data sharing and covered usage. The prompt includes column names, counts, hashes, masked shapes and locally computed format checks, without raw cells. Schema metadata may still be sensitive. Changed data requires a new review. Each click permits one model call; the independent verifier checks both agent plans and offline fallbacks. Show plan source rather than describing a fallback as AI success. Only accepted results produce metrics. scripts/run_checks.py records actual execution, not discovery counts.');
     text(s,'1. Upload the public example CSVs and inspect duplicates.',64,160,1140,70,28);
     text(s,'2. Optional Claude: review metadata and confirm sharing.',64,265,1140,85,28);
     text(s,'3. The checker accepts the repair or requests human review.',64,385,1140,85,28);
     text(s,`${t.tests_run} unit tests and ${t.ui.cases_passed} UI checks passed.`,64,520,1140,60,32,true);
-    text(s,'Dashboard tested with simulated responses; live upload test pending.',64,610,1140,45,24);
+    text(s,liveUpload?.successful ? 'Public CSV dashboard check passed with a real Claude response.' : 'Upload checks require confirmed IDs and independent verification.',64,610,1140,45,24);
+    if(liveUpload?.successful)s.speakerNotes.text='Upload the three public example CSVs and inspect the repeated payment. Confirm the composite record identifiers before creating a checked copy. The real headless dashboard check required both sharing and usage confirmations and verified that the sent request matched the preview. Only browser file selection was simulated. Claude returned an actual date-format repair, the independent checker accepted it, and the report matched the clean reference: three orders and R$ 639.31 with no changed valid records. Routine UI regression tests use mocked responses to avoid model calls in CI. Source: results/upload_ui_smoke.json. This public-sample functional check is separate from the research benchmark.';
   }
   if (input.start <= 10 && input.end >= 10) {
     const s=slide('Evidence guides automatic repair',10,
       'Conclude that bounded automatic repair is useful when source evidence supports it, and review is the correct outcome for unresolved meaning. This project does not establish an accuracy advantage for the agent over deterministic baselines. Further research should add genuinely new evaluation cases, natural failures and larger unfamiliar schemas. Contributions confirmed by the team: Siddhi Sandip Kakani and Bernice Mercy Sharon Malaiarasu shared implementation, testing, analysis and writing equally. References: Olist https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce ; DuckDB https://duckdb.org/docs/stable/ ; Anthropic Claude Code https://code.claude.com/docs/en/headless ; Streamlit https://docs.streamlit.io/ . Full report and evidence at https://github.com/siddhi1703/pipelinemedic .');
     text(s,'Documented changes can support automatic recovery.',64,165,1140,65,30,true);
     text(s,'Unresolved meaning needs source confirmation.',64,265,1140,65,30,true);
-    text(s,'Next: live upload test, new faults and larger schemas.',64,385,1140,70,27);
+    text(s,'Next: new faults, larger schemas and naturally occurring incidents.',64,385,1140,70,27);
     text(s,'Both team members shared implementation, testing, analysis and writing equally.',64,490,1140,90,24);
     text(s,'github.com/siddhi1703/pipelinemedic',64,610,1140,50,25,true);
   }
