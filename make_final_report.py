@@ -119,7 +119,7 @@ def build(results='results',output='docs/PipelineMedic_Final_Report.pdf',allow_h
  e += [P('Separate negative controls',H2),table(rows,[331,90,90]),Spacer(1,5),P('These controls deliberately retain a replay, delete a valid payment, or swap a valid date. They measure checker behavior on known bad outputs, not the frequency of those outputs from a model.')]
  if fresh:
   ledger=load(root,'requests_budget.json')
-  e += [P(f"Usage accounting: ${float(ledger['accounted_usd']):.3f} conservatively accounted against a ${float(ledger['maximum_usd']):.2f} estimated-usage budget. Calls reserve funds before invocation; unknown failures retain their reservation. Reported provider overruns stop further calls. These estimates are not a billing guarantee.",SMALL)]
+  e += [P(f"Usage accounting: ${float(ledger['accounted_usd']):.3f} conservatively accounted against a ${float(ledger['maximum_usd']):.2f} estimated-usage budget across both studies and public-data smoke checks. Unknown-cost failures retain their reservation; reported overruns stop further calls. These estimates are not a billing guarantee.",SMALL)]
   calls=[c['claude_seconds'] for c in live['cases'] if c.get('claude_seconds') is not None]
   local=[c['runs']['agent_with_verifier']['seconds'] for c in live['cases']]
   controller=[c['runs']['controller']['seconds'] for c in live['cases']]

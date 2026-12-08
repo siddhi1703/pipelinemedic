@@ -196,13 +196,16 @@ For a **new live run**, first authenticate with `claude auth login` and confirm
 your account's usage coverage and authorization, then:
 
 ```bash
-.venv/bin/python scripts/run_research.py --allow-model-calls --max-usd 3 --variants 2
-.venv/bin/python scripts/publish_results.py
+.venv/bin/python scripts/run_research.py --allow-model-calls --max-usd 3 --variants 2 --output artifacts/new_live_run
+# After research finishes, exercise the same backend used by the upload UI
+.venv/bin/python scripts/check_live_upload.py --allow-model-calls --covered-usage --output artifacts/new_live_run
+.venv/bin/python scripts/publish_results.py --model-source artifacts/new_live_run
 .venv/bin/python scripts/verify_results.py
 .venv/bin/python make_final_report.py
 ```
 
-Both experiments share `artifacts/requests_budget.json`. Each request reserves
+Both experiments and the upload smoke check share the selected live-run
+directory's `requests_budget.json`. Run them sequentially. Each request reserves
 its configured maximum before invocation. Unknown-cost failures retain that
 reservation. Reported overruns stop further requests. Costs are estimates, not
 a provider billing guarantee. Authentication failures stop immediately and are
