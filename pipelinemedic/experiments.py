@@ -97,6 +97,8 @@ def run_quality(base, output, variants=2, n=3, max_usd=3.0, call_budget_usd=.10,
         "selection":"first accepted candidate, otherwise first human-review candidate, otherwise reject",
         "expected_pools":len(families or QUALITY_FAMILIES)*variants,
         "complete_pools":sum(len(p['candidates'])>=n for p in pools),"stopped":stopped,
+        "attempted_draws":sum(len(p['candidates']) for p in pools),
+        "failed_draws":sum(c['plan'] is None for p in pools for c in p['candidates']),
         "summary":summary,"comparisons":comparisons,
         "models":sorted({m for p in pools for c in p['candidates'] if c['audit'] for m in c['audit'].get('model_ids',[])}),
         "pool_files":[str(Path('candidate_pools')/f"{p['suite']}_{p['family']}-{p['variant']+1:02d}.json") for p in pools]}
