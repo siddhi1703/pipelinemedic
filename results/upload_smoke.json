@@ -1,0 +1,122 @@
+{
+  "created_at_utc": "2026-12-08T18:30:40.373469+00:00",
+  "source": "three public bundled Olist orders, CSV roundtrip; repeated payment and changed item date format",
+  "input_sha256": "bb10b4d6147c053d2539d04cd5d5873dba03bf9fa9feaca3a326981793c479c4",
+  "request_sha256": "827a0617f0a682e0118f3a50cb909562836f5bbf40a77e72b336dcd1e85696df",
+  "duplicate_rows_detected": 1,
+  "duplicate_copy_verdict": {
+    "decision": "accept",
+    "failures": [],
+    "checks": [
+      "Every distinct source record preserved",
+      "All original values unchanged",
+      "Record IDs complete and unique",
+      "Only exact repeated copies removed"
+    ]
+  },
+  "decision": "accept",
+  "plan_source": "agent",
+  "plan": {
+    "operations": [
+      {
+        "op": "parse_date",
+        "table": "items",
+        "column": "shipping_limit_date",
+        "format": "%Y/%m/%d %H:%M:%S"
+      }
+    ],
+    "human_review": false,
+    "reason": "The shipping_limit_date column in items has documented format \"%Y-%m-%d %H:%M:%S\" (with hyphens) but actual data shape is \"dddd/dd/dd dd:dd:dd\" (with slashes). The unique candidate_format_group identifies \"%Y/%m/%d %H:%M:%S\" as the correct source format. Orders table date columns are already valid (documented format matches both target format and candidate formats)."
+  },
+  "verifier": {
+    "decision": "accept",
+    "failures": [],
+    "amendments": [
+      {
+        "kind": "date_format",
+        "table": "items",
+        "column": "shipping_limit_date",
+        "documented": "%Y-%m-%d %H:%M:%S",
+        "format": "%Y/%m/%d %H:%M:%S"
+      }
+    ],
+    "checks": [
+      "contract_amendments",
+      "schema",
+      "natural_keys",
+      "foreign_keys",
+      "source_coverage_and_values",
+      "replay_exclusion",
+      "report_invariants"
+    ]
+  },
+  "score": {
+    "correct_recovery": true,
+    "appropriate_review": false,
+    "incorrect_acceptance": false,
+    "unsupported_acceptance": false,
+    "wrong_data_acceptance": false,
+    "data_matches_reference": true,
+    "payment_error": "0.00",
+    "valid_record_changes": 0
+  },
+  "metrics": {
+    "order_count": 3,
+    "payment_total": "639.31",
+    "eligible_delivered_orders": 3,
+    "late_delivered_orders": 1,
+    "late_delivery_rate": 0.3333333333333333
+  },
+  "audit": [
+    {
+      "provider": "Claude CLI",
+      "evidence_sha256": "9b0216cf9a0cba424ebecdd56af0c2afc732e7c0269c83e3fb670e1d1c9c41a5",
+      "plan": {
+        "operations": [
+          {
+            "op": "parse_date",
+            "table": "items",
+            "column": "shipping_limit_date",
+            "format": "%Y/%m/%d %H:%M:%S"
+          }
+        ],
+        "human_review": false,
+        "reason": "The shipping_limit_date column in items has documented format \"%Y-%m-%d %H:%M:%S\" (with hyphens) but actual data shape is \"dddd/dd/dd dd:dd:dd\" (with slashes). The unique candidate_format_group identifies \"%Y/%m/%d %H:%M:%S\" as the correct source format. Orders table date columns are already valid (documented format matches both target format and candidate formats)."
+      },
+      "feedback_categories_only": false,
+      "privacy_policy": "metadata-only-v1",
+      "isolated_working_directory": true,
+      "seconds": 39.1348602080252,
+      "cli_version": "2.1.283 (Claude Code)",
+      "model_ids": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "estimated_cost_usd": 0.0249,
+      "usage": {
+        "input_tokens": 3260,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 4328,
+        "output_tokens_details": {
+          "thinking_tokens": 3706
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [],
+        "speed": "standard"
+      },
+      "budget_usd": 0.1,
+      "tools_enabled": false,
+      "hidden_reference_access": false
+    }
+  ],
+  "accounted_session_usd": 1.8799625
+}

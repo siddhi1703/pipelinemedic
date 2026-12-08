@@ -1,0 +1,49 @@
+{
+  "provider": "Claude CLI",
+  "evidence_sha256": "9b0216cf9a0cba424ebecdd56af0c2afc732e7c0269c83e3fb670e1d1c9c41a5",
+  "plan": {
+    "operations": [
+      {
+        "op": "parse_date",
+        "table": "items",
+        "column": "shipping_limit_date",
+        "format": "%Y/%m/%d %H:%M:%S"
+      }
+    ],
+    "human_review": false,
+    "reason": "The shipping_limit_date column in items has documented format \"%Y-%m-%d %H:%M:%S\" (with hyphens) but actual data shape is \"dddd/dd/dd dd:dd:dd\" (with slashes). The unique candidate_format_group identifies \"%Y/%m/%d %H:%M:%S\" as the correct source format. Orders table date columns are already valid (documented format matches both target format and candidate formats)."
+  },
+  "feedback_categories_only": false,
+  "privacy_policy": "metadata-only-v1",
+  "isolated_working_directory": true,
+  "seconds": 39.1348602080252,
+  "cli_version": "2.1.283 (Claude Code)",
+  "model_ids": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "estimated_cost_usd": 0.0249,
+  "usage": {
+    "input_tokens": 3260,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 4328,
+    "output_tokens_details": {
+      "thinking_tokens": 3706
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "budget_usd": 0.1,
+  "tools_enabled": false,
+  "hidden_reference_access": false
+}

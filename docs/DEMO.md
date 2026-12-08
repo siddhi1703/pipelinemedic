@@ -97,17 +97,18 @@ no login. It does not measure a new model's performance.
 
 ## Presentation
 
-The final ten-slide presentation is saved in the connected Slides viewer as
-**PipelineMedic Final Presentation**. It contains speaker notes explaining
+The final presentation has six slides in total, including the title, and is saved
+in the connected Slides viewer as **PipelineMedic Presentation — Reviewed**.
+It contains speaker notes explaining
 each result. Download a PowerPoint copy using the viewer's export control.
-The editable authoring source is [build_presentation.mjs](build_presentation.mjs).
-Its measurements come directly from the published result JSON files.
+Its measurements come from the published result JSON files. The older
+[build_presentation.mjs](build_presentation.mjs) retains the earlier ten-slide
+layout for reference; it is not the six-slide submission deck.
 
-Saved presentation page: `page_90f7ae31348081919c46bc0b549fee47`.
+Saved presentation page: `page_6404d5498c6c81918dad6fc4c820fe1e`.
 
-The slides cover the problem, data, architecture, semantic verification,
-offline results, live model comparison, paired candidate study, checker controls, demo,
-limitations and team contributions. Source references appear in the notes
+The six slides cover the problem, dataset, method and architecture, verification,
+results, and findings with future work. Source references appear in the notes
 and in the [four-page report](PipelineMedic_Final_Report.pdf).
 
 ## Live-model evaluation and reproduction
@@ -151,7 +152,7 @@ from those same result files. Never replace failures with assumed success.
 
 - Submit `docs/PipelineMedic_Final_Report.pdf` as the final report, keeping its
   limitations and failure counts intact.
-- Export the saved ten-slide deck from the viewer for presentation.
+- Export the saved six-slide deck from the viewer for presentation.
 - Include the repository URL: https://github.com/siddhi1703/pipelinemedic.
 - Verify that the team names and shared contributions are accurate.
 - Retain all failures, review outcomes and evidence labels when describing results.
