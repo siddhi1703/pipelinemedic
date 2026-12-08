@@ -58,6 +58,25 @@ class UploadTests(unittest.TestCase):
         exported = parse_csv(csv_bytes(parsed["columns"], parsed["rows"]))
         self.assertEqual(exported["rows"], parsed["rows"])
 
+    def test_repeated_preview_preserves_columns_named_like_the_count(self):
+        for header in ['id,value', 'id,Copies in file', 'id,Copies in file,Copies in file (2)']:
+            with self.subTest(header=header):
+                columns = header.split(',')
+                values = ['a'] + [f'original-{i}' for i in range(1, len(columns))]
+                line = ','.join(values)
+                parsed = parse_csv(f'{header}\n{line}\n{line}\n'.encode())
+                report = inspect_csv(parsed, ['id'])
+                preview = report['repeated_preview'][0]
+                for column, value in zip(columns, values):
+                    self.assertEqual(preview[column], value)
+                extra_columns = set(preview) - set(columns)
+                self.assertEqual(len(extra_columns), 1)
+                count_column = extra_columns.pop()
+                self.assertEqual(preview[count_column], 2)
+                result = checked_copy(parsed, ['id'], confirmed=True)
+                exported = parse_csv(csv_bytes(columns, result['rows']))
+                self.assertEqual(exported['rows'], [dict(zip(columns, values))])
+
     def test_invalid_headers_rows_and_encoding_have_clear_errors(self):
         for payload in [b"", b"id,id\n1,2\n", b"id,\n1,2\n", b"id,value\n1\n", b"id,value\n1,2,3\n", b"id\n", b"id\n\xff\n", b"id\n\0\n", b'id\n"unterminated']:
             with self.subTest(payload=payload), self.assertRaises(UploadError):

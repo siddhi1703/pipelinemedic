@@ -55,7 +55,11 @@ def inspect_csv(parsed, key_columns=()):
     if len(keys) != len(set(keys)) or any(k not in columns for k in keys):
         raise UploadError("Record ID columns must be distinct columns in this file.")
     counts = Counter(tuple(r[c] for c in columns) for r in rows)
-    repeated = [{**dict(zip(columns, values)), "Copies in file": count}
+    count_column, suffix = "Copies in file", 2
+    while count_column in columns:
+        count_column = f"Copies in file ({suffix})"
+        suffix += 1
+    repeated = [{**dict(zip(columns, values)), count_column: count}
                 for values, count in counts.items() if count > 1]
     groups = defaultdict(list)
     missing = 0

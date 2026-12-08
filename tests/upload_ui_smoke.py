@@ -72,6 +72,18 @@ with patch('streamlit.file_uploader', return_value=[uploaded('bad.csv', b'id,id\
     assert not any(b.key == 'upload_check' for b in at.button)
     print('ok  upload malformed CSV: clear validation error')
 
+with patch('streamlit.file_uploader', return_value=[uploaded('columns.csv', b'id,Copies in file,Copies in file (2)\na,original,kept\na,original,kept\n')]):
+    at = AppTest.from_file(str(ROOT / 'app.py'), default_timeout=120).run()
+    at.multiselect[0].set_value(['id']).run()
+    at.button(key='upload_check').click().run()
+    assert not at.exception, at.exception
+    preview = next(d.value for d in at.dataframe if len(d.value.columns) == 4 and 'id' in d.value.columns)
+    assert preview['Copies in file'].iloc[0] == 'original'
+    assert preview['Copies in file (2)'].iloc[0] == 'kept'
+    count_column = (set(preview.columns) - {'id', 'Copies in file', 'Copies in file (2)'}).pop()
+    assert preview[count_column].iloc[0] == 2
+    print('ok  upload duplicate preview: original column values preserved alongside count')
+
 minimal = [uploaded('orders.csv', b'order_id,order_status\na,delivered\n'),
            uploaded('items.csv', b'order_id,order_item_id\na,1\n'),
            uploaded('payments.csv', b'order_id,payment_sequential,payment_value\na,1,10\n')]
