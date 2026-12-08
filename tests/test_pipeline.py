@@ -101,6 +101,49 @@ class PipelineTests(unittest.TestCase):
     def test_unapproved_operation_cannot_execute(self):
         with self.assertRaises(PipelineError):execute(self.base,{"operations":[{"op":"delete_rows"}],"human_review":False})
 
+    def test_malformed_operations_are_rejected_not_crashed(self):
+        bad_ops = [
+            "rename_column",                                                         # not an object
+            None,
+            {"op": []},
+            {"op": {}},
+            {"op": "rename_column", "table": [], "source": "a", "target": "b"},
+            {"op": "parse_date", "table": {}, "column": "order_purchase_timestamp", "format": "%Y-%m-%d"},
+            {"op": "rename_column", "table": "payments", "target": "payment_value"},  # no source
+            {"op": "rename_column", "table": "payments", "source": 3, "target": "payment_value"},
+            {"op": "parse_date", "table": "orders", "column": "order_purchase_timestamp"},  # no format
+            {"op": "parse_date", "table": "orders", "column": "order_purchase_timestamp", "format": 5},
+            {"op": "parse_date", "table": "orders", "column": "order_purchase_timestamp", "format": ""},
+        ]
+        for op in bad_ops:
+            with self.subTest(op=op):
+                plan = {"operations": [op], "human_review": False}
+                with self.assertRaises(PipelineError): execute(self.base, plan)
+                run = attempt(self.base, plan)
+                self.assertEqual(run["verdict"]["decision"], "reject")
+                self.assertEqual(run["outcome"]["status"], "error")
+
+    def test_drift_in_a_later_row_is_never_accepted(self):
+        from pipelinemedic.core import infer_plan
+        bundle = copy.deepcopy(self.base)
+        pay = next(b for b in bundle["batches"] if b["table"] == "payments")
+        pay["rows"][-1]["amount"] = pay["rows"][-1].pop("payment_value")  # only the last row drifts
+        for planner in (fixed_plan, infer_plan):
+            with self.subTest(planner=planner.__name__):
+                self.assertNotEqual(attempt(bundle, planner(bundle))["verdict"]["decision"], "accept")
+
+    @patch("pipelinemedic.agent.shutil.which", return_value="/mock/claude")
+    @patch("pipelinemedic.agent.subprocess.run")
+    def test_malformed_cli_operation_reaches_verified_fallback(self, run, which):
+        from pipelinemedic.controller import repair
+        bad_plan = {"operations": [{"op": []}], "human_review": False}
+        run.return_value = SimpleNamespace(returncode=0, stdout=json.dumps({"structured_output": bad_plan}))
+        result = repair(self.base, proposer=propose, retries=0, backoff=0)
+        self.assertEqual(result["trail"][0]["decision"], "error")
+        self.assertEqual(result["decision"], "accept")
+        self.assertNotEqual(result["source"], "agent")
+        self.assertEqual(result["run"]["outcome"]["metrics"]["payment_total"], "50.00")
+
     def test_column_collision_cannot_overwrite_valid_data(self):
         p={"operations":[{"op":"rename_column","table":"payments","source":"payment_sequential","target":"payment_value"}],"human_review":False}
         self.assertEqual(attempt(self.base,p)["verdict"]["decision"],"reject")
