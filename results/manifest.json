@@ -1,6 +1,6 @@
 {
-  "created_at_utc": "2026-12-08T17:06:48.444096+00:00",
-  "source_commit": "f0ec1082ae54d9625f2eda6bbef9020f5ecf0f3c",
+  "created_at_utc": "2026-12-08T17:38:35.251908+00:00",
+  "source_commit": "06202898d8cee3ff3c4331e57a32528b9e364659",
   "python_version": "3.11.0",
   "verifier_policy": "Documented aliases only; undocumented renames need human review; stale date amendments require one interpretation",
   "metric_definitions": {
@@ -16,7 +16,7 @@
     "heldout_results.json": "5f6a99de21bf391d691b9e77eb796370dab48e61fc7a006a67d47b4daa8b0f0a",
     "underspecified_results.json": "ade826f5748d4563540c9fe598198c4afe774d779fbd31b39d81747f62d7acd1",
     "checker_challenges.json": "1e0546fbd0a66b8b4ab4fedeabf312665a74774aea49a9537d679cc3a2c7915e",
-    "test_results.json": "e6e807fb4ceccc2f4f6fbde9348faa38dc408335e0cf942cd2c97ddb654fc294",
+    "test_results.json": "7dbff9977397baf4218775091b39e6b7073de306c0aafc793ce08e848dcfe6c7",
     "historical_live_replay.json": "415bae31c0e8f51a7bd8b177a9fbf9ecb5cc2520fc3c91d1df78c0ca622d263b",
     "historical_quality_replay.json": "c1a35337283b876d153b9e684213ffd1d25254b691c9bfbee62465b87978de89",
     "historical_requests_budget.json": "8566cb37ef6f1e69be4dc117fba40df909cd22ef7c1dc7f9159659d24c85fa38",
@@ -24,7 +24,7 @@
     "development_smoke.json": "6a4edf8380fbef1227140856ff14652d17e24d9c023f0fcef5edf52282582401",
     "live_eval_results.json": "753df3f09a1775408bdfab2fec9db55e8c197f5bf49f65ea072319abfeee3015",
     "requests_budget.json": "3e155a435d0c1a2b2a03e57c72b274f6e58f78004d79c30961ddf35d03e2aa9f",
-    "verifier_quality_results.json": "37fd4569316269e937f73e66281bb5d66cc619bfcc9480f8c8e3055ad9098473",
+    "verifier_quality_results.json": "07383937b3e40b9ec22a8647bd403c0a79ae08e39fe2a4b967f04dc49e7a08a5",
     "candidate_pools/heldout_date_items-01.json": "d85dfcadef82d08be098b0b6bc398d9fbeff610ee39ea16e2e2e62ccf33af379",
     "candidate_pools/heldout_date_items-02.json": "d2486cc441e93ba14325a98943bd224ea957c6abff03a69b365ef548b57847b6",
     "candidate_pools/heldout_rename_items-01.json": "dc2d570ae50d04d9ae45d5ab08687fcd3be7078f2a2498abe9fe87d442f01512",
