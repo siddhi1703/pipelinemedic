@@ -17,14 +17,14 @@ QUALITY_FAMILIES = [
 
 def run_quality(base, output, variants=2, n=3, max_usd=3.0, call_budget_usd=.10,
                 proposer=None, families=None, split="test", cached_only=False):
-    from .agent import propose, SYSTEM
+    from .agent import propose, request_identity
     if variants < 1 or n < 2:
         raise ValueError("Use at least one variant and two candidates")
     proposer = proposer or propose
     output = Path(output)
     ledger = RequestBudget(output / "requests_budget.json", max_usd, call_budget_usd)
     gold = execute(base, NOOP)
-    identity = fingerprint({"base":base,"prompt":SYSTEM,"policy":"source-evidence-v2"})
+    identity = fingerprint({"base":base,"request":request_identity(),"policy":"source-evidence-v2"})
     pools, comparisons, stopped = [], [], None
     for suite, family in (families or QUALITY_FAMILIES):
         for variant in range(variants):

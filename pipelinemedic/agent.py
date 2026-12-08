@@ -4,10 +4,12 @@ import json
 import re
 import shutil
 import subprocess
+import os
 from functools import lru_cache
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from time import perf_counter
-from .core import PipelineError, type_ok, validate_plan
+from .core import PipelineError, type_ok, validate_plan, date_interpretations
 from .data import DATE_COLUMNS, ISO, TYPES, fingerprint
 
 class ModelCallError(PipelineError):
@@ -15,6 +17,9 @@ class ModelCallError(PipelineError):
         super().__init__(message)
         self.reported_cost_usd=reported_cost_usd
         self.permanent=permanent
+
+MODEL = "haiku"
+REQUEST_POLICY = "metadata-only-v1"
 
 PLAN_SCHEMA = {
     "type": "object", "additionalProperties": False,
@@ -38,11 +43,13 @@ target_date_format. A contract date_format describes the SOURCE format, not the
 target, so dates matching it are not yet repaired: for every date column whose
 documented format differs from target_date_format, emit parse_date with that
 documented format; it converts the column to ISO.
-Prefer documented aliases and formats. Contracts can be incomplete or stale: if a
-contract column is absent from a batch and an undocumented column is present,
-you may map it with rename_column when its value kind and name support it; if
-date_shapes show that a column no longer matches its documented format, emit
-parse_date with the single format the shapes show. Never infer a date reading
+Prefer documented aliases and formats. An undocumented rename requires human
+review: names and types do not establish column meaning. Raw cell values are
+withheld. date_profiles give locally computed candidate_format_groups: each
+group represents one distinct interpretation of ALL nonblank source values.
+If a documented format fails and exactly one group remains, use one format
+from that group to parse the changed column. Multiple groups are ambiguous.
+Never infer a date reading
 when a required source format is null, when a column shows several shapes at
 once, or when day and month cannot be told apart: set human_review true and say
 why. An independent verifier checks every claim against all rows, so do not
@@ -66,19 +73,13 @@ def cli_version():
         return "unavailable"
 
 def observe(bundle):
-    """Send headers, formats and value profiles, never customer/order rows.
-
-    Per column the agent sees only a value kind (integer/decimal/text), and per
-    date column a few samples plus the distinct digit-masked shapes with counts,
-    so a column that holds two formats at once is visible without sending rows.
-    """
+    """Metadata only: schema, masked shapes and local format checks; no cells."""
     batches = []
     for b in bundle["batches"]:
         t = b["table"]
         cols = list(b["rows"][0])
-        dates = {c: list(dict.fromkeys(r[c] for r in b["rows"] if r.get(c)))[:3] for c in DATE_COLUMNS[t] if c in cols}
         kinds = {c: _kind([r[c] for r in b["rows"]]) for c in cols}
-        shapes = {}
+        shapes, profiles = {}, {}
         for c in cols:
             if c in DATE_COLUMNS[t] or c not in bundle["contracts"][t]["columns"] and kinds[c] == "text":
                 counts = {}
@@ -87,35 +88,53 @@ def observe(bundle):
                         counts[_shape(r[c])] = counts.get(_shape(r[c]), 0) + 1
                 if len(counts) <= 5 and all(re.fullmatch(r"[d:/.\- T]+", k) for k in counts):
                     shapes[c] = counts
-                    samples = dates.get(c) or list(dict.fromkeys(r[c] for r in b["rows"] if r.get(c)))[:3]
-                    for shape in counts:  # one example of every shape, so mixed formats are visible
-                        if not any(_shape(v) == shape for v in samples):
-                            samples.append(next(r[c] for r in b["rows"] if r.get(c) and _shape(r[c]) == shape))
-                    dates[c] = samples
-        batches.append({"table": t, "batch_id": b["batch_id"], "row_count": len(b["rows"]), "sha256": fingerprint(b["rows"]),
-                        "columns": cols, "value_kinds": kinds, "date_samples": dates, "date_shapes": shapes})
-    return {"target_date_format": ISO, "contracts": bundle["contracts"],
+        for c in DATE_COLUMNS[t]:
+            if c in cols:
+                values = [r.get(c, "") for r in b["rows"]]
+                profiles[c] = {"nonblank_count": sum(bool(v) for v in values),
+                               "candidate_format_groups": date_interpretations(values)}
+        batches.append({"table": t, "batch_id": "batch-"+fingerprint([t,b["batch_id"]])[:16], "row_count": len(b["rows"]), "sha256": fingerprint(b["rows"]),
+                        "columns": cols, "value_kinds": kinds, "date_shapes": shapes, "date_profiles": profiles})
+    return {"privacy_policy": REQUEST_POLICY, "target_date_format": ISO, "contracts": bundle["contracts"],
             "documented_column_types": {t: {c: TYPES[t].get(c, "text") for c in bundle["contracts"][t]["columns"]} for t in bundle["contracts"]},
             "batch_manifest": batches}
 
-def propose(bundle, audit_path=None, timeout=90, budget_usd=0.50, feedback=None):
+def request_identity():
+    return {"system": SYSTEM, "model": MODEL, "privacy_policy": REQUEST_POLICY}
+
+def prepare_request(bundle, feedback=None):
+    evidence = observe(bundle)
+    message = "Return a repair plan for this metadata:\n" + json.dumps(evidence)
+    if feedback:
+        # Never forward exception text: it may quote source cell values.
+        findings = " ".join(str(s).lower() for s in feedback.get("verifier_findings", []))
+        codes = [code for token,code in [("date","DATE_CHECK_FAILED"),("format","FORMAT_CHECK_FAILED"),
+                 ("mapping","MAPPING_UNCONFIRMED"),("key","KEY_CHECK_FAILED"),("record","SOURCE_RECORD_CHECK_FAILED")]
+                 if token in findings] or ["PREVIOUS_PLAN_NOT_ACCEPTED"]
+        message += "\nPrevious plan was not accepted. Check categories: " + json.dumps(codes)
+    return {"model": MODEL, "system_prompt": SYSTEM, "prompt": message,
+            "bundle_sha256": fingerprint(bundle), "evidence_sha256": fingerprint(evidence),
+            "privacy_policy": REQUEST_POLICY}
+
+def propose(bundle, audit_path=None, timeout=90, budget_usd=0.50, feedback=None, prepared_request=None):
     """Ask Claude for one plan. ``feedback`` carries a previous verifier verdict."""
     binary = shutil.which("claude")
     if not binary:
-        raise PipelineError("Claude CLI is not installed")
-    evidence = observe(bundle)
-    prompt = "Return a repair plan for this evidence:\n" + json.dumps(evidence)
-    if feedback:
-        prompt += ("\nA previous plan was not accepted. It and the verifier's findings follow; "
-                   "propose a corrected plan or set human_review true:\n" + json.dumps(feedback)[:2000])
-    cmd = [binary, "-p", prompt, "--system-prompt", SYSTEM,
+        raise ModelCallError("Claude CLI is not installed", 0.0, permanent=True)
+    request = prepare_request(bundle, feedback)
+    if prepared_request is not None and prepared_request != request:
+        raise PipelineError("The reviewed request no longer matches the data or configuration; preview it again")
+    cmd = [binary, "-p", "--model", MODEL, "--safe-mode", "--system-prompt", request["system_prompt"],
            "--output-format", "json", "--json-schema", json.dumps(PLAN_SCHEMA), "--tools", "", "--disable-slash-commands",
            "--setting-sources", "", "--settings", '{"disableAllHooks":true}',
            "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}',
            "--no-session-persistence", "--max-turns", "3", "--max-budget-usd", str(budget_usd), "--effort", "low"]
     started = perf_counter()
     try:
-        response = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        with TemporaryDirectory(prefix="pipelinemedic-model-") as isolated:
+            response = subprocess.run(cmd, input=request["prompt"], cwd=isolated,
+                env={**os.environ, "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC":"1"},
+                capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired as e:
         raise PipelineError("Claude request timed out; no candidate accepted") from e
     try:
@@ -135,7 +154,9 @@ def propose(bundle, audit_path=None, timeout=90, budget_usd=0.50, feedback=None)
         except (ValueError, KeyError, TypeError) as e:
             raise PipelineError("No structured repair plan returned") from e
     validate_plan(plan)
-    audit = {"provider": "Claude CLI", "evidence_sha256": fingerprint(evidence), "plan": plan, "feedback": feedback, "seconds": perf_counter()-started,
+    audit = {"provider": "Claude CLI", "evidence_sha256": request["evidence_sha256"], "plan": plan,
+             "feedback_categories_only": bool(feedback), "privacy_policy": REQUEST_POLICY, "isolated_working_directory": True,
+             "seconds": perf_counter()-started,
              "cli_version": cli_version(), "model_ids": sorted(envelope.get("modelUsage", {})),
              "estimated_cost_usd": envelope.get("total_cost_usd"), "usage": envelope.get("usage"), "budget_usd": budget_usd,
              "tools_enabled": False, "hidden_reference_access": False}

@@ -2,6 +2,7 @@
 import io
 import sys
 import zipfile
+import tempfile
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -13,6 +14,7 @@ sys.path.insert(0, str(ROOT))
 from pipelinemedic.data import load_sample
 from pipelinemedic.upload_ui import example_zip
 from pipelinemedic.uploads import checked_copy, csv_bytes, parse_csv
+from pipelinemedic.core import fixed_plan
 
 
 def uploaded(name, payload):
@@ -113,3 +115,25 @@ with patch('streamlit.file_uploader', return_value=no_deliveries):
     report = next(d.value for d in at.dataframe if set(d.value.columns) == {'Metric', 'Value'})
     assert report.loc[report['Metric'] == 'Late Delivery Rate', 'Value'].iloc[0] == 'Not available'
     print('ok  upload no eligible deliveries: report accepted, rate shown as unavailable')
+
+calls = []
+def approved_provider(bundle, **kwargs):
+    calls.append(kwargs['prepared_request'])
+    return fixed_plan(bundle), {'estimated_cost_usd': .01}
+with tempfile.TemporaryDirectory() as folder, \
+     patch('streamlit.file_uploader', return_value=no_deliveries), \
+     patch('pipelinemedic.upload_ui.UPLOAD_LEDGER_DIR', Path(folder)), \
+     patch('pipelinemedic.uploaded_agent.propose', side_effect=approved_provider):
+    at = AppTest.from_file(str(ROOT / 'app.py'), default_timeout=120).run()
+    at.button(key='upload_check').click().run()
+    at.checkbox(key='upload_use_claude').check().run()
+    assert at.button(key='upload_run_pipeline').disabled
+    assert not calls
+    next(c for c in at.checkbox if (c.key or '').startswith('upload_consent_')).check().run()
+    assert at.button(key='upload_run_pipeline').disabled
+    at.checkbox(key='upload_usage_covered').check().run()
+    at.button(key='upload_run_pipeline').click().run()
+    assert not at.exception, at.exception
+    assert len(calls) == 1 and 'date_samples' not in calls[0]['prompt']
+    assert any('Uploaded pipeline report accepted' in s for s in messages(at))
+    print('ok  upload Claude integration: preview and both confirmations required; proposal independently verified')

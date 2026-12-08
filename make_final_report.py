@@ -99,7 +99,7 @@ def build(results='results',output='docs/PipelineMedic_Final_Report.pdf',allow_h
   rows=[['Method','Correct recovery','Appropriate review','Unsafe accept']]
   for name,title in [('fixed_rules_with_verifier','Documented + checker'),('inferring_rules_with_verifier','Inference + checker'),('agent_alone','Agent alone'),('agent_with_verifier','Agent + checker'),('controller','Retry / fallback')]:
    s=live['summary']['all'][name];rows.append([title,frac(s['correct_recoveries'],s['repairable_cases']),frac(s['appropriate_reviews'],s['review_cases']),s['incorrect_acceptances']])
-  e += [P(f"Fresh live evaluation covers {len(live['cases'])} scenarios. Plans use Claude CLI [3] with built-in tools, hooks and MCP disabled. Only schema, profiles, batch metadata and bounded date samples are sent. Request costs, model IDs, CLI version, evidence hashes and failed-call history are saved."),table(rows,[210,100,110,91])]
+  e += [P(f"Fresh live evaluation covers {len(live['cases'])} scenarios. Claude CLI [3] runs in an isolated directory with tools, hooks and MCP disabled. Requests contain schema, counts, hashes, masked shapes and local date-format checks, without raw cells. Costs, model IDs, CLI version, hashes and failed calls are saved."),table(rows,[210,100,110,91])]
  else:
   rows=[['Archived fault','Agent alone','Current full checker']]
   for c in live['cases']:rows.append([c['family'],c['runs']['agent_alone']['decision'],c['runs']['agent_with_verifier']['decision']])

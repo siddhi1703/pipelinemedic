@@ -1,10 +1,11 @@
-"""The upload workflow is local and does not make Claude calls."""
+"""Local upload checks, with an explicitly approved Claude proposal option."""
 from __future__ import annotations
 
 import copy
 import io
 import json
 import zipfile
+import uuid
 from pathlib import Path
 
 import streamlit as st
@@ -14,6 +15,7 @@ from .data import FILES, KEYS, fingerprint
 from .uploads import UploadError, checked_copy, csv_bytes, inspect_csv, parse_csv
 
 KINDS = {"General CSV": None, "Orders": "orders", "Order items": "items", "Payments": "payments"}
+UPLOAD_LEDGER_DIR = Path(__file__).resolve().parent.parent / "artifacts/upload_budgets"
 
 
 def detect_kind(name, columns):
@@ -44,7 +46,7 @@ def example_zip(bundle):
 def render_upload_page(source_bundle):
     st.header("Upload your files and check for duplicates")
     st.write("Upload CSV files to inspect repeated rows and record IDs. Your original files stay unchanged.")
-    st.caption("Checks run locally without a Claude request. UTF-8 CSV, up to 20 MB per file and 40 MB in total.")
+    st.caption("Duplicate checks run locally. Claude is optional for the three-file pipeline, with a request preview before sending. UTF-8 CSV, up to 20 MB per file and 40 MB in total.")
     with st.expander("Try an example first"):
         st.write("Download and unzip these three small Olist CSVs. The payment file contains one repeated row.")
         st.download_button("Download example CSVs", example_zip(source_bundle), "PipelineMedic_example.zip", "application/zip", key="upload_example")
@@ -161,16 +163,42 @@ def _uploaded_report(entries, reports, identity, source_bundle):
             st.warning("Resolve conflicting/missing IDs and create checked copies of repeated rows before running the ecommerce report.")
             return
         tables[table] = result["rows"] if verified_copy else entry["parsed"]["rows"]
-    if st.button("Build checked ecommerce report", key="upload_run_pipeline"):
-        bundle = {"contracts": copy.deepcopy(source_bundle["contracts"]),
-                  "batches": [{"table": t, "batch_id": f"uploaded-{t}", "rows": rows} for t, rows in tables.items()]}
+    bundle = {"contracts": copy.deepcopy(source_bundle["contracts"]),
+              "batches": [{"table": t, "batch_id": f"uploaded-{t}", "rows": rows} for t, rows in tables.items()]}
+    use_claude = st.checkbox("Use Claude CLI for the repair proposal", key="upload_use_claude")
+    reviewed_request, approved = None, True
+    if use_claude:
+        from .agent import prepare_request
+        reviewed_request = prepare_request(bundle)
+        request_id = fingerprint(reviewed_request)
+        st.caption("This sends schema names, types, masked shapes, format-check results and hashes to Anthropic. Raw CSV cell values are omitted. Metadata can still be sensitive; review it below.")
+        with st.expander("Exact application request sent to Claude", expanded=True):
+            st.json({"model": reviewed_request["model"], "system_prompt": reviewed_request["system_prompt"], "prompt": reviewed_request["prompt"]})
+        consent = st.checkbox("I reviewed this request and allow sending this metadata to Claude", key=f"upload_consent_{request_id}")
+        covered = st.checkbox("My account or organization covers this Claude Code usage", key="upload_usage_covered")
+        st.caption("One reviewed request per click, with no automatic AI retry. The session has a $3 estimated-usage limit; this is not a purchase or billing guarantee.")
+        approved = consent and covered
+    run_identity = fingerprint([identity, use_claude, reviewed_request])
+    if st.button("Build checked ecommerce report", key="upload_run_pipeline", disabled=not approved):
         with st.spinner("Running the pipeline and independent checks on a copy…"):
-            result = repair(bundle, case="uploaded-csvs", proposer=None, backoff=0)
-        st.session_state["upload_pipeline"] = (identity, result)
+            if use_claude:
+                from .uploaded_agent import repair_uploaded
+                from .core import PipelineError
+                session_id = st.session_state.setdefault("upload_budget_id", uuid.uuid4().hex)
+                ledger = UPLOAD_LEDGER_DIR / f"{session_id}.json"
+                try:
+                    result = repair_uploaded(bundle, reviewed_request, ledger, consent=consent, usage_covered=covered)
+                except PipelineError as exc:
+                    st.error(str(exc))
+                    return
+            else:
+                result = repair(bundle, case="uploaded-csvs", proposer=None, backoff=0)
+        st.session_state["upload_pipeline"] = (run_identity, result)
     saved = st.session_state.get("upload_pipeline")
-    if not saved or saved[0] != identity:
+    if not saved or saved[0] != run_identity:
         return
     result = saved[1]
+    st.caption(f"Plan source: {result['source']}" + (f". Session estimated usage: ${result['accounted_session_usd']:.3f}" if "accounted_session_usd" in result else ". Offline rules; no Claude call."))
     if result["decision"] != "accept":
         st.warning("Human review needed. The uploaded files did not produce a verified report.")
         for reason in result["reasons"]:

@@ -26,7 +26,16 @@ For a demonstration with actual file inputs, start the Streamlit app and open
 Use your own CSVs in the same way. A single file supports duplicate checks;
 the full report requires all three Olist tables with their documented columns.
 Conflicting or missing record IDs require source confirmation. Uploaded files
-are never overwritten, and this flow makes no model calls.
+are never overwritten. The default mode makes no model calls.
+
+To demonstrate the optional AI path, use the public example files, enable
+**Use Claude**, and inspect **Exact application request sent to Claude**.
+Confirm both data sharing and account usage coverage before building the report.
+The request contains schema and aggregate format evidence, without raw cells;
+column names and metadata can still be sensitive. Changed inputs require a new
+review. One click permits one model request, with no automatic AI retry. Show
+the displayed plan source: an accepted offline fallback is not an AI success.
+The independent checker must accept either source before metrics are shown.
 
 The original controlled-fault demonstration remains under **Live repair demo**:
 

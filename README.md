@@ -66,14 +66,28 @@ IDs. Conflicting values or missing IDs require review. It never overwrites the
 upload or automatically discards records based only on matching values.
 
 Upload one orders, one items, and one payments CSV in the documented Olist
-format to run the existing offline repair controller and independent verifier
+format to run the repair controller and independent verifier
 on the uploaded data. The bundled clean sample is not used as a reference for
 that decision. Other CSV formats support duplicate inspection and checked-copy
 downloads, but need a confirmed source schema for the full ecommerce report.
 
 The tab includes an example ZIP with three small CSVs and one repeated payment.
-Upload checks and this report make no Claude calls. Uploaded rows stay in the
-current app session and are not saved to project files or audit logs. Limits:
+Duplicate inspection and the default report mode make no Claude calls. The
+optional **Use Claude** mode previews the exact application request and requires
+confirmation of data sharing and account usage coverage. It sends column names,
+source contracts, counts, hashes, masked date shapes and locally computed format
+checks, rather than raw cells. Column names and metadata may still be sensitive.
+Changed data invalidates the reviewed request. Each click allows one request;
+Python independently verifies the result and may use a checked offline fallback.
+The UI shows which source produced the accepted plan.
+
+Claude runs in an empty temporary directory with tools, hooks, MCP, project
+settings and session persistence disabled. CLI authentication and service
+metadata are outside the application-request preview. The session ledger records
+budget metadata and enforces a $3 estimated limit, with $0.10 reserved per call;
+these estimates are not a billing guarantee. No purchase is made by the app.
+Uploaded rows stay in the current app session and are not saved to project files
+or audit logs. Limits:
 20 MB / 200,000 records per file, 10 files / 40 MB in total, 256 columns.
 
 ## Implemented system
