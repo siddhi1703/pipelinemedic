@@ -121,9 +121,12 @@ result files. Earlier authentication failures remain historical evidence.
 
 The live cohort attempted 34 scenarios: 33 completed and one timed out without
 a retry. The comparison table covers those 33 completed cases; the timeout is
-retained separately. The upload UI passed integration tests with a mocked
-provider. A separate real upload smoke check is available below, but was not
-executed for this submission. Do not present it as a completed live UI test.
+retained separately. Both public CSV upload checks passed, including a headless
+dashboard run with a real Claude response. Only browser file selection was
+simulated. The actual controls detected the repeated payment, required both
+confirmations, sent the reviewed metadata, and showed the independently verified
+report: three orders and R$ 639.31. This is a functional check on public example
+records, not a new independent benchmark. Routine CI tests use mocked responses.
 
 After `claude auth login` succeeds and usage coverage and execution permission
 are confirmed:
@@ -131,6 +134,7 @@ are confirmed:
 ```bash
 .venv/bin/python scripts/run_research.py --allow-model-calls --max-usd 3 --variants 2 --output artifacts/new_live_run
 .venv/bin/python scripts/check_live_upload.py --allow-model-calls --covered-usage --output artifacts/new_live_run
+.venv/bin/python scripts/check_live_upload_ui.py --allow-model-calls --covered-usage --output artifacts/new_live_run
 .venv/bin/python scripts/publish_results.py --model-source artifacts/new_live_run
 .venv/bin/python scripts/verify_results.py
 .venv/bin/python scripts/replay_published_candidates.py

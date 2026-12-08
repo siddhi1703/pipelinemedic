@@ -163,9 +163,17 @@ checker, the retry/fallback controller and inference rules each achieved 20
 correct repairs and 13 appropriate reviews, with no unsafe acceptances.
 Documented rules achieved 18 repairs and four appropriate reviews on that same
 subset. These are completed-case counts; the separate timeout remains a failure,
-not a review or repair. The real upload smoke check was not executed; its UI
-integration tests use a mocked provider. Actual Claude calls were tested in the
-development smoke check and the research cohorts.
+not a review or repair.
+
+The public CSV backend and dashboard live checks also passed. The dashboard
+detected one repeated payment, verified its removal, displayed the request
+preview, required both confirmations, called the real Claude CLI and accepted
+the date repair only after independent verification. Three orders reported
+R$ 639.31 with no changed valid records. The headless UI harness simulates file
+selection only; it does not simulate model responses. See
+[the live dashboard record](results/upload_ui_smoke.json). These functional
+checks reuse public sample records and are separate from the research benchmark.
+Routine UI regressions still use mocked responses to avoid model calls in CI.
 
 ### Metric definitions
 
@@ -211,6 +219,7 @@ your account's usage coverage and authorization, then:
 .venv/bin/python scripts/run_research.py --allow-model-calls --max-usd 3 --variants 2 --output artifacts/new_live_run
 # After research finishes, exercise the same backend used by the upload UI
 .venv/bin/python scripts/check_live_upload.py --allow-model-calls --covered-usage --output artifacts/new_live_run
+.venv/bin/python scripts/check_live_upload_ui.py --allow-model-calls --covered-usage --output artifacts/new_live_run
 .venv/bin/python scripts/publish_results.py --model-source artifacts/new_live_run
 .venv/bin/python scripts/verify_results.py
 .venv/bin/python make_final_report.py

@@ -35,4 +35,12 @@ else:
  assert next(x for x in live['cases'] if x['family']=='date')['runs']['agent_with_verifier']['correct_recovery'] is False
  print('Historical replay validated; fresh live-study status remains pending.')
 t=json.loads((root/'test_results.json').read_text());assert t['successful'] and t['tests_run']>0,t
+if status.get('live_upload_ui_verified'):
+ u=json.loads((root/'upload_ui_smoke.json').read_text())
+ assert u['successful'] and not u['model_responses_mocked'] and u['file_selection_simulated']
+ assert u['request_count']==1 and u['preview_matched_sent_request'] and u['accepted_banner']
+ assert u['decision']==u['verifier']['decision']=='accept' and u['plan_source']=='agent'
+ assert u['score']['correct_recovery'] and u['score']['valid_record_changes']==0 and u['score']['payment_error']=='0.00'
+ assert len(u['audit'])==1 and u['audit'][0]['provider']=='Claude CLI' and not u['audit'][0]['tools_enabled']
+ assert u['copy_checks']==[{'decision':'accept','removed_rows':1}]
 print(f'Validated {len(m["files_sha256"])} hashes, offline results, research labels and actual executed test evidence.')
