@@ -4,6 +4,7 @@ import argparse,json
 from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
+from statistics import median
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle
@@ -68,7 +69,10 @@ def build(results='results',output='docs/PipelineMedic_Final_Report.pdf',allow_h
  baseline=load(root,'baseline.json');pilot=load(root,'pilot_results.json');held=load(root,'heldout_results.json');under=load(root,'underspecified_results.json')
  checks=load(root,'checker_challenges.json');tests=load(root,'test_results.json');manifest=load(root,'manifest.json')
  freshq=load(root,'verifier_quality_results.json',False);freshlive=load(root,'live_eval_results.json',False)
- fresh=bool(freshq and not freshq.get('stopped') and freshq.get('complete_pools')==freshq.get('expected_pools') and freshlive and freshlive.get('cases') and not freshlive.get('stopped'))
+ fresh=bool(freshq and not freshq.get('stopped') and freshq.get('expected_pools',0)>0
+  and freshq.get('complete_pools')==freshq.get('expected_pools')
+  and freshlive and not freshlive.get('stopped') and freshlive.get('expected_cases',0)>0
+  and freshlive.get('completed_cases')==freshlive.get('expected_cases') and not freshlive.get('failed_cases'))
  if not fresh and not allow_historical:raise SystemExit('Fresh research is incomplete. Renew authentication and rerun, or explicitly use --allow-historical for a labeled archive replay.')
  q=freshq if fresh else load(root,'historical_quality_replay.json')
  live=freshlive if fresh else load(root,'historical_live_replay.json')
@@ -116,12 +120,16 @@ def build(results='results',output='docs/PipelineMedic_Final_Report.pdf',allow_h
  if fresh:
   ledger=load(root,'requests_budget.json')
   e += [P(f"Usage accounting: ${float(ledger['accounted_usd']):.3f} conservatively accounted against a ${float(ledger['maximum_usd']):.2f} estimated-usage budget. Calls reserve funds before invocation; unknown failures retain their reservation. Reported provider overruns stop further calls. These estimates are not a billing guarantee.",SMALL)]
+  calls=[c['claude_seconds'] for c in live['cases'] if c.get('claude_seconds') is not None]
+  local=[c['runs']['agent_with_verifier']['seconds'] for c in live['cases']]
+  controller=[c['runs']['controller']['seconds'] for c in live['cases']]
+  if calls:e += [P(f"Median times: initial model request {median(calls):.2f}s; local checked execution {median(local):.2f}s; controller after the first proposal {median(controller):.2f}s. Controller time includes retries if any, but excludes the initial model request. Model: {', '.join(q.get('models',[]))}.",SMALL)]
  else:e += [P('Replay made no model calls. Original trace costs are retained as historical metadata, not charged again. Fresh authentication failures are recorded separately and excluded from model-performance claims.',SMALL)]
  e += [PageBreak(),H('5 Findings, limitations and engineering checks')]
  e += [P('The main result is that parsing and type consistency do not establish meaning. The numeric-column regression originally accepted a payment total of 299.97 instead of 50.00 in a small fixture. The corrected verifier routes that unproven mapping to review and prevents promotion. Complete contracts allow deterministic rules to solve the selected faults; the experiments do not establish an accuracy advantage for the agent over the relevant deterministic baseline.')]
  e += [P('Limitations include synthetic fault injection, repeated use of the test partition during development, a finite date-format search, dependence on trustworthy contracts, and small model candidate pools. Exhaustive column permutations can also become expensive with large schemas. The runtime bounds operations, not every possible dataset size. The system is a course prototype, not a production or universal self-healing guarantee.')]
  e += [P(f"Actual execution recorded {tests['tests_run']} unit tests with {tests['failures']} failures and {tests['errors']} errors. UI checks executed: {tests.get('ui',{}).get('cases_passed',0)} passing cases. The published test record identifies its source commit and timestamp; the generator does not infer passing tests from discovery alone. Evidence integrity is checked by SHA-256 hashes in results/manifest.json.")]
- e += [P('A failed OAuth run exposed a recovery issue: authentication errors must stop immediately rather than consume the candidate suite. Permanent preflight failures now fail fast and remain in history. Other failures keep conservative reservations. A small budget regression also checks that a $0.05 run cannot start a second $0.04 request.')]
+ e += [P('The upload dashboard inspects arbitrary CSVs for duplicates and verifies copies against confirmed record IDs. Full reporting requires the three documented Olist tables. Optional Claude use requires request review and confirmation of sharing and usage coverage. One reviewed request is allowed per click; changed inputs invalidate the preview. A checked offline fallback is labeled separately. Authentication failures stop immediately; unknown costs retain conservative reservations.')]
  e += [H('6 Ethical consideration'),P('A silent repair could change valid payments or dates and produce misleading financial reports. We reduce that risk with bounded operations, copies, independent source checks, audit logs, and human review when meaning is unresolved. Model requests omit customer rows and identifiers. Published traces contain plans, usage and evidence hashes, not credentials or raw customer records. These safeguards reduce risk; they do not guarantee detection of every defect.')]
  e += [H('7 Contributions'),P('Siddhi Sandip Kakani and Bernice Mercy Sharon Malaiarasu shared implementation, testing, analysis, and writing equally.')]
  e += [H('8 References')]

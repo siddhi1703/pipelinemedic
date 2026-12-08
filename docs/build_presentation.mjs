@@ -78,6 +78,19 @@ export default async function build({ presentation, input }) {
     text(s,'Current policy: undocumented column mappings require human review.',64,565,1120,75,26,true);
   }
   if (input.start <= 6 && input.end >= 6) {
+    const live=input['live_eval_results.json'];
+    if (live) {
+      const rows=[['Method','Recovery','Review','Unsafe accept']];
+      for (const [key,label] of [['fixed_rules_with_verifier','Documented rules + checker'],['inferring_rules_with_verifier','Inference rules + checker'],['agent_alone','Claude plan alone'],['agent_with_verifier','Claude plan + checker'],['controller','Retry and checked fallback']]) {
+        const x=live.summary.all[key];
+        rows.push([label,`${x.correct_recoveries}/${x.repairable_cases}`,`${x.appropriate_reviews}/${x.review_cases}`,String(x.incorrect_acceptances)]);
+      }
+      const s=slide('Compare rules, Claude and independent checks',6,
+        'Fresh exploratory evaluation from results/live_eval_results.json. Every method sees the same scenario. Agent alone executes the first model plan without the full verifier; agent plus checker checks that same plan. The controller can retry rejected proposals, then use checked deterministic fallbacks. Recovery, review and unsafe acceptance are separate measures. Gold is used only after runtime decisions. The separate 78-case offline suite produced 48 recoveries and 30 appropriate reviews for selected checked controllers. Test orders were revisited during development. No broad agent advantage or production reliability is established.');
+      text(s,`${live.cases.length} fresh scenarios; the same inputs for every method`,64,132,1140,50,25);
+      table(s,rows,[580,170,170,232],205,345,21);
+      text(s,'A checked fallback is reported separately from an AI repair.',64,585,1140,55,25,true);
+    } else {
     const rows=[['Suite and checked controller','Recovery','Review','Unsafe accept']];
     for(const [label,source,method] of [
       ['Development / documented rules','pilot_results.json','fixed_rules_with_verifier'],
@@ -92,19 +105,22 @@ export default async function build({ presentation, input }) {
     table(s,rows,[580,170,170,232],180,330,21);
     text(s,'Recovery repairs data. Review asks a person for missing evidence.',64,550,1130,60,26,true);
     text(s,'78 synthetic cases do not establish production reliability.',64,620,1130,40,22);
+    }
   }
   if (input.start <= 7 && input.end >= 7) {
-    const q=input['historical_quality_replay.json'];
-    const rows=[['Checker','Candidate budget','Correct recovery','Unsafe accept']];
+    const fresh=Boolean(input['verifier_quality_results.json']);
+    const q=input['verifier_quality_results.json'] || input['historical_quality_replay.json'];
+    const rows=[['Checker / plans','Recovery','Review','Unsafe accept']];
     for(const [key,label,n]of[['full_n1','Full',1],['full_n3','Full',3],['schema_only_n1','Schema only',1],['schema_only_n3','Schema only',3]]){
-      const x=q.summary[key];rows.push([label,String(n),`${x.correct_recoveries}/${x.cases}`,String(x.unsafe_acceptances)]);
+      const x=q.summary[key];rows.push([`${label} / ${n}`,`${x.correct_recoveries}/${x.repairable_cases ?? x.cases}`,`${x.appropriate_reviews ?? 0}/${x.review_cases ?? 0}`,String(x.unsafe_acceptances)]);
     }
-    const s=slide('Extra candidates showed no gain',7,
+    const s=slide('One plan versus three: reuse identical candidates',7, fresh ?
+      'Fresh paired exploratory study from results/verifier_quality_results.json and candidate_pools. Twelve cases each have three real Claude proposals. Both full and schema-only checkers receive exactly the same saved pool. Budget one uses the first plan. Budget three selects the first accepted plan, otherwise the first review, otherwise rejection. Gold is used only after selection. Compare correct recovery, appropriate review and unsafe acceptance separately. Report observed differences without assuming more plans are better. Model IDs and costs are retained in traces. Historical results remain separately labeled in the repository.' :
       'Historical model evidence, not a fresh study. Source: results/historical_quality_replay.json and historical_traces. Two original full-sample cases, renamed column and changed dates, each have three genuine saved proposals. Original input hashes are reconstructed and verified. Budget one evaluates the first candidate. Budget three chooses the first accepted plan, then review, then rejection. Full and schema-only checkers use the same pool, so model sampling cannot explain a difference between checker conditions. All four settings recover only the renamed-column case. The saved date proposals fail. Original model identity was not recorded. Fresh 12-pool testing remains pending.');
-    text(s,'Historical Claude proposals: 2 cases, 3 saved plans per case',64,135,1140,65,25);
+    text(s,fresh ? `${q.complete_pools} fresh cases, 3 Claude proposals per case` : 'Historical Claude proposals: 2 cases, 3 saved plans per case',64,135,1140,65,25);
     table(s,rows,[290,260,300,302],220,300,22);
-    text(s,'Both checkers reuse the same saved plans. The date case fails.',64,555,1140,55,24,true);
-    text(s,'Fresh 12-pool study remains pending. Original model version is unavailable.',64,620,1140,40,21);
+    text(s,'Both checkers reuse the same plans; only selection checks change.',64,555,1140,55,24,true);
+    text(s,fresh ? `Model: ${(q.models || []).join(', ')}. Small exploratory study.` : 'Historical model version unavailable; fresh study pending.',64,620,1140,40,21);
   }
   if (input.start <= 8 && input.end >= 8) {
     const s=slide('The full checker catches these known corrupt outputs',8,
@@ -115,22 +131,22 @@ export default async function build({ presentation, input }) {
   }
   if (input.start <= 9 && input.end >= 9) {
     const t=input['test_results.json'];
-    const s=slide('A reproducible demo works without model login',9,
-      'Detailed commands and expected output are in docs/DEMO.md. Start the baseline, then inject and repair an exact batch replay using deterministic rules. Show that payment totals return to baseline. Next run repair --fault undoc_combined --offline to show human review for missing semantic evidence. The UI Results tab loads published results on a fresh clone; local results take precedence. scripts/run_checks.py records actual execution, not a count of discovered tests. Claude login is needed only to generate new model proposals. Never describe a cached replay as a new model call.');
-    text(s,'1. Run the clean baseline and show the payment total.',64,160,1140,70,28);
-    text(s,'2. Inject a replay. Repair it and verify the restored report.',64,265,1140,85,28);
-    text(s,'3. Show an undocumented mapping sent to human review.',64,385,1140,85,28);
+    const s=slide('Upload files, review a request, check the repair',9,
+      'Detailed steps are in docs/DEMO.md. Upload the three public example CSVs. Inspect repeated payments and confirm the composite record identifiers before creating a checked copy. The default report mode is offline. To demonstrate AI, enable Claude, inspect the exact application request, and confirm data sharing and covered usage. The prompt includes column names, counts, hashes, masked shapes and locally computed format checks, without raw cells. Schema metadata may still be sensitive. Changed data requires a new review. Each click permits one model call; the independent verifier checks both agent plans and offline fallbacks. Show plan source rather than describing a fallback as AI success. Only accepted results produce metrics. scripts/run_checks.py records actual execution, not discovery counts.');
+    text(s,'1. Upload the public example CSVs and inspect duplicates.',64,160,1140,70,28);
+    text(s,'2. Optional Claude: review metadata and confirm sharing.',64,265,1140,85,28);
+    text(s,'3. The checker accepts the repair or requests human review.',64,385,1140,85,28);
     text(s,`${t.tests_run} unit tests and ${t.ui.cases_passed} UI checks passed.`,64,520,1140,60,32,true);
-    text(s,'New AI proposals require login. Saved traces replay offline.',64,610,1140,45,24);
+    text(s,'Default checks are local. No raw cells enter the AI prompt.',64,610,1140,45,24);
   }
   if (input.start <= 10 && input.end >= 10) {
     const s=slide('Evidence guides automatic repair',10,
-      'Conclude that bounded automatic repair is useful when source evidence supports it, and review is the correct outcome for unresolved meaning. This project does not establish an accuracy advantage for the agent over deterministic baselines. Remaining work: authenticate and run the broader live paired cohort, add genuinely new evaluation cases, and test larger schemas. Contributions confirmed by the team: Siddhi Sandip Kakani and Bernice Mercy Sharon Malaiarasu shared implementation, testing, analysis and writing equally. References: Olist https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce ; DuckDB https://duckdb.org/docs/stable/ ; Anthropic Claude Code https://code.claude.com/docs/en/headless ; Streamlit https://docs.streamlit.io/ . Full report and evidence at https://github.com/siddhi1703/pipelinemedic .');
+      'Conclude that bounded automatic repair is useful when source evidence supports it, and review is the correct outcome for unresolved meaning. This project does not establish an accuracy advantage for the agent over deterministic baselines. Further research should add genuinely new evaluation cases, natural failures and larger unfamiliar schemas. Contributions confirmed by the team: Siddhi Sandip Kakani and Bernice Mercy Sharon Malaiarasu shared implementation, testing, analysis and writing equally. References: Olist https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce ; DuckDB https://duckdb.org/docs/stable/ ; Anthropic Claude Code https://code.claude.com/docs/en/headless ; Streamlit https://docs.streamlit.io/ . Full report and evidence at https://github.com/siddhi1703/pipelinemedic .');
     text(s,'Documented changes can support automatic recovery.',64,165,1140,65,30,true);
     text(s,'Unresolved meaning needs source confirmation.',64,265,1140,65,30,true);
-    text(s,'Next: fresh AI experiments and new evaluation cases.',64,385,1140,70,27);
+    text(s,'Next: new real-world faults and larger, unfamiliar schemas.',64,385,1140,70,27);
     text(s,'Both team members shared implementation, testing, analysis and writing equally.',64,490,1140,90,24);
     text(s,'github.com/siddhi1703/pipelinemedic',64,610,1140,50,25,true);
   }
-  return { slides: presentation.slides.items.length, evidence: 'Published offline measurements and explicitly labeled historical model replays' };
+  return { slides: presentation.slides.items.length, evidence: input['live_eval_results.json'] ? 'Published offline and fresh live measurements; historical traces retained separately' : 'Published offline measurements and explicitly labeled historical model replays' };
 }

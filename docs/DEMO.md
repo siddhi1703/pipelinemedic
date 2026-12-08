@@ -1,6 +1,6 @@
 # PipelineMedic demo and submission guide
 
-The demo below uses the bundled public Olist sample and makes no model calls.
+The default demo uses the bundled public Olist sample and makes no model calls.
 Run commands from the repository root. Python 3.11+ is required.
 
 ## Setup
