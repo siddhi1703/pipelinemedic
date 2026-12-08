@@ -4,8 +4,8 @@
     .venv/bin/streamlit run app.py
 
 The UI calls the same functions as the CLI (fault injection, repair rules,
-controller, verifier). It never edits data/ and only appends to
-artifacts/events.jsonl when the retry/fallback controller runs.
+controller, verifier). It never edits data/. Controller events and budget
+metadata are stored under artifacts/; uploaded raw rows stay in session memory.
 """
 from __future__ import annotations
 
@@ -291,9 +291,8 @@ with demo_tab:
 
 # ---------------------------------------------------------------- results
 def load(name):
-    path = ARTIFACTS / name
-    if not path.exists():
-        path=ROOT/'results'/name
+    source = ARTIFACTS if st.session_state.get('results_source') == 'Local runs' else ROOT/'results'
+    path = source / name
     return json.loads(path.read_text()) if path.exists() else None
 
 
@@ -303,8 +302,8 @@ SHORT = {"unrepaired": "No repair", "fixed_rules": "Rules", "fixed_rules_with_ve
          "inferring_rules": "Inference", "inferring_rules_with_verifier": "Inference + verifier"}
 
 with results_tab:
-    st.header("Offline evaluation results")
-    if st.button("▶️ Re-run all offline evaluations (about a minute)"):
+    st.header("Evaluation results")
+    if st.button("▶️ Re-run offline evaluations"):
         with st.spinner("Running pilot, held-out, under-specified and checker controls…"):
             full = load_sample(DATA)
             run_pilot(split_bundle(full, "dev"), ARTIFACTS, "dev")
@@ -312,6 +311,10 @@ with results_tab:
             run_underspecified(split_bundle(full, "test"), ARTIFACTS, "test")
             checker_challenges(full, ARTIFACTS)
         st.success("Done: artifacts/ updated.")
+        st.session_state['results_source'] = 'Local runs'
+
+    st.selectbox('Show evaluation evidence', ['Published results', 'Local runs'], key='results_source')
+    st.caption('Published results show the saved repository evidence. Local runs show evaluations generated on this computer. The two views are kept separate.')
 
     for title, name in [("Development pilot", "pilot_results.json"), ("Held-out faults", "heldout_results.json"),
                         ("Under-specified contracts", "underspecified_results.json")]:
@@ -348,6 +351,23 @@ with results_tab:
         st.dataframe([{'Checker / N':k,'Cases':s['cases'],'Correct recoveries':s['correct_recoveries'],
             'Correct reviews':s.get('appropriate_reviews','n/a'),'Unsafe acceptances':s['unsafe_acceptances']}
             for k,s in quality['summary'].items()],hide_index=True,width='stretch')
+
+    live=load('live_eval_results.json')
+    if live:
+        st.subheader('Live Claude comparison')
+        st.caption(f"{live.get('completed_cases',0)}/{live.get('expected_cases',0)} completed cases; {live.get('failed_cases',0)} failed cases. Performance counts cover completed cases only. Failed attempts remain in the audit history.")
+        if live.get('stopped'):
+            st.warning(live['stopped'])
+        live_labels={'fixed_rules_with_verifier':'Documented rules + checker',
+            'inferring_rules_with_verifier':'Inference rules + checker',
+            'agent_alone':'Claude plan alone','agent_with_verifier':'Claude plan + checker',
+            'controller':'Retry and checked fallback'}
+        rows=[{'Method':live_labels.get(k,k),
+               'Correct repairs':f"{s['correct_recoveries']}/{s['repairable_cases']}",
+               'Correct reviews':f"{s['appropriate_reviews']}/{s['review_cases']}",
+               'Unsafe acceptances':s['incorrect_acceptances']}
+              for k,s in live.get('summary',{}).get('all',{}).items()]
+        if rows:st.dataframe(rows,hide_index=True,width='stretch')
 
 # ---------------------------------------------------------------- dashboard
 with dash_tab:

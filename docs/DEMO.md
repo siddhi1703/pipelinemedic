@@ -79,7 +79,7 @@ The original controlled-fault demonstration remains under **Live repair demo**:
 
    Use Live repair demo for repair examples, and Results for the published
    measurements. A fresh clone loads `results/` when local `artifacts/` files
-   are absent. Local runs take precedence. Keep historical model replay
+   are absent. Choose **Published results** or **Local runs** explicitly. Keep historical model replay
    separate from newly generated model outputs when presenting the results.
 
 ## Tests and independent evidence

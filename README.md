@@ -17,9 +17,8 @@ it. Unsupported interpretations go to human review.
 - Presentation details are linked in the demo guide.
 
 The report identifies the provenance of every model result. Archived model plans
-are **historical replays**, not fresh model calls. An expired OAuth session
-blocked the attempted new live study; authentication failures are not reported
-as model-performance results.
+remain **historical replays**, separate from the new Claude CLI experiments.
+Failed calls remain in the evidence rather than being replaced by assumed plans.
 
 ## Quick start without a model login
 
@@ -48,7 +47,8 @@ For the web interface:
 ```
 
 The UI uses the same executor and verifier as the CLI. It can display the
-published result files immediately; new local runs take precedence. Raw CSVs
+published result files immediately; select **Local runs** to inspect new local
+evaluations. Published and local views stay separate. Raw CSVs
 are not modified by repair attempts.
 
 ### Upload your own CSVs
@@ -150,10 +150,12 @@ from more candidates. Separate hand-constructed negative controls show that
 the full checker rejects three corrupt outputs while schema-only checks accept
 all three. These controls do not estimate how often an agent produces them.
 
-The broader paired-study implementation covers six families and two variants
-on the test split (12 pools, three proposals each). Fresh execution remains
-pending. It does not substitute mocks or generated
-numbers for live results.
+The new paired study covers six families and two variants on the test split:
+12 pools with three attempted draws each. One of 36 draws timed out; the failed
+slot remains rejected. All four settings produced 8/8 correct repairs, 4/4
+appropriate reviews and zero unsafe acceptances. More draws and the full checker
+showed no outcome improvement on these particular model pools. The broader live
+comparison is recorded separately in `live_eval_results.json` when complete.
 
 ### Metric definitions
 
@@ -217,6 +219,8 @@ To replay a complete **fresh** published study with no model access:
 
 ```bash
 ./run_local.sh verifier-study --cached-only --output-dir results
+# Recompute in a temporary directory and compare with the published outcomes
+.venv/bin/python scripts/replay_published_candidates.py
 ```
 
 That command refuses missing pools. Use the historical replay command for the

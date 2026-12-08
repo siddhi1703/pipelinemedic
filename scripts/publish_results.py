@@ -5,7 +5,7 @@ from datetime import datetime,timezone
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 MODEL_NAMES={'live_eval_results.json','verifier_quality_results.json','requests_budget.json','development_smoke.json','development_request_preview.json','upload_smoke.json','upload_request_preview.json'}
-NAMES=['baseline.json','pilot_results.json','heldout_results.json','underspecified_results.json','checker_challenges.json','test_results.json','historical_live_replay.json','historical_quality_replay.json',*sorted(MODEL_NAMES)]
+NAMES=['baseline.json','pilot_results.json','heldout_results.json','underspecified_results.json','checker_challenges.json','test_results.json','historical_live_replay.json','historical_quality_replay.json','historical_requests_budget.json',*sorted(MODEL_NAMES)]
 p=argparse.ArgumentParser();p.add_argument('--source',default='artifacts');p.add_argument('--model-source',help='Separate live-run directory; offline and historical evidence still comes from --source');p.add_argument('--destination',default='results');p.add_argument('--pending-reason',default='Fresh model experiments have not been completed');a=p.parse_args()
 src,dst=Path(a.source),Path(a.destination);model_src=Path(a.model_source) if a.model_source else src;dst.mkdir(parents=True,exist_ok=True)
 previous_manifest=dst/'manifest.json'
