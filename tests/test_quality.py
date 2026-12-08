@@ -9,6 +9,15 @@ from pipelinemedic.underspecified import inject_underspecified
 from test_completion import rich_fixture
 
 class PairedStudyTests(unittest.TestCase):
+    def test_prefix_costs_use_decimal_arithmetic_for_reproducibility(self):
+        def provider(b,**kw):
+            return fixed_plan(b),{'estimated_cost_usd':.1}
+        with tempfile.TemporaryDirectory() as tmp:
+            r=run_quality(rich_fixture(),tmp,variants=1,n=3,proposer=provider,
+                          families=[('heldout','replay_orders')])
+            for row in r['comparisons']:
+                self.assertEqual(row['reported_prefix_cost_usd'],.1 if row['candidate_budget']==1 else .3)
+
     def test_failed_draw_remains_a_rejected_slot_for_both_checkers(self):
         from pipelinemedic.core import PipelineError
         calls=[]

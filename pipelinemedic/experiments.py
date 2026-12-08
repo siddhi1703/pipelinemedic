@@ -2,6 +2,7 @@
 from __future__ import annotations
 import json
 from collections import defaultdict
+from decimal import Decimal
 from pathlib import Path
 from .budget import RequestBudget, BudgetExceeded
 from .core import attempt, execute
@@ -79,7 +80,7 @@ def run_quality(base, output, variants=2, n=3, max_usd=3.0, call_budget_usd=.10,
                     comparisons.append({"case":case,"suite":suite,"family":family,"expected_review":expected_review,
                         "verifier":mode,"candidate_budget":count,"selected_candidate":selected+1,
                         "decision":prefix[selected]["verdict"]["decision"],
-                        "reported_prefix_cost_usd":sum(costs) if all(c is not None for c in costs) else None,
+                        "reported_prefix_cost_usd":float(sum((Decimal(str(c)) for c in costs),Decimal(0))) if all(c is not None for c in costs) else None,
                         **score(prefix[selected],gold,expected_review)})
             if stopped:break
         if stopped:break

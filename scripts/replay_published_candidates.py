@@ -24,5 +24,13 @@ with tempfile.TemporaryDirectory(prefix='pipelinemedic-replay-') as folder:
     for key in ['evaluation_identity', 'expected_pools', 'complete_pools',
                 'attempted_draws', 'failed_draws', 'summary', 'comparisons', 'models']:
         if replay[key] != published[key]:
+            if key=='comparisons':
+                for actual,expected in zip(replay[key],published[key]):
+                    differences={k:{'replayed':actual.get(k),'published':expected.get(k)}
+                                 for k in set(actual)|set(expected) if actual.get(k)!=expected.get(k)}
+                    if differences:
+                        print(json.dumps({'case':actual['case'],'verifier':actual['verifier'],
+                            'candidate_budget':actual['candidate_budget'],'differences':differences},indent=2))
+                        break
             raise SystemExit(f'Published paired evidence does not reproduce: {key}')
 print(f"Replayed {published['complete_pools']} pools, including failed draws; no model calls.")
