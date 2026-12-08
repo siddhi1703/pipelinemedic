@@ -1,0 +1,52 @@
+{
+  "provider": "Claude CLI",
+  "evidence_sha256": "888a39b0ae19c505985015d069ef44b3fd959c5d56e0654fe45d3958ac514df5",
+  "plan": {
+    "operations": [
+      {
+        "op": "skip_replayed_batches"
+      }
+    ],
+    "human_review": false,
+    "reason": "Columns, aliases, and date formats all match the contracts (samples parse with the declared %Y-%m-%d %H:%M:%S formats), so no renames or re-parses are needed. The payments-initial batch appears twice with identical table, batch_id, and sha256, which is a safe replay to skip."
+  },
+  "seconds": 6.848064999998314,
+  "estimated_cost_usd": 0.03971,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2935,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 414,
+    "output_tokens_details": {
+      "thinking_tokens": 202
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2935,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 414,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2935,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2935
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "budget_usd": 0.5,
+  "tools_enabled": false,
+  "hidden_reference_access": false
+}

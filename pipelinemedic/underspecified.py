@@ -8,12 +8,11 @@ solves them. Here the contract is silent or stale:
 * dates change format but the contract still claims ISO;
 * several of these at once, plus an exact replay.
 
-Each family states what a careful operator should do with the evidence that
-exists. ``repair`` means the data alone determines the fix (types tell the
-columns apart, exactly one date reading fits every value). ``review`` means the
-evidence cannot decide it: two renamed numeric columns are interchangeable by
-type, so only their names suggest the mapping, and a verifier must not confirm
-a guess from names; dates in two formats at once cannot be read with one rule.
+Each family states what a careful operator should do with available evidence.
+An undocumented rename always needs review: even one type-consistent pairing
+could replace a dropped column with an unrelated one. A stale date format can
+be repaired when every value has one reading in the declared format search.
+These labels are a safety policy, distinct from whether a guess matches gold.
 
 Gold is computed only from the clean base (see ``evaluate.py``) and is never
 passed to a controller, the agent or the verifier.
@@ -34,10 +33,10 @@ STALE_FORMATS = ["%d/%m/%Y %H:%M:%S", "%m-%d-%Y %H:%M:%S", "%d.%m.%Y %H:%M:%S", 
 
 # family -> expected handling given only the evidence a pipeline can see
 FAMILIES = {
-    "undoc_rename_payments": "repair",
+    "undoc_rename_payments": "review",
     "stale_date_orders": "repair",
-    "undoc_rename_typed": "repair",
-    "undoc_combined": "repair",
+    "undoc_rename_typed": "review",
+    "undoc_combined": "review",
     "undoc_rename_item_pair": "review",
     "stale_date_mixed": "review",
 }

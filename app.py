@@ -59,7 +59,7 @@ FAULTS = {
 }
 METHODS = {
     "Documented rules": "Follow only what the source contract documents.",
-    "Inference rules": "Infer a mapping or date format, only when the data determines it uniquely.",
+    "Inference rules": "Propose a mapping or date format; the checker requires source evidence before acceptance.",
     "Retry + fallback controller (offline)": "Inference rules, then documented rules, then human review; logged to events.jsonl.",
     "Claude + controller (live API call)": "Claude proposes the plan, retries with verifier feedback, then falls back to the rules.",
 }
@@ -288,6 +288,8 @@ with demo_tab:
 # ---------------------------------------------------------------- results
 def load(name):
     path = ARTIFACTS / name
+    if not path.exists():
+        path=ROOT/'results'/name
     return json.loads(path.read_text()) if path.exists() else None
 
 
@@ -319,7 +321,7 @@ with results_tab:
         rows = [{"Method": LABELS.get(k, k),
                  "Correct repairs": f"{s['correct_recoveries']}/{s['repairable_cases']}",
                  "Correct reviews": f"{s['appropriate_reviews']}/{s['review_cases']}",
-                 "Wrong acceptances": s["incorrect_acceptances"],
+                 "Unsafe acceptances": s["incorrect_acceptances"],
                  "Mean seconds": round(s["mean_runtime_seconds"], 3)} for k, s in data["summary"].items()]
         st.dataframe(rows, hide_index=True, width="stretch")
         st.bar_chart({SHORT.get(k, k): s["correct_recoveries"] / max(s["repairable_cases"], 1) for k, s in data["summary"].items()},
@@ -332,6 +334,16 @@ with results_tab:
         st.dataframe([{"Constructed wrong repair": c["challenge"], "Full verifier": c["full"]["decision"],
                        "Schema-only checks": c["schema_only"]["decision"]} for c in controls["cases"]],
                      hide_index=True, width="stretch")
+
+    quality=load('verifier_quality_results.json')
+    if not quality or quality.get('stopped') or quality.get('complete_pools')!=quality.get('expected_pools'):
+        quality=load('historical_quality_replay.json')
+    if quality:
+        st.subheader('Paired candidate and checker study')
+        st.caption(quality['status'])
+        st.dataframe([{'Checker / N':k,'Cases':s['cases'],'Correct recoveries':s['correct_recoveries'],
+            'Correct reviews':s.get('appropriate_reviews','n/a'),'Unsafe acceptances':s['unsafe_acceptances']}
+            for k,s in quality['summary'].items()],hide_index=True,width='stretch')
 
 # ---------------------------------------------------------------- dashboard
 with dash_tab:

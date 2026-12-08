@@ -4,10 +4,17 @@ import json
 import re
 import shutil
 import subprocess
+from functools import lru_cache
 from pathlib import Path
 from time import perf_counter
 from .core import PipelineError, type_ok, validate_plan
 from .data import DATE_COLUMNS, ISO, TYPES, fingerprint
+
+class ModelCallError(PipelineError):
+    def __init__(self,message,reported_cost_usd=None,permanent=False):
+        super().__init__(message)
+        self.reported_cost_usd=reported_cost_usd
+        self.permanent=permanent
 
 PLAN_SCHEMA = {
     "type": "object", "additionalProperties": False,
@@ -50,6 +57,13 @@ def _kind(values):
 
 def _shape(value):
     return re.sub(r"\d", "d", re.sub(r"[A-Za-z]", "a", value))
+
+@lru_cache(maxsize=1)
+def cli_version():
+    try:
+        return subprocess.run(["claude", "--version"], capture_output=True, text=True, timeout=10).stdout.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        return "unavailable"
 
 def observe(bundle):
     """Send headers, formats and value profiles, never customer/order rows.
@@ -111,7 +125,9 @@ def propose(bundle, audit_path=None, timeout=90, budget_usd=0.50, feedback=None)
     except (ValueError, StopIteration) as e:
         raise PipelineError(f"Claude did not return JSON (exit {response.returncode}); no candidate accepted") from e
     if response.returncode or envelope.get("is_error"):
-        raise PipelineError(str(envelope.get("result", "Claude failed; check sign-in and connectivity"))[:300])
+        message=str(envelope.get("result", "Claude failed; check sign-in and connectivity"))[:300]
+        preflight=any(s in message.lower() for s in ["failed to authenticate", "oauth session expired", "not logged in"])
+        raise ModelCallError(message,0.0 if preflight else envelope.get("total_cost_usd"),permanent=preflight)
     plan = envelope.get("structured_output")
     if plan is None:
         try:
@@ -120,6 +136,7 @@ def propose(bundle, audit_path=None, timeout=90, budget_usd=0.50, feedback=None)
             raise PipelineError("No structured repair plan returned") from e
     validate_plan(plan)
     audit = {"provider": "Claude CLI", "evidence_sha256": fingerprint(evidence), "plan": plan, "feedback": feedback, "seconds": perf_counter()-started,
+             "cli_version": cli_version(), "model_ids": sorted(envelope.get("modelUsage", {})),
              "estimated_cost_usd": envelope.get("total_cost_usd"), "usage": envelope.get("usage"), "budget_usd": budget_usd,
              "tools_enabled": False, "hidden_reference_access": False}
     if audit_path:

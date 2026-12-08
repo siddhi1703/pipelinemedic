@@ -37,10 +37,18 @@ def main():
     lev = sub.add_parser("live-eval", help="agent on every fault family; budget-capped and resumable")
     lev.add_argument("--variants", type=int, default=1); lev.add_argument("--max-usd", type=float, default=2.0)
     lev.add_argument("--retries", type=int, default=1)
+    lev.add_argument("--call-budget-usd", type=float, default=0.10)
     lev.add_argument("--suites", nargs="+", choices=["pilot", "heldout", "underspecified"])
     cand = with_split("candidate-experiment", "dev")
     cand.add_argument("--families", nargs="+", default=["date", "rename"], choices=PILOT_FAULTS)
     cand.add_argument("--n", type=int, default=3)
+    quality=with_split("verifier-study", "test", help="shared candidate pools under full and weakened verification")
+    quality.add_argument("--variants",type=int,default=2)
+    quality.add_argument("--n",type=int,default=3)
+    quality.add_argument("--max-usd",type=float,default=3.0)
+    quality.add_argument("--call-budget-usd",type=float,default=.10)
+    quality.add_argument("--cached-only",action="store_true")
+    quality.add_argument("--output-dir",default="artifacts")
     rep = with_split("repair", "test", help="one incident through retry + fallback, logged to artifacts/events.jsonl")
     rep.add_argument("--fault", required=True, choices=PILOT_FAULTS + HELDOUT_FAULTS + list(FAMILIES))
     rep.add_argument("--variant", type=int, default=0); rep.add_argument("--retries", type=int, default=2)
@@ -74,11 +82,15 @@ def main():
         print(json.dumps(run_live_pilot(base, out, args.max_cases), indent=2))
     elif args.cmd == "live-eval":
         bases = {"dev": split_bundle(full, "dev"), "test": split_bundle(full, "test")}
-        result = run_live_eval(bases, out, args.variants, args.max_usd, args.retries, only=args.suites)
+        result = run_live_eval(bases, out, args.variants, args.max_usd, args.retries, only=args.suites, call_budget_usd=args.call_budget_usd)
         print(json.dumps({"spent_usd": result["spent_usd"], "stopped": result["stopped"], "summary": result["summary"]["all"],
                           "suggestions": result["suggestions"]}, indent=2))
     elif args.cmd == "candidate-experiment":
         print(json.dumps(run_candidate_experiment(base, out, tuple(args.families), args.n), indent=2))
+    elif args.cmd == "verifier-study":
+        from .experiments import run_quality
+        result=run_quality(base,args.output_dir,args.variants,args.n,args.max_usd,args.call_budget_usd,split=args.split,cached_only=args.cached_only)
+        print(json.dumps({"summary":result["summary"],"stopped":result["stopped"]},indent=2))
     elif args.cmd == "repair":
         from .controller import EventLog, repair
         maker = inject if args.fault in PILOT_FAULTS else inject_heldout if args.fault in HELDOUT_FAULTS else inject_underspecified
@@ -97,13 +109,14 @@ def main():
         print(json.dumps(summary, indent=2))
     else:
         b = inject(base, args.fault)
+        before = attempt(b, NOOP, checker=False)
         if args.agent:
             from .agent import propose
             plan, _ = propose(b, out / "demo_claude.json")
         else:
             plan = fixed_plan(b)
         run = attempt(b, plan, db_path=out / "accepted.duckdb")
-        save_json(out / "demo.json", {"fault": args.fault, "method": "Claude CLI" if args.agent else "fixed rules", "plan": plan, "decision": run["verdict"], "metrics": run["outcome"].get("metrics"), "ledger": run["outcome"].get("ledger")})
+        save_json(out / "demo.json", {"fault": args.fault, "method": "Claude CLI" if args.agent else "fixed rules", "unchecked_before_metrics":before["outcome"].get("metrics"), "plan": plan, "decision": run["verdict"], "metrics": run["outcome"].get("metrics"), "ledger": run["outcome"].get("ledger")})
         print((out / "demo.json").read_text())
 
 if __name__ == "__main__":

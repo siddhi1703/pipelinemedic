@@ -1,0 +1,5 @@
+{
+  "fresh_paired_study_complete": false,
+  "fresh_model_evaluation": "Fresh live-model evaluation remains pending; available model measurements are historical replays",
+  "available_replay": "historical traces with verified input hashes"
+}

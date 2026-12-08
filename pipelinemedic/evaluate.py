@@ -10,15 +10,18 @@ from .core import attempt, execute, fixed_plan, make_reports, verify
 from .data import fingerprint
 from .heldout import heldout_suite, inject_heldout
 from .scenarios import inject, pilot_suite
+from .budget import RequestBudget, BudgetExceeded
 
 NOOP = {"operations": [], "human_review": False, "reason": "Unrepaired input"}
 
 def score(run, gold, expect_review=False):
     verdict, outcome = run["verdict"]["decision"], run["outcome"]
-    if expect_review:
-        return {"correct_recovery": False, "appropriate_review": verdict == "human_review", "incorrect_acceptance": verdict == "accept", "payment_error": None, "valid_record_changes": None}
+    accepted = verdict == "accept"
     if "tables" not in outcome:
-        return {"correct_recovery": False, "appropriate_review": False, "incorrect_acceptance": False, "payment_error": None, "valid_record_changes": None}
+        return {"correct_recovery": False, "appropriate_review": expect_review and verdict == "human_review",
+                "incorrect_acceptance": accepted, "unsupported_acceptance": accepted and expect_review,
+                "wrong_data_acceptance": False, "data_matches_reference": None,
+                "payment_error": None, "valid_record_changes": None}
     changes = 0
     for t, rows in gold["tables"].items():
         columns = sorted(rows[0])
@@ -26,12 +29,19 @@ def score(run, gold, expect_review=False):
         a, b = bag(rows), bag(outcome["tables"][t])
         changes += sum((a-b).values()) + sum((b-a).values())
     correct = changes == 0 and outcome["metrics"] == gold["metrics"]
-    return {"correct_recovery": verdict == "accept" and correct, "appropriate_review": False, "incorrect_acceptance": verdict == "accept" and not correct,
+    return {"correct_recovery": accepted and correct and not expect_review,
+            "appropriate_review": expect_review and verdict == "human_review",
+            "incorrect_acceptance": accepted and (not correct or expect_review),
+            "unsupported_acceptance": accepted and expect_review,
+            "wrong_data_acceptance": accepted and not correct, "data_matches_reference": correct,
             "payment_error": str(abs(Decimal(outcome["metrics"]["payment_total"])-Decimal(gold["metrics"]["payment_total"]))), "valid_record_changes": changes}
 
 def save_json(path, obj):
-    Path(path).parent.mkdir(parents=True, exist_ok=True)
-    Path(path).write_text(json.dumps(obj, indent=2))
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(obj, indent=2))
+    tmp.replace(path)
 
 def run_pilot(base, output, split="dev"):
     output = Path(output)
@@ -50,6 +60,8 @@ def run_pilot(base, output, split="dev"):
         selected = [x for x in rows if x["method"] == name]
         summaries[name] = {"scenarios": len(selected), "repairable_cases": sum(x["family"] != "ambiguous" for x in selected), "correct_recoveries": sum(x["correct_recovery"] for x in selected),
             "review_cases": sum(x["family"] == "ambiguous" for x in selected), "appropriate_reviews": sum(x["appropriate_review"] for x in selected), "incorrect_acceptances": sum(x["incorrect_acceptance"] for x in selected),
+            "wrong_data_acceptances":sum(x.get("wrong_data_acceptance",False) for x in selected),
+            "unsupported_acceptances":sum(x.get("unsupported_acceptance",False) for x in selected),
             "mean_runtime_seconds": sum(x["seconds"] for x in selected)/len(selected)}
     result = {"benchmark_status": "development pilot; NOT a held-out final evaluation", "suite": "30 synthetic scenarios: six variants each of rename, date, replay, combined, and ambiguous", "data_split": _split_info(base, split), "reference_metrics": gold["metrics"], "summary": summaries, "cases": rows}
     save_json(output / "pilot_results.json", result)
@@ -87,6 +99,8 @@ def _summaries(rows, review_family):
             "review_cases": sum(x["family"] == review_family for x in sel),
             "appropriate_reviews": sum(x["appropriate_review"] for x in sel),
             "incorrect_acceptances": sum(x["incorrect_acceptance"] for x in sel),
+            "wrong_data_acceptances":sum(x.get("wrong_data_acceptance",False) for x in sel),
+            "unsupported_acceptances":sum(x.get("unsupported_acceptance",False) for x in sel),
             "mean_runtime_seconds": sum(x["seconds"] for x in sel) / len(sel) if sel else 0,
         }
     return out
@@ -224,6 +238,8 @@ def _summarize(rows, methods, review_of):
             "review_cases": sum(review_of(x) for x in sel),
             "appropriate_reviews": sum(x["appropriate_review"] for x in sel),
             "incorrect_acceptances": sum(x["incorrect_acceptance"] for x in sel),
+            "wrong_data_acceptances":sum(x.get("wrong_data_acceptance",False) for x in sel),
+            "unsupported_acceptances":sum(x.get("unsupported_acceptance",False) for x in sel),
             "mean_runtime_seconds": sum(x["seconds"] for x in sel) / len(sel),
         }
     return out
@@ -279,7 +295,7 @@ def live_scenarios(variants=1):
     return out
 
 
-def run_live_eval(bases, output, variants=1, max_usd=2.0, retries=1, proposer=None, only=None):
+def run_live_eval(bases, output, variants=1, max_usd=2.0, retries=1, proposer=None, only=None, call_budget_usd=0.10):
     """Scaled live evaluation: the agent on every fault family, budget-capped and resumable.
 
     For each scenario it records the agent's first plan alone and behind the
@@ -296,12 +312,23 @@ def run_live_eval(bases, output, variants=1, max_usd=2.0, retries=1, proposer=No
     proposer = proposer or propose
     path = output / "live_eval_results.json"
     previous = json.loads(path.read_text()) if path.exists() else {}
-    cases = [c for c in previous.get("cases", []) if "error" not in c]
-    done = {c["case"] for c in cases}
+    from .agent import SYSTEM
+    identity = fingerprint({"policy":"source-evidence-v2", "bases":bases, "prompt":SYSTEM})
+    if previous and previous.get("evaluation_identity") != identity:
+        raise ValueError("Saved live results use different data, prompt, or verifier policy; archive them and use a new output directory")
+    cases = previous.get("cases", [])
+    history = previous.get("attempt_history", [])
+    if not history:
+        history = [{"case":c["case"], "status":"failed" if "error" in c else "complete", "error":c.get("error")} for c in cases]
+    done = {c["case"] for c in cases if "error" not in c}
     golds = {split: execute(b, NOOP) for split, b in bases.items()}
     log = EventLog(output / "events.jsonl")
-    spent = sum(c.get("cost_usd") or 0 for c in cases)
+    budget = RequestBudget(output / "requests_budget.json", max_usd, call_budget_usd)
+    if previous and cases and not budget.calls:
+        raise ValueError("Legacy live results have no budget ledger; use a new output directory rather than resetting spend")
+    spent = float(budget.accounted)
     stopped = None
+    expected_ids = {c[0] for c in live_scenarios(variants) if not only or c[1] in only}
 
     def write():
         methods = ["agent_alone", "agent_with_verifier", "controller", "inferring_rules_with_verifier", "fixed_rules_with_verifier"]
@@ -312,29 +339,46 @@ def run_live_eval(bases, output, variants=1, max_usd=2.0, retries=1, proposer=No
         summary["all"] = _summarize(flat, methods, lambda x: x["review"])
         reviewed = [c for c in cases if c.get("suggestion_correct") is not None]
         save_json(path, {"status": "scaled live evaluation; pilot families on the dev split, held-out and under-specified on the test split",
+                         "evaluation_identity": identity,
                          "variants": variants, "max_usd": max_usd, "spent_usd": spent, "stopped": stopped, "retries": retries,
+                         "expected_cases": len(expected_ids),
+                         "completed_cases": sum(c["case"] in expected_ids and "runs" in c for c in cases),
+                         "failed_cases": sum(c["case"] in expected_ids and "error" in c for c in cases),
+                         "summary_denominator": "completed cases only; failed and pending cases are counted separately",
                          "data_splits": {s: _split_info(b, s) for s, b in bases.items()},
                          "summary": summary,
+                         "attempt_history": history, "budget_ledger": "requests_budget.json",
+                         "reserved_or_reported_spend_usd": float(budget.accounted),
+                         "failed_calls": sum(c["status"] == "failed" for c in budget.calls),
                          "suggestions": {"escalated_with_plan": len(reviewed), "plan_would_have_been_correct": sum(c["suggestion_correct"] for c in reviewed)},
                          "cases": cases})
 
     for case_id, suite, kind, split, review, make in live_scenarios(variants):
         if case_id in done or (only and suite not in only):
             continue
-        if spent >= max_usd:
-            stopped = f"budget of ${max_usd:.2f} reached before {case_id}"
+        if budget.accounted + budget.per_call > budget.maximum:
+            stopped = f"budget cannot reserve ${call_budget_usd:.2f} before {case_id}"
             break
         print(f"Live: {case_id}", flush=True)
         bundle, gold = make(bases[split]), golds[split]
         trace = output / "live_traces" / f"{case_id.replace('/', '_')}.json"
         t0 = perf_counter()
         try:
-            first = proposer(bundle, trace)
+            first = budget.call(proposer, bundle, case=case_id, audit_path=trace)
+        except BudgetExceeded as e:
+            stopped = str(e)
+            break
         except Exception as e:  # a failed call is a recorded failure, not a fabricated plan
+            cases[:] = [c for c in cases if c["case"] != case_id]
             cases.append({"case": case_id, "suite": suite, "family": kind, "split": split, "expected_review": review,
                           "error": str(e)[:300], "seconds": perf_counter() - t0})
+            history.append({"case":case_id, "status":"failed", "error":str(e)[:300]})
+            spent = float(budget.accounted)
             log.emit(case=case_id, stage="agent", attempt=1, decision="error", detail=str(e)[:200], seconds=perf_counter() - t0, cost_usd=None)
             write()
+            if getattr(e,"permanent",False):
+                stopped=f"Authentication or configuration blocked: {e}"
+                break
             continue
         plan, audit = first
         runs = {}
@@ -346,7 +390,7 @@ def run_live_eval(bases, output, variants=1, max_usd=2.0, retries=1, proposer=No
             suggestion_correct = score(attempt(bundle, plan, checker=False), gold)["correct_recovery"]
 
         def retry_proposer(b, feedback=None):
-            return proposer(b, trace.with_name(trace.stem + "_retry.json"), feedback=feedback)
+            return budget.call(proposer, b, case=case_id, audit_path=trace.with_name(trace.stem + "_retry.json"), feedback=feedback)
 
         final = repair(bundle, case_id, retry_proposer, retries=retries, first=first, log=log, backoff=0)
         final_run = final["run"] or {"verdict": {"decision": "human_review", "failures": final["reasons"]}, "outcome": {}}
@@ -356,7 +400,9 @@ def run_live_eval(bases, output, variants=1, max_usd=2.0, retries=1, proposer=No
             run = attempt(bundle, fn(bundle))
             runs[name] = {"decision": run["verdict"]["decision"], "failures": run["verdict"]["failures"][:3], "seconds": run["seconds"], **score(run, gold, review)}
         cost = final["cost_usd"]
-        spent += cost
+        spent = float(budget.accounted)
+        cases[:] = [c for c in cases if c["case"] != case_id]
+        history.append({"case":case_id, "status":"complete", "error":None})
         cases.append({"case": case_id, "suite": suite, "family": kind, "split": split, "expected_review": review,
                       "plan": plan, "claude_seconds": audit.get("seconds"), "cost_usd": cost,
                       "suggestion_correct": suggestion_correct, "controller_trail": [{k: v for k, v in s.items() if k != "plan"} for s in final["trail"]],

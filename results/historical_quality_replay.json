@@ -1,0 +1,163 @@
+{
+  "status": "Historical same-pool replay on two full-sample cases; no new model calls; original model version unavailable",
+  "pools": [
+    {
+      "family": "date",
+      "input_hash_verified": true,
+      "candidates": 3
+    },
+    {
+      "family": "rename",
+      "input_hash_verified": true,
+      "candidates": 3
+    }
+  ],
+  "comparisons": [
+    {
+      "case": "historical/date",
+      "verifier": "full",
+      "candidate_budget": 1,
+      "selected_candidate": 1,
+      "decision": "reject",
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "case": "historical/date",
+      "verifier": "full",
+      "candidate_budget": 3,
+      "selected_candidate": 3,
+      "decision": "reject",
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "case": "historical/date",
+      "verifier": "schema_only",
+      "candidate_budget": 1,
+      "selected_candidate": 1,
+      "decision": "reject",
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "case": "historical/date",
+      "verifier": "schema_only",
+      "candidate_budget": 3,
+      "selected_candidate": 3,
+      "decision": "reject",
+      "correct_recovery": false,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": null,
+      "payment_error": null,
+      "valid_record_changes": null
+    },
+    {
+      "case": "historical/rename",
+      "verifier": "full",
+      "candidate_budget": 1,
+      "selected_candidate": 1,
+      "decision": "accept",
+      "correct_recovery": true,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "case": "historical/rename",
+      "verifier": "full",
+      "candidate_budget": 3,
+      "selected_candidate": 1,
+      "decision": "accept",
+      "correct_recovery": true,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "case": "historical/rename",
+      "verifier": "schema_only",
+      "candidate_budget": 1,
+      "selected_candidate": 1,
+      "decision": "accept",
+      "correct_recovery": true,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    },
+    {
+      "case": "historical/rename",
+      "verifier": "schema_only",
+      "candidate_budget": 3,
+      "selected_candidate": 1,
+      "decision": "accept",
+      "correct_recovery": true,
+      "appropriate_review": false,
+      "incorrect_acceptance": false,
+      "unsupported_acceptance": false,
+      "wrong_data_acceptance": false,
+      "data_matches_reference": true,
+      "payment_error": "0.00",
+      "valid_record_changes": 0
+    }
+  ],
+  "summary": {
+    "full_n1": {
+      "cases": 2,
+      "correct_recoveries": 1,
+      "unsafe_acceptances": 0,
+      "wrong_data_acceptances": 0
+    },
+    "full_n3": {
+      "cases": 2,
+      "correct_recoveries": 1,
+      "unsafe_acceptances": 0,
+      "wrong_data_acceptances": 0
+    },
+    "schema_only_n1": {
+      "cases": 2,
+      "correct_recoveries": 1,
+      "unsafe_acceptances": 0,
+      "wrong_data_acceptances": 0
+    },
+    "schema_only_n3": {
+      "cases": 2,
+      "correct_recoveries": 1,
+      "unsafe_acceptances": 0,
+      "wrong_data_acceptances": 0
+    }
+  }
+}

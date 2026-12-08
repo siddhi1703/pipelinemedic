@@ -1,0 +1,78 @@
+{
+  "status": "hand-constructed negative controls, not AI-generated repairs",
+  "cases": [
+    {
+      "challenge": "Repeated payment batch retained",
+      "full": {
+        "decision": "reject",
+        "failures": [
+          "payments: duplicate natural keys",
+          "payments: source record coverage or values changed",
+          "payment total does not match source evidence"
+        ],
+        "amendments": [],
+        "checks": [
+          "contract_amendments",
+          "schema",
+          "natural_keys",
+          "foreign_keys",
+          "source_coverage_and_values",
+          "replay_exclusion",
+          "report_invariants"
+        ]
+      },
+      "schema_only": {
+        "decision": "accept",
+        "failures": []
+      }
+    },
+    {
+      "challenge": "A legitimate payment record deleted",
+      "full": {
+        "decision": "reject",
+        "failures": [
+          "payments: source record coverage or values changed",
+          "payment total does not match source evidence"
+        ],
+        "amendments": [],
+        "checks": [
+          "contract_amendments",
+          "schema",
+          "natural_keys",
+          "foreign_keys",
+          "source_coverage_and_values",
+          "replay_exclusion",
+          "report_invariants"
+        ]
+      },
+      "schema_only": {
+        "decision": "accept",
+        "failures": []
+      }
+    },
+    {
+      "challenge": "Day and month swapped in one valid date",
+      "full": {
+        "decision": "reject",
+        "failures": [
+          "orders: source record coverage or values changed",
+          "report counts violate source evidence"
+        ],
+        "amendments": [],
+        "checks": [
+          "contract_amendments",
+          "schema",
+          "natural_keys",
+          "foreign_keys",
+          "source_coverage_and_values",
+          "replay_exclusion",
+          "report_invariants"
+        ]
+      },
+      "schema_only": {
+        "decision": "accept",
+        "failures": []
+      }
+    }
+  ]
+}

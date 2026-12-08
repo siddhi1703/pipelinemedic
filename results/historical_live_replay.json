@@ -1,0 +1,140 @@
+{
+  "status": "Historical full-sample replay; not a new model call or held-out evaluation; model identity was not recorded in the original traces",
+  "orders": 5000,
+  "cases": [
+    {
+      "family": "rename",
+      "input_hash_verified": true,
+      "reported_original_cost_usd": 0.036965,
+      "original_model_seconds": 6.164691499998298,
+      "runs": {
+        "agent_alone": {
+          "decision": "accept",
+          "failures": [],
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "agent_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        }
+      }
+    },
+    {
+      "family": "date",
+      "input_hash_verified": true,
+      "reported_original_cost_usd": 0.043304999999999996,
+      "original_model_seconds": 9.055776375000278,
+      "runs": {
+        "agent_alone": {
+          "decision": "reject",
+          "failures": [
+            "time data '18/05/2017 13:55:47' does not match format '%Y-%m-%d %H:%M:%S'"
+          ],
+          "correct_recovery": false,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "agent_with_verifier": {
+          "decision": "reject",
+          "failures": [
+            "time data '18/05/2017 13:55:47' does not match format '%Y-%m-%d %H:%M:%S'"
+          ],
+          "correct_recovery": false,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        }
+      }
+    },
+    {
+      "family": "replay",
+      "input_hash_verified": true,
+      "reported_original_cost_usd": 0.03971,
+      "original_model_seconds": 6.848064999998314,
+      "runs": {
+        "agent_alone": {
+          "decision": "accept",
+          "failures": [],
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "agent_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        }
+      }
+    },
+    {
+      "family": "ambiguous",
+      "input_hash_verified": true,
+      "reported_original_cost_usd": 0.036945,
+      "original_model_seconds": 6.457955582998693,
+      "runs": {
+        "agent_alone": {
+          "decision": "human_review",
+          "failures": [],
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "agent_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "The contract's required date_format for orders.order_delivered_customer_date is null, and its samples mix \"%Y-%m-%d %H:%M:%S\" with \"%m/%d/%Y %H:%M:%S\", so the interpretation cannot be inferred and needs human review. No aliases are needed, and all three batches are distinct initial loads (no matching replayed table/ID/hash to skip)."
+          ],
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        }
+      }
+    }
+  ]
+}

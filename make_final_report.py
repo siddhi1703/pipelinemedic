@@ -1,309 +1,139 @@
-"""Generate the PipelineMedic final report PDF from SAVED artifacts only.
-
-Like make_report.py, every number is read from artifacts/*.json written by the
-actual runs, so the report cannot drift from measured results. Produce the
-artifacts first, then render:
-
-    ./run_local.sh baseline && ./run_local.sh checker-tests
-    ./run_local.sh evaluate && ./run_local.sh heldout && ./run_local.sh underspecified
-    ./run_local.sh live-eval --variants 2 --max-usd 2      # needs the claude CLI
-    "$PIPELINEMEDIC_PYTHON" make_final_report.py           # needs reportlab
-"""
+"""Build a black-and-white, evidence-backed course report from published results."""
 from __future__ import annotations
-import json
-import unittest
-from collections import Counter
+import argparse,json
 from pathlib import Path
-
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from reportlab.lib import colors
-from reportlab.lib.pagesizes import LETTER
+from reportlab.lib.pagesizes import letter
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.units import inch
-from reportlab.platypus import BaseDocTemplate, Frame, HRFlowable, PageTemplate, Paragraph, Spacer
+from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,Table,TableStyle,PageBreak,Flowable
 
-import make_report as R
-from make_report import BODY, CELL, CELLB, H1, H2, SMALL, SUB, TITLE, Architecture, bullets, checker_table, kpi_table, load
+BLACK=colors.black;WHITE=colors.white
+BODY=ParagraphStyle('body',fontName='Times-Roman',fontSize=10.5,leading=13.2,spaceAfter=6)
+SMALL=ParagraphStyle('small',parent=BODY,fontSize=9,leading=11,spaceAfter=4)
+H1=ParagraphStyle('h1',fontName='Times-Bold',fontSize=12,leading=14,spaceBefore=8,spaceAfter=5,keepWithNext=True)
+H2=ParagraphStyle('h2',parent=H1,fontSize=10.8,leading=13,spaceBefore=6)
+TITLE=ParagraphStyle('title',fontName='Times-Bold',fontSize=17,leading=21,alignment=TA_CENTER,spaceAfter=4)
+CENTER=ParagraphStyle('center',parent=BODY,alignment=TA_CENTER)
+CELL=ParagraphStyle('cell',fontName='Times-Roman',fontSize=9.3,leading=11)
+CELLB=ParagraphStyle('cellb',parent=CELL,fontName='Times-Bold')
+URL='https://github.com/siddhi1703/pipelinemedic'
 
-OUT = "PipelineMedic_Final_Report.pdf"
+def P(t,style=BODY):return Paragraph(str(t),style)
+def H(t):return P(t,H1)
+def table(rows,widths):
+ t=Table([[P(c,CELLB if i==0 else CELL) for c in row] for i,row in enumerate(rows)],colWidths=widths,repeatRows=1,hAlign='LEFT')
+ t.setStyle(TableStyle([('GRID',(0,0),(-1,-1),.4,BLACK),('BACKGROUND',(0,0),(-1,-1),WHITE),('VALIGN',(0,0),(-1,-1),'MIDDLE'),('LEFTPADDING',(0,0),(-1,-1),5),('RIGHTPADDING',(0,0),(-1,-1),5),('TOPPADDING',(0,0),(-1,-1),4),('BOTTOMPADDING',(0,0),(-1,-1),4)]))
+ return t
 
+def frac(a,b):return f'{a}/{b}' if b else '0/0'
+class Architecture(Flowable):
+ def __init__(self,width):Flowable.__init__(self);self.width=width;self.height=145
+ def draw(self):
+  c=self.canv;w=self.width;bw=145;h=43;gap=(w-3*bw)/2;xs=[0,bw+gap,2*(bw+gap)]
+  def box(x,y,title,sub):
+   c.setStrokeColor(BLACK);c.setFillColor(WHITE);c.rect(x,y,bw,h,fill=1,stroke=1)
+   c.setFillColor(BLACK);c.setFont('Helvetica-Bold',9);c.drawCentredString(x+bw/2,y+27,title)
+   c.setFont('Helvetica',7.8);c.drawCentredString(x+bw/2,y+12,sub)
+  def arrow(x1,y1,x2,y2):
+   c.setLineWidth(.8);c.line(x1,y1,x2,y2)
+   p=c.beginPath();p.moveTo(x2,y2)
+   if x2>x1:p.lineTo(x2-5,y2+2.5);p.lineTo(x2-5,y2-2.5)
+   elif x2<x1:p.lineTo(x2+5,y2+2.5);p.lineTo(x2+5,y2-2.5)
+   else:p.lineTo(x2-2.5,y2+5);p.lineTo(x2+2.5,y2+5)
+   p.close();c.drawPath(p,fill=1,stroke=0)
+  box(xs[0],96,'Olist CSV + source contract','Orders, items, payments')
+  box(xs[1],96,'Controller','Documented rules, inference, Claude')
+  box(xs[2],96,'Sandbox','Copy; approved operations only')
+  box(xs[2],31,'Independent verifier','Evidence, records, keys, reports')
+  box(xs[1],31,'Accepted output or review','DuckDB, audit log, human review')
+  box(xs[0],31,'Independent evaluation','Reference answers only here')
+  arrow(xs[0]+bw,117,xs[1],117);arrow(xs[1]+bw,117,xs[2],117)
+  arrow(xs[2]+bw/2,96,xs[2]+bw/2,76)
+  arrow(xs[2],52,xs[1]+bw,52)
+  c.setDash(3,2);arrow(xs[1],52,xs[0]+bw,52);c.setDash()
+  c.setFont('Helvetica',8);c.drawString(0,10,'Saved reports, decisions and evaluation metrics feed the monitoring dashboard.')
 
-class FinalCanvas(R.NumberedCanvas):
-    def _footer(self, total):
-        self.setFont("Helvetica", 7)
-        self.setFillColor(R.MUTED)
-        self.setStrokeColor(R.LINE)
-        self.line(0.7 * inch, 0.55 * inch, LETTER[0] - 0.7 * inch, 0.55 * inch)
-        self.drawString(0.7 * inch, 0.4 * inch, f"PipelineMedic — Final Report — {R.REPORT_DATE}")
-        self.drawRightString(LETTER[0] - 0.7 * inch, 0.4 * inch, f"Page {self._pageNumber} of {total}")
+def load(root,name,required=True):
+ p=root/name
+ if p.exists():return json.loads(p.read_text())
+ if required:raise SystemExit(f'Missing measured evidence: {p}')
+ return None
 
+def build(results='results',output='docs/PipelineMedic_Final_Report.pdf',allow_historical=False):
+ root=Path(results);out=Path(output);out.parent.mkdir(parents=True,exist_ok=True)
+ baseline=load(root,'baseline.json');pilot=load(root,'pilot_results.json');held=load(root,'heldout_results.json');under=load(root,'underspecified_results.json')
+ checks=load(root,'checker_challenges.json');tests=load(root,'test_results.json');manifest=load(root,'manifest.json')
+ freshq=load(root,'verifier_quality_results.json',False);freshlive=load(root,'live_eval_results.json',False)
+ fresh=bool(freshq and not freshq.get('stopped') and freshq.get('complete_pools')==freshq.get('expected_pools') and freshlive and freshlive.get('cases') and not freshlive.get('stopped'))
+ if not fresh and not allow_historical:raise SystemExit('Fresh research is incomplete. Renew authentication and rerun, or explicitly use --allow-historical for a labeled archive replay.')
+ q=freshq if fresh else load(root,'historical_quality_replay.json')
+ live=freshlive if fresh else load(root,'historical_live_replay.json')
+ date=datetime.now(ZoneInfo('America/New_York')).strftime('%B %d, %Y')
+ e=[P('PipelineMedic Final Report',TITLE),P('Verified recovery of ecommerce data pipelines',CENTER),P('Siddhi Sandip Kakani and Bernice Mercy Sharon Malaiarasu',CENTER),P(f'CS 5130, Fall 2026. {date}',CENTER),P(f'Repository: <link href="{URL}" color="black">{URL}</link>',SMALL)]
+ e += [H('1 Summary'),P('PipelineMedic repairs a bounded set of ecommerce pipeline faults: renamed columns, changed date formats, and repeated batches. A pipeline can run without errors while reporting the wrong total. Our controller proposes a limited repair, Python executes it on a copy, and a separate verifier decides whether the evidence supports accepting it. The goal is to reduce troubleshooting without treating a plausible repair as proof of correctness.')]
+ checked=[pilot['summary']['fixed_rules_with_verifier'],held['summary']['fixed_rules_with_verifier'],under['summary']['inferring_rules_with_verifier']]
+ repairs=sum(x['correct_recoveries'] for x in checked);reviews=sum(x['appropriate_reviews'] for x in checked)
+ e += [P(f'The completed offline evaluation covers 78 synthetic fault scenarios on real Olist records: {repairs} correct recoveries and {reviews} appropriate reviews for the selected checked controllers, with no unsafe acceptances in these cases. These are observed results, not a universal safety guarantee. The live-model evidence is '+('a fresh paired study and multi-family evaluation described on page 3.' if fresh else 'a verified replay of genuine archived model outputs. Fresh model evaluation remains pending; archived and current results are kept separate.'))]
+ e += [H('2 Architecture and implemented method'),Architecture(511)]
+ e += [P('The package uses Python and DuckDB [2]. A strict JSON plan allows only column renaming, explicit date parsing, or exclusion of an exact replay. Replays require the same table, batch ID, and payload hash. Copies preserve original records. A verifier checks contracts, keys, foreign keys, record multisets, replay exclusion, and report invariants before database promotion. The controller retries rejected proposals with feedback, then tries deterministic fallbacks or records a human-review request. Streamlit [4] provides the demo; a static or local monitoring dashboard displays saved outcomes.')]
+ e += [P('Verification is the project\'s main difficulty. Two dates may parse but mean different things. Likewise, one type-compatible replacement column does not establish its meaning. The revised policy requires documented source evidence or review for every undocumented rename. A stale date format can be amended only when the documented format fails and every value has one interpretation within the declared format search. Ambiguity is escalated.')]
+ e += [PageBreak(),H('3 Dataset and evaluation design')]
+ e += [P('The public Olist dataset [1] supplies 5,000 orders, 5,681 order-item rows and 5,210 payment rows. A fixed sample seed and source hashes are recorded. Salted order-ID hashing separates 3,516 development orders from 1,484 test orders; related items and payments stay with their order. Items and payments are aggregated separately before joining, preventing multiplication of payment totals. Late-delivery rate uses delivered orders with valid actual and estimated dates.')]
+ e += [P('The development suite has 30 scenarios; the additional fault suite has 24; the under-specified suite has 24. Faults are injected into copies. Gold is computed from clean data and used only by the scorer, after runtime decisions. Test orders are disjoint from development orders, but the test partition has been revisited during development; these are exploratory engineering results rather than an untouched external benchmark.')]
+ e += [P('<b>Metric definitions.</b> Correct recovery requires an accepted output with matching records and reports. Appropriate review requires escalation on an evidence-insufficient case. A wrong-data acceptance differs from the clean reference. An unsupported acceptance approves an unconfirmed interpretation even when its guess happens to match gold. Their union is reported as unsafe acceptance. Record changes use a symmetric multiset difference; replacing one record counts a removal and an addition.')]
+ m=baseline['metrics']
+ e += [P('Clean full-sample reports',H2),table([['Metric','Measured value'],['Orders',str(m['order_count'])],['Recorded payment total',f"R$ {float(m['payment_total']):,.2f}"],['Late / eligible delivered orders',f"{m['late_delivered_orders']} / {m['eligible_delivered_orders']}"],['Late-delivery rate',f"{m['late_delivery_rate']:.2%}"]],[330,181]),Spacer(1,6)]
+ rows=[['Suite / controller','Recovery','Review','Unsafe accept']]
+ for title,data,methods in [('Pilot / dev',pilot,['fixed_rules_with_verifier']),('Other faults / test',held,['fixed_rules_with_verifier']),('Under-specified / test',under,['fixed_rules_with_verifier','inferring_rules_with_verifier'])]:
+  for method in methods:
+   s=data['summary'][method];label='documented' if method=='fixed_rules_with_verifier' else 'inference'
+   rows.append([f'{title}: {label}',frac(s['correct_recoveries'],s['repairable_cases']),frac(s['appropriate_reviews'],s['review_cases']),s['incorrect_acceptances']])
+ e += [P('Offline controller results',H2),table(rows,[265,82,82,82]),Spacer(1,6)]
+ e += [P('The under-specified policy now contains four repairable date cases and 20 review-required cases. Undocumented renames, including unique type matches, are intentionally labeled for review. This corrects the earlier assumption that types could prove a column\'s meaning; it is not a claim that review itself repairs data. Documented rules remain a strong baseline when the contract fully describes the change.')]
+ e += [PageBreak(),H('4 Agent experiments and checker quality')]
+ if fresh:
+  rows=[['Method','Correct recovery','Appropriate review','Unsafe accept']]
+  for name,title in [('fixed_rules_with_verifier','Documented + checker'),('inferring_rules_with_verifier','Inference + checker'),('agent_alone','Agent alone'),('agent_with_verifier','Agent + checker'),('controller','Retry / fallback')]:
+   s=live['summary']['all'][name];rows.append([title,frac(s['correct_recoveries'],s['repairable_cases']),frac(s['appropriate_reviews'],s['review_cases']),s['incorrect_acceptances']])
+  e += [P(f"Fresh live evaluation covers {len(live['cases'])} scenarios. Plans use Claude CLI [3] with built-in tools, hooks and MCP disabled. Only schema, profiles, batch metadata and bounded date samples are sent. Request costs, model IDs, CLI version, evidence hashes and failed-call history are saved."),table(rows,[210,100,110,91])]
+ else:
+  rows=[['Archived fault','Agent alone','Current full checker']]
+  for c in live['cases']:rows.append([c['family'],c['runs']['agent_alone']['decision'],c['runs']['agent_with_verifier']['decision']])
+  e += [P('The four historical traces were generated before the current prompt and data split. We reconstructed their original input observations and checked each SHA-256 evidence hash. Replaying a saved plan makes no new model call. The archived date proposal fails, and the current prompt still needs fresh live validation.'),table(rows,[170,170,171])]
+ e += [Spacer(1,7),P('One versus three candidates on identical pools',H2)]
+ rows=[['Checker / budget','Cases','Correct recovery','Appropriate review','Unsafe accept']]
+ for key,label in [('full_n1','Full / 1'),('full_n3','Full / 3'),('schema_only_n1','Schema only / 1'),('schema_only_n3','Schema only / 3')]:
+  s=q['summary'][key];rows.append([label,s['cases'],s['correct_recoveries'],s.get('appropriate_reviews','n/a'),s.get('unsafe_acceptances',0)])
+ e += [table(rows,[155,55,100,110,91]),Spacer(1,5)]
+ e += [P(('The study uses complete three-candidate pools on the test partition. ' if fresh else 'The historical study has two genuine full-sample pools with three saved proposals each; the original model version was not recorded. ')+ 'Both checkers receive exactly the same plans. Budget one uses the first plan; budget three selects the first accepted plan, otherwise a review, otherwise rejection. Gold is used only after selection. More candidates are not assumed to improve results; any absence of improvement is reported as such.')]
+ rows=[['Constructed incorrect candidate','Full checker','Schema only']]
+ for c in checks['cases']:rows.append([c['challenge'],c['full']['decision'],c['schema_only']['decision']])
+ e += [P('Separate negative controls',H2),table(rows,[331,90,90]),Spacer(1,5),P('These controls deliberately retain a replay, delete a valid payment, or swap a valid date. They measure checker behavior on known bad outputs, not the frequency of those outputs from a model.')]
+ if fresh:
+  ledger=load(root,'requests_budget.json')
+  e += [P(f"Usage accounting: ${float(ledger['accounted_usd']):.3f} conservatively accounted against a ${float(ledger['maximum_usd']):.2f} estimated-usage budget. Calls reserve funds before invocation; unknown failures retain their reservation. Reported provider overruns stop further calls. These estimates are not a billing guarantee.",SMALL)]
+ else:e += [P('Replay made no model calls. Original trace costs are retained as historical metadata, not charged again. Fresh authentication failures are recorded separately and excluded from model-performance claims.',SMALL)]
+ e += [PageBreak(),H('5 Findings, limitations and engineering checks')]
+ e += [P('The main result is that parsing and type consistency do not establish meaning. The numeric-column regression originally accepted a payment total of 299.97 instead of 50.00 in a small fixture. The corrected verifier routes that unproven mapping to review and prevents promotion. Complete contracts allow deterministic rules to solve the selected faults; the experiments do not establish an accuracy advantage for the agent over the relevant deterministic baseline.')]
+ e += [P('Limitations include synthetic fault injection, repeated use of the test partition during development, a finite date-format search, dependence on trustworthy contracts, and small model candidate pools. Exhaustive column permutations can also become expensive with large schemas. The runtime bounds operations, not every possible dataset size. The system is a course prototype, not a production or universal self-healing guarantee.')]
+ e += [P(f"Actual execution recorded {tests['tests_run']} unit tests with {tests['failures']} failures and {tests['errors']} errors. UI checks executed: {tests.get('ui',{}).get('cases_passed',0)} passing cases. The published test record identifies its source commit and timestamp; the generator does not infer passing tests from discovery alone. Evidence integrity is checked by SHA-256 hashes in results/manifest.json.")]
+ e += [P('A failed OAuth run exposed a recovery issue: authentication errors must stop immediately rather than consume the candidate suite. Permanent preflight failures now fail fast and remain in history. Other failures keep conservative reservations. A small budget regression also checks that a $0.05 run cannot start a second $0.04 request.')]
+ e += [H('6 Ethical consideration'),P('A silent repair could change valid payments or dates and produce misleading financial reports. We reduce that risk with bounded operations, copies, independent source checks, audit logs, and human review when meaning is unresolved. Model requests omit customer rows and identifiers. Published traces contain plans, usage and evidence hashes, not credentials or raw customer records. These safeguards reduce risk; they do not guarantee detection of every defect.')]
+ e += [H('7 Contributions'),P('Siddhi Sandip Kakani and Bernice Mercy Sharon Malaiarasu shared implementation, testing, analysis, and writing equally.')]
+ e += [H('8 References')]
+ refs=[('[1] Olist. Brazilian E-Commerce Public Dataset.','https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce'),('[2] DuckDB. Official documentation.','https://duckdb.org/docs/stable/'),('[3] Anthropic. Run Claude Code programmatically.','https://code.claude.com/docs/en/headless'),('[4] Streamlit. Official documentation.','https://docs.streamlit.io/')]
+ for title,url in refs:e.append(P(f'{title} <link href="{url}" color="black">{url}</link>',SMALL))
+ e += [P(f"Evidence source commit: {manifest['source_commit'][:12]}. Model and runtime details, where originally recorded, are preserved in the published trace metadata.",SMALL)]
+ def footer(c,d):
+  c.setFillColor(BLACK);c.setFont('Times-Roman',9);c.drawCentredString(306,24,f'PipelineMedic Final Report   {d.page}')
+ doc=SimpleDocTemplate(str(out),pagesize=letter,leftMargin=50,rightMargin=50,topMargin=38,bottomMargin=38,
+  title='PipelineMedic Final Report',author='Siddhi Sandip Kakani and Bernice Mercy Sharon Malaiarasu')
+ doc.build(e,onFirstPage=footer,onLaterPages=footer)
+ print(out)
 
-def P(text, style=CELL):
-    return Paragraph(text, style)
-
-
-def frac(a, b):
-    return f"{a} / {b}" if b else "&ndash;"
-
-
-def wrong(n):
-    return f'<font color="#b4620a"><b>{n}</b></font>' if n else "0"
-
-
-def summary_row(label, s):
-    return [P(label), P(frac(s["correct_recoveries"], s["repairable_cases"])),
-            P(frac(s["appropriate_reviews"], s["review_cases"])), P(wrong(s["incorrect_acceptances"]))]
-
-
-def offline_table(pilot, heldout, under):
-    rows = [R._hdr(["Suite (split)", "Method", "Correct recoveries", "Appropriate reviews", "Wrong acceptances"])]
-    names = {"unrepaired": "Unrepaired", "fixed_rules": "Documented rules", "fixed_rules_with_verifier": "Documented rules + verifier",
-             "inferring_rules": "Inference rules", "inferring_rules_with_verifier": "Inference rules + verifier"}
-    for label, res, methods in [
-        ("Pilot", pilot, ["unrepaired", "fixed_rules", "fixed_rules_with_verifier"]),
-        ("Held-out", heldout, ["unrepaired", "fixed_rules", "fixed_rules_with_verifier"]),
-        ("Under-specified", under, ["unrepaired", "fixed_rules_with_verifier", "inferring_rules", "inferring_rules_with_verifier"]),
-    ]:
-        if not res:
-            continue
-        split = res.get("data_split", {})
-        tag = f"{label} ({split.get('split', 'all')}, {split.get('orders', '?'):,} orders)" if split else label
-        for i, m in enumerate(methods):
-            r = summary_row(names[m], res["summary"][m])
-            rows.append([P(tag if i == 0 else "")] + r)
-    return R._grid(rows, [1.75 * inch, 1.75 * inch, 1.05 * inch, 1.05 * inch, 1.1 * inch], center_from=2)
-
-
-def under_family_table(under):
-    rows = [R._hdr(["Undocumented fault family", "Expected", "Documented rules + verifier", "Inference rules + verifier"])]
-    for fam, expected in under["expected_handling"].items():
-        cell = {}
-        for m in ["fixed_rules_with_verifier", "inferring_rules_with_verifier"]:
-            sel = [c for c in under["cases"] if c["family"] == fam and c["method"] == m]
-            ok = sum(c["correct_recovery"] or c["appropriate_review"] for c in sel)
-            decisions = Counter(c["decision"] for c in sel)
-            spread = ", ".join(k.replace("_", " ") + f" {v}" for k, v in decisions.items())
-            cell[m] = f"{ok}/{len(sel)} ({spread})"
-        rows.append([P(fam), P(expected), P(cell["fixed_rules_with_verifier"]), P(cell["inferring_rules_with_verifier"])])
-    return R._grid(rows, [1.85 * inch, 0.7 * inch, 2.1 * inch, 2.05 * inch])
-
-
-LIVE_METHODS = [("agent_alone", "Agent alone"), ("agent_with_verifier", "Agent + verifier"),
-                ("controller", "Agent + retry/fallback"), ("inferring_rules_with_verifier", "Inference rules + verifier"),
-                ("fixed_rules_with_verifier", "Documented rules + verifier")]
-
-
-def live_table(live):
-    rows = [R._hdr(["Method", "Pilot (dev)", "Held-out (test)", "Under-specified (test)", "All: recoveries", "All: reviews", "Wrong"])]
-    s = live["summary"]
-    for key, label in LIVE_METHODS:
-        cells = [P(label)]
-        for suite in ["pilot", "heldout", "underspecified"]:
-            x = s.get(suite, {}).get(key)
-            cells.append(P(f"{x['correct_recoveries'] + x['appropriate_reviews']} / {x['scenarios']}" if x else "&ndash;"))
-        a = s["all"][key]
-        cells += [P(frac(a["correct_recoveries"], a["repairable_cases"])), P(frac(a["appropriate_reviews"], a["review_cases"])),
-                  P(wrong(a["incorrect_acceptances"]))]
-        rows.append(cells)
-    return R._grid(rows, [1.6 * inch, 0.8 * inch, 0.95 * inch, 1.15 * inch, 0.85 * inch, 0.75 * inch, 0.6 * inch])
-
-
-def live_under_table(live):
-    rows = [R._hdr(["Under-specified family (live)", "Agent plan", "Agent alone", "Agent + verifier", "Plan right?"])]
-    for c in live["cases"]:
-        if c["suite"] != "underspecified" or "runs" not in c:
-            continue
-        ops = Counter(o["op"] for o in c["plan"]["operations"])
-        plan = ", ".join(f"{k} &times;{v}" if v > 1 else k for k, v in ops.items()) or "none"
-        if c["plan"]["human_review"]:
-            plan = "human_review"
-
-        def show(r):
-            if r["correct_recovery"] or r["appropriate_review"]:
-                return f'<font color="#1f7a4d">{r["decision"].replace("_", " ")} &#10003;</font>'
-            return f'<font color="#b4620a">{r["decision"].replace("_", " ")}</font>'
-        right = {True: "yes (unconfirmable)", False: "no", None: "&ndash;"}[c["suggestion_correct"]]
-        rows.append([P(c["case"].split("/")[1]), P(plan), P(show(c["runs"]["agent_alone"])),
-                     P(show(c["runs"]["agent_with_verifier"])), P(right)])
-    return R._grid(rows, [1.95 * inch, 1.55 * inch, 1.0 * inch, 1.1 * inch, 1.1 * inch])
-
-
-def controller_stats(live):
-    trails = [c["controller_trail"] for c in live["cases"] if "controller_trail" in c]
-    sources = Counter(c["runs"]["controller"]["source"] for c in live["cases"] if "runs" in c)
-    retries = sum(sum(s["stage"] == "agent" for s in t) > 1 for t in trails)
-    errors = sum(s["decision"] == "error" for t in trails for s in t) + sum("error" in c for c in live["cases"])
-    return sources, retries, errors
-
-
-def build():
-    baseline, pilot, heldout = load("baseline.json"), load("pilot_results.json"), load("heldout_results.json")
-    under, live, checker = load("underspecified_results.json"), load("live_eval_results.json"), load("checker_challenges.json")
-    missing = [n for n, v in [("underspecified_results.json", under), ("live_eval_results.json", live), ("pilot_results.json", pilot),
-                              ("heldout_results.json", heldout), ("baseline.json", baseline), ("checker_challenges.json", checker)] if not v]
-    if missing:
-        raise SystemExit(f"Missing artifacts: {', '.join(missing)}; run the commands in this file's docstring first.")
-    prov = json.loads(Path("data/olist_5000/provenance.json").read_text())
-    n_tests = unittest.TestLoader().discover("tests").countTestCases()
-
-    doc = BaseDocTemplate(OUT, pagesize=LETTER, leftMargin=0.7 * inch, rightMargin=0.7 * inch, topMargin=0.6 * inch,
-                          bottomMargin=0.7 * inch, title="PipelineMedic Final Report", author="Kakani; Malaiarasu")
-    doc.addPageTemplates([PageTemplate(id="all", frames=[Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="main")])])
-    E, tw = [], doc.width
-
-    la, lv, lc = (live["summary"]["all"][k] for k in ("agent_alone", "agent_with_verifier", "controller"))
-    li = live["summary"]["all"]["inferring_rules_with_verifier"]
-    lf = live["summary"]["all"]["fixed_rules_with_verifier"]
-    us = under["summary"]
-    n_live = len(live["cases"])
-    lat = [c["claude_seconds"] for c in live["cases"] if c.get("claude_seconds")]
-    sources, retries, errors = controller_stats(live)
-    sug = live["suggestions"]
-    dev, test = live["data_splits"]["dev"], live["data_splits"]["test"]
-    total_wrong_verified = sum(r["summary"][m]["incorrect_acceptances"] for r, m in [
-        (pilot, "fixed_rules_with_verifier"), (heldout, "fixed_rules_with_verifier"), (under, "inferring_rules_with_verifier")]) + \
-        lv["incorrect_acceptances"] + lc["incorrect_acceptances"]
-
-    # ---- header
-    E.append(Paragraph("PipelineMedic", TITLE))
-    E.append(Paragraph("Bounded, verified repair of e-commerce data pipelines &mdash; Final Report", SUB))
-    E.append(Paragraph(f"Siddhi Sandip Kakani &nbsp;&bull;&nbsp; Bernice Mercy Sharon Malaiarasu &nbsp;&bull;&nbsp; {R.REPORT_DATE}", SUB))
-    E.append(HRFlowable(width="100%", thickness=1.2, color=R.ACCENT, spaceBefore=4, spaceAfter=5))
-
-    # ---- 1 summary
-    E.append(Paragraph("1&nbsp;&nbsp;Summary", H1))
-    E.append(Paragraph(
-        "<b>Goal.</b> Repair failures in e-commerce data pipelines (renamed columns, changed date formats, replayed "
-        "ingestion batches) with <i>bounded</i> plans from an LLM agent or deterministic rules, and promote a repair "
-        "only after an independent Python verifier confirms, from source evidence alone, that every valid record and "
-        f"report total is preserved. <b>Data.</b> A seeded {prov['sample_orders']:,}-order sample of the public Olist "
-        f"dataset, split by a salted hash of the order ID into a development split ({dev['orders']:,} orders) and a "
-        f"disjoint test split ({test['orders']:,} orders).", BODY))
-    E.append(Paragraph(
-        "<b>What this report adds.</b> The four items the progress report left open are complete: (1) an "
-        "<b>under-specified contract</b> suite, where faults are not documented; (2) a <b>separate gold split</b>; "
-        f"(3) a <b>scaled live evaluation</b> of Claude on every fault family ({n_live} live cases); and (4) a "
-        "<b>retry/fallback controller</b> with an event log and a <b>live monitor</b>. "
-        f"<b>Headline:</b> across every verified run, <b>{total_wrong_verified} incorrect repairs were accepted</b>. "
-        f"On undocumented faults the documented-rule controller recovers {us['fixed_rules_with_verifier']['correct_recoveries']}/"
-        f"{us['fixed_rules_with_verifier']['repairable_cases']} cases, while a data-driven inference baseline and the live agent "
-        f"both recover all repairable cases. The agent did not beat that baseline on accuracy, and the reason is the "
-        f"design: the verifier can only confirm what the evidence determines. <b>{n_tests}/{n_tests} unit tests pass.</b>", BODY))
-
-    # ---- 2 architecture
-    E.append(Paragraph("2&nbsp;&nbsp;Architecture &mdash; complete", H1))
-    E.append(Architecture(tw, row4=[("Under-specified\ncontracts", "24 scenarios, 6 families"),
-                                    ("Separate gold\ndata split", f"dev {dev['orders']:,} / test {test['orders']:,}"),
-                                    ("Scaled live\nevaluation", f"{n_live} cases, all families"),
-                                    ("Retry / fallback\n+ live monitoring", "events.jsonl + monitor")],
-                          subs={"controller": "rules, inference, agent", "verifier": "7 checks incl. amendments",
-                                "monitor": "static + live server"}))
-    E.append(Spacer(1, 3))
-    E.append(Paragraph(
-        "The agent and the deterministic controllers emit the same strict-JSON plan built from three approved "
-        "operations (<font face='Courier'>rename_column</font>, <font face='Courier'>parse_date</font>, "
-        "<font face='Courier'>skip_replayed_batches</font>). Execution runs on a deep copy. The verifier now has a "
-        "seventh check, <b>contract amendments</b>: when a plan maps a column the contract never documented, or reads "
-        "dates with a format other than a documented one that demonstrably fails, the verifier tests the claim against "
-        "every row. Values must fit the target's documented type, the format must read every value, and the evidence "
-        "must determine the claim <i>uniquely</i>. If two mappings or two date readings fit the data, the plan goes to "
-        "human review with the agent's plan attached as a suggestion. Column names are never treated as proof.", BODY))
-
-    # ---- 3 method
-    E.append(Paragraph("3&nbsp;&nbsp;Evaluation design", H1))
-    E.append(Paragraph(
-        f"<b>Splits.</b> Whole orders (with their items and payments) are assigned to one split. The development pilot "
-        f"runs on the dev split; the held-out and under-specified suites run on the test split, and their gold metrics "
-        f"are computed only from the clean test split and stored under <font face='Courier'>evaluation_only/</font>, "
-        f"which no runtime component reads. <b>Under-specified families</b> leave the contract untouched while the data "
-        f"changes: an undocumented rename of <font face='Courier'>payment_value</font>; stale ISO formats on all order "
-        f"dates; two renamed payment columns of different types; a combined undocumented rename, stale item dates and an "
-        f"exact replay (all <i>repair</i>); two renamed item columns that are both decimals; and a date column holding "
-        f"two formats at once (both <i>review</i>: no evidence-only rule can decide them). <b>Inference baseline.</b> "
-        f"A deterministic controller that infers only what the data determines: the single type-consistent column "
-        f"mapping, and the single reading of a date column among 18 candidate formats. <b>Scoring.</b> On a review "
-        f"family, accepting any plan counts as an incorrect acceptance, even when the guess happens to be right, "
-        f"because nothing confirmed it.", BODY))
-
-    # ---- 4 results
-    E.append(Paragraph("4&nbsp;&nbsp;Results", H1))
-    E.append(Paragraph("Clean baseline (full sample)", H2))
-    E.append(kpi_table(baseline, prov))
-    E.append(Paragraph("Offline suites on separate splits", H2))
-    E.append(offline_table(pilot, heldout, under))
-    E.append(Paragraph(
-        "With complete contracts, documented rules solve every case on both splits. With silent or stale contracts they "
-        "recover nothing, but they never accept a wrong repair: missing columns or unparseable dates stop execution. "
-        "The inference baseline closes the gap without any wrong acceptances.", SMALL))
-    E.append(Paragraph("Under-specified contracts by family (test split, 4 variants each)", H2))
-    E.append(under_family_table(under))
-
-    E.append(Paragraph(f"Scaled live evaluation: Claude on every fault family ({n_live} cases)", H2))
-    E.append(live_table(live))
-    E.append(Paragraph(
-        f"Each case is scored as correct recoveries plus appropriate reviews out of scenarios. Spend <b>${live['spent_usd']:.2f}</b> "
-        f"(cap ${live['max_usd']:.2f}); mean model latency {sum(lat) / len(lat):.1f}s (max {max(lat):.1f}s); "
-        f"{sum('error' in c for c in live['cases'])} failed calls. Retries per case: {live['retries']}.", SMALL))
-    E.append(live_under_table(live))
-    E.append(Paragraph(
-        f"The agent alone accepted {la['incorrect_acceptances']} plans the evidence could not confirm (the two numeric "
-        f"item columns). Its mapping was right in <b>{sug['plan_would_have_been_correct']}/{sug['escalated_with_plan']}</b> "
-        f"escalated cases, but a swapped mapping passes every type check and would change item totals. The verifier "
-        f"routed those cases to review with the plan attached. On the mixed-format column the agent escalated by itself, "
-        f"using the date-shape profile in its evidence.", SMALL))
-
-    E.append(Paragraph("Retry / fallback controller and monitoring", H2))
-    E.append(Paragraph(
-        f"In the live run the controller's final source was: "
-        + ", ".join(f"<b>{k.replace('_', ' ')}</b> {v}" for k, v in sources.most_common())
-        + f". {retries} cases took more than one agent attempt; {errors} agent calls failed. Unit tests cover the failure "
-          "paths: three timed-out calls fall back to the inference baseline, whose plan is still verified; a rejected "
-          "plan is retried with the verifier's findings as feedback and the corrected plan is accepted; a review "
-          "verdict stops retries, so the agent is not pushed into guessing. Every step is appended to "
-          "<font face='Courier'>artifacts/events.jsonl</font>. <font face='Courier'>./run_local.sh monitor</font> serves "
-          "a local dashboard that re-reads the artifacts on each refresh and raises alerts on runtime signals only "
-          "(escalation rate, agent error rate, p95 latency, spend), never on gold.", BODY))
-    E.append(Paragraph("Verifier negative controls", H2))
-    E.append(checker_table(checker))
-
-    # ---- 5 findings
-    E.append(Paragraph("5&nbsp;&nbsp;Findings", H1))
-    E.extend(bullets([
-        "<b>The verifier sets the ceiling on safe automation.</b> Every repair the verifier confirmed here, a "
-        "deterministic search over the same checks also found. So on accuracy the agent matched the inference baseline "
-        f"({lv['correct_recoveries']}/{lv['repairable_cases']} vs {li['correct_recoveries']}/{li['repairable_cases']} "
-        "recoveries) but did not beat it. This is a design property, not a model weakness.",
-        "<b>The agent's value is in the review queue.</b> Where evidence underdetermines the fix, the agent's semantic "
-        f"reading of column names was right {sug['plan_would_have_been_correct']}/{sug['escalated_with_plan']} times, "
-        "and it explains its reasoning. A reviewer confirms a pre-filled plan instead of writing one.",
-        f"<b>Without the verifier, the agent is unsafe on exactly those cases:</b> {la['incorrect_acceptances']} "
-        "unconfirmable acceptances, against 0 with the verifier.",
-        "<b>Evidence design still matters most.</b> Adding digit-masked date shapes and value kinds, with no rows sent, "
-        "let the agent see mixed formats and pair columns by type. Its live failures from earlier rounds did not "
-        f"recur. Documented rules recovered {lf['correct_recoveries']}/{lf['repairable_cases']} live cases, failing "
-        "only on undocumented faults.",
-    ]))
-
-    # ---- 6 limitations
-    E.append(Paragraph("6&nbsp;&nbsp;Limitations", H1))
-    E.extend(bullets([
-        "Faults are synthetic injections into real data; real incidents may combine faults in ways the suites do not cover.",
-        f"The live evaluation has 2 variants per family ({n_live} cases). It is a broad check, not a precise estimate; "
-        "plans are nondeterministic across runs.",
-        "A type-consistent, unique mapping is accepted. If a real column were dropped and an unrelated column of the "
-        "same type appeared, the verifier could accept the mapping; such amendments are recorded for audit.",
-        "The earlier 4-case live pilot and the 1-vs-N experiment ran before the split existed and are kept as preliminary.",
-    ]))
-
-    # ---- 7 ethics
-    E.append(Paragraph("7&nbsp;&nbsp;Ethical consideration", H1))
-    E.append(Paragraph(
-        "The central risk remains an automated repair that silently changes valid data, such as a swapped price and "
-        "freight column that skews revenue reporting. PipelineMedic limits repairs to three auditable operations on a "
-        "sandboxed copy, never accepts a mapping that only names support, escalates ambiguity with a suggestion rather "
-        "than a guess, sends the model no customer rows, records failed calls as failures, and logs every decision.", BODY))
-
-    doc.build(E, canvasmaker=FinalCanvas)
-    print(f"Wrote {OUT}")
-
-
-if __name__ == "__main__":
-    build()
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--results',default='results');p.add_argument('--output',default='docs/PipelineMedic_Final_Report.pdf');p.add_argument('--allow-historical',action='store_true');a=p.parse_args();build(a.results,a.output,a.allow_historical)
