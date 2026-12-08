@@ -12,6 +12,24 @@ python3 -m venv .venv
 
 ## Five-minute demonstration
 
+For a demonstration with actual file inputs, start the Streamlit app and open
+**Upload & check files**:
+
+1. Expand **Try an example first**, download the ZIP, and unzip it.
+2. Upload its three CSV files and click **Check uploaded files**.
+3. The payment file contains one exact repeated row. Review its record ID
+   columns, confirm that repeated copies are accidental, and click **Create
+   checked copy**. Download the checked CSV if wanted.
+4. Click **Build checked ecommerce report**. The independent checker must
+   accept it before report metrics and the JSON download appear.
+
+Use your own CSVs in the same way. A single file supports duplicate checks;
+the full report requires all three Olist tables with their documented columns.
+Conflicting or missing record IDs require source confirmation. Uploaded files
+are never overwritten, and this flow makes no model calls.
+
+The original controlled-fault demonstration remains under **Live repair demo**:
+
 1. Establish the clean report.
 
    ```bash

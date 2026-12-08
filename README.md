@@ -51,6 +51,31 @@ The UI uses the same executor and verifier as the CLI. It can display the
 published result files immediately; new local runs take precedence. Raw CSVs
 are not modified by repair attempts.
 
+### Upload your own CSVs
+
+The first tab, **Upload & check files**, accepts UTF-8 CSVs. It reports exact
+repeated rows, repeated record IDs, conflicting values for the same ID, and
+missing IDs within each file. Identical uploaded files are also flagged.
+Choose the columns that identify one record; Olist payments use both
+`order_id` and `payment_sequential`, preserving legitimate multiple payments.
+
+After you confirm the record identifiers and accidental repeats, the app can
+create a checked CSV copy for download. Its separate checks require every
+distinct source record and value to remain unchanged, with complete, unique
+IDs. Conflicting values or missing IDs require review. It never overwrites the
+upload or automatically discards records based only on matching values.
+
+Upload one orders, one items, and one payments CSV in the documented Olist
+format to run the existing offline repair controller and independent verifier
+on the uploaded data. The bundled clean sample is not used as a reference for
+that decision. Other CSV formats support duplicate inspection and checked-copy
+downloads, but need a confirmed source schema for the full ecommerce report.
+
+The tab includes an example ZIP with three small CSVs and one repeated payment.
+Upload checks and this report make no Claude calls. Uploaded rows stay in the
+current app session and are not saved to project files or audit logs. Limits:
+20 MB / 200,000 records per file, 10 files / 40 MB in total, 256 columns.
+
 ## Implemented system
 
 - Reproducible Olist sample, source contracts, batch hashes and order-level split.

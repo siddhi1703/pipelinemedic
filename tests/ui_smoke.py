@@ -19,12 +19,12 @@ CASES = [
 for suite, fault, method, expected in CASES:
     at = AppTest.from_file(APP, default_timeout=120).run()
     assert not at.exception, at.exception
-    at.radio[0].set_value(suite).run()
-    faults = [o.split(":")[0] for o in at.selectbox[0].options]
-    at.selectbox[0].select_index(faults.index(fault)).run()
-    at.selectbox[1].select_index(list(at.selectbox[1].options).index(method)).run()
-    at.button[0].click().run()   # inject
-    at.button[1].click().run()   # repair and verify
+    at.radio(key="demo_suite").set_value(suite).run()
+    faults = [o.split(":")[0] for o in at.selectbox(key="demo_fault").options]
+    at.selectbox(key="demo_fault").select_index(faults.index(fault)).run()
+    at.selectbox(key="demo_method").select_index(list(at.selectbox(key="demo_method").options).index(method)).run()
+    at.button(key="demo_inject").click().run()
+    at.button(key="demo_repair").click().run()
     assert not at.exception, at.exception
     banners = [m.value for m in [*at.success, *at.warning, *at.error]]
     assert any(expected in b for b in banners), (fault, banners)
