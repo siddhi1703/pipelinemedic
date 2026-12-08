@@ -1,6 +1,6 @@
 # PipelineMedic demo and submission guide
 
-The demo below uses the bundled public Olist sample and makes no model calls.
+The default demo uses the bundled public Olist sample and makes no model calls.
 Run commands from the repository root. Python 3.11+ is required.
 
 ## Setup
@@ -11,6 +11,33 @@ python3 -m venv .venv
 ```
 
 ## Five-minute demonstration
+
+For a demonstration with actual file inputs, start the Streamlit app and open
+**Upload & check files**:
+
+1. Expand **Try an example first**, download the ZIP, and unzip it.
+2. Upload its three CSV files and click **Check uploaded files**.
+3. The payment file contains one exact repeated row. Review its record ID
+   columns, confirm that repeated copies are accidental, and click **Create
+   checked copy**. Download the checked CSV if wanted.
+4. Click **Build checked ecommerce report**. The independent checker must
+   accept it before report metrics and the JSON download appear.
+
+Use your own CSVs in the same way. A single file supports duplicate checks;
+the full report requires all three Olist tables with their documented columns.
+Conflicting or missing record IDs require source confirmation. Uploaded files
+are never overwritten. The default mode makes no model calls.
+
+To demonstrate the optional AI path, use the public example files, enable
+**Use Claude**, and inspect **Exact application request sent to Claude**.
+Confirm both data sharing and account usage coverage before building the report.
+The request contains schema and aggregate format evidence, without raw cells;
+column names and metadata can still be sensitive. Changed inputs require a new
+review. One click permits one model request, with no automatic AI retry. Show
+the displayed plan source: an accepted offline fallback is not an AI success.
+The independent checker must accept either source before metrics are shown.
+
+The original controlled-fault demonstration remains under **Live repair demo**:
 
 1. Establish the clean report.
 
@@ -52,7 +79,7 @@ python3 -m venv .venv
 
    Use Live repair demo for repair examples, and Results for the published
    measurements. A fresh clone loads `results/` when local `artifacts/` files
-   are absent. Local runs take precedence. Keep historical model replay
+   are absent. Choose **Published results** or **Local runs** explicitly. Keep historical model replay
    separate from newly generated model outputs when presenting the results.
 
 ## Tests and independent evidence
@@ -79,35 +106,47 @@ Its measurements come directly from the published result JSON files.
 Saved presentation page: `page_90f7ae31348081919c46bc0b549fee47`.
 
 The slides cover the problem, data, architecture, semantic verification,
-offline results, historical candidate comparison, checker controls, demo,
+offline results, live model comparison, paired candidate study, checker controls, demo,
 limitations and team contributions. Source references appear in the notes
 and in the [four-page report](PipelineMedic_Final_Report.pdf).
 
-## Remaining live-model evaluation
+## Live-model evaluation and reproduction
 
-The broader live evaluation and twelve-pool candidate study are implemented,
-but their fresh model runs remain pending. The previous attempt failed because
-authentication expired; signing in alone does not confirm usage coverage.
-The archived two-pool comparison shows no gain from three candidates over one.
-It cannot support a claim that the agent outperforms deterministic rules.
+Fresh evidence and historical replays are stored separately. The twelve-pool
+paired study has 36 attempted draws, including one timeout. All four settings
+recover eight cases and appropriately review four; three draws show no gain
+over one on these pools. This does not establish an agent advantage over rules.
+The broader comparison and the public CSV integration check have their own
+result files. Earlier authentication failures remain historical evidence.
+
+The live cohort attempted 34 scenarios: 33 completed and one timed out without
+a retry. The comparison table covers those 33 completed cases; the timeout is
+retained separately. The upload UI passed integration tests with a mocked
+provider. A separate real upload smoke check is available below, but was not
+executed for this submission. Do not present it as a completed live UI test.
 
 After `claude auth login` succeeds and usage coverage and execution permission
 are confirmed:
 
 ```bash
-.venv/bin/python scripts/run_research.py --allow-model-calls --max-usd 3 --variants 2
+.venv/bin/python scripts/run_research.py --allow-model-calls --max-usd 3 --variants 2 --output artifacts/new_live_run
+.venv/bin/python scripts/check_live_upload.py --allow-model-calls --covered-usage --output artifacts/new_live_run
+.venv/bin/python scripts/publish_results.py --model-source artifacts/new_live_run
+.venv/bin/python scripts/verify_results.py
+.venv/bin/python scripts/replay_published_candidates.py
+.venv/bin/python make_final_report.py
 ```
 
 The shared ledger reserves estimated usage before each request. The configured
 budget may stop a run before completion. Authentication errors stop immediately.
-Review actual outcomes before publishing them, then run `publish_results.py`,
-`verify_results.py`, and `make_final_report.py`. Update slide 7 and the README
-to describe those fresh results. Never replace failures with assumed success.
+Run the commands sequentially, with a new output directory for changed inputs
+or prompts. Review actual outcomes before publishing. Refresh the presentation
+from those same result files. Never replace failures with assumed success.
 
 ## Submission checklist
 
-- Submit `docs/PipelineMedic_Final_Report.pdf` as the final report if its stated
-  historical-evidence limitation is acceptable for the assignment.
+- Submit `docs/PipelineMedic_Final_Report.pdf` as the final report, keeping its
+  limitations and failure counts intact.
 - Export the saved ten-slide deck from the viewer for presentation.
 - Include the repository URL: https://github.com/siddhi1703/pipelinemedic.
 - Verify that the team names and shared contributions are accurate.

@@ -1,0 +1,73 @@
+{
+  "provider": "Claude CLI",
+  "evidence_sha256": "5a129be322aa4bbcaf747ad6a939e452c9bde89f6b82f94d129d10dc322855b6",
+  "plan": {
+    "operations": [
+      {
+        "op": "parse_date",
+        "table": "orders",
+        "column": "order_purchase_timestamp",
+        "format": "%m-%d-%Y %H:%M:%S"
+      },
+      {
+        "op": "parse_date",
+        "table": "orders",
+        "column": "order_approved_at",
+        "format": "%m-%d-%Y %H:%M:%S"
+      },
+      {
+        "op": "parse_date",
+        "table": "orders",
+        "column": "order_delivered_carrier_date",
+        "format": "%m-%d-%Y %H:%M:%S"
+      },
+      {
+        "op": "parse_date",
+        "table": "orders",
+        "column": "order_delivered_customer_date",
+        "format": "%m-%d-%Y %H:%M:%S"
+      },
+      {
+        "op": "parse_date",
+        "table": "orders",
+        "column": "order_estimated_delivery_date",
+        "format": "%m-%d-%Y %H:%M:%S"
+      }
+    ],
+    "reason": "orders table has 5 date columns in MM-DD-YYYY format (shape dd-dd-dddd dd:dd:dd), mismatching documented ISO format. Exactly one candidate group yields %m-%d-%Y %H:%M:%S for all nonblank rows across all columns. items.shipping_limit_date already matches target ISO format (shape dddd-dd-dd dd:dd:dd = YYYY-MM-DD). payments table contains no date columns.",
+    "human_review": false
+  },
+  "feedback_categories_only": false,
+  "privacy_policy": "metadata-only-v1",
+  "isolated_working_directory": true,
+  "seconds": 39.33966854203027,
+  "cli_version": "2.1.283 (Claude Code)",
+  "model_ids": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "estimated_cost_usd": 0.025648999999999998,
+  "usage": {
+    "input_tokens": 3274,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 4475,
+    "output_tokens_details": {
+      "thinking_tokens": 3715
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "budget_usd": 0.1,
+  "tools_enabled": false,
+  "hidden_reference_access": false
+}

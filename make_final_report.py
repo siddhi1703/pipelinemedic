@@ -4,6 +4,7 @@ import argparse,json
 from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
+from statistics import median
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle
@@ -68,7 +69,10 @@ def build(results='results',output='docs/PipelineMedic_Final_Report.pdf',allow_h
  baseline=load(root,'baseline.json');pilot=load(root,'pilot_results.json');held=load(root,'heldout_results.json');under=load(root,'underspecified_results.json')
  checks=load(root,'checker_challenges.json');tests=load(root,'test_results.json');manifest=load(root,'manifest.json')
  freshq=load(root,'verifier_quality_results.json',False);freshlive=load(root,'live_eval_results.json',False)
- fresh=bool(freshq and not freshq.get('stopped') and freshq.get('complete_pools')==freshq.get('expected_pools') and freshlive and freshlive.get('cases') and not freshlive.get('stopped'))
+ fresh=bool(freshq and not freshq.get('stopped') and freshq.get('expected_pools',0)>0
+  and freshq.get('complete_pools')==freshq.get('expected_pools')
+  and freshlive and not freshlive.get('stopped') and freshlive.get('expected_cases',0)>0
+  and freshlive.get('completed_cases',0)+freshlive.get('failed_cases',0)==freshlive.get('expected_cases'))
  if not fresh and not allow_historical:raise SystemExit('Fresh research is incomplete. Renew authentication and rerun, or explicitly use --allow-historical for a labeled archive replay.')
  q=freshq if fresh else load(root,'historical_quality_replay.json')
  live=freshlive if fresh else load(root,'historical_live_replay.json')
@@ -84,6 +88,7 @@ def build(results='results',output='docs/PipelineMedic_Final_Report.pdf',allow_h
  e += [PageBreak(),H('3 Dataset and evaluation design')]
  e += [P('The public Olist dataset [1] supplies 5,000 orders, 5,681 order-item rows and 5,210 payment rows. A fixed sample seed and source hashes are recorded. Salted order-ID hashing separates 3,516 development orders from 1,484 test orders; related items and payments stay with their order. Items and payments are aggregated separately before joining, preventing multiplication of payment totals. Late-delivery rate uses delivered orders with valid actual and estimated dates.')]
  e += [P('The development suite has 30 scenarios; the additional fault suite has 24; the under-specified suite has 24. Faults are injected into copies. Gold is computed from clean data and used only by the scorer, after runtime decisions. Test orders are disjoint from development orders, but the test partition has been revisited during development; these are exploratory engineering results rather than an untouched external benchmark.')]
+ e += [P('The live comparison and paired candidate study reuse records and fault families from these suites. Their scenario counts are separate experimental views, not independent datasets.',SMALL)]
  e += [P('<b>Metric definitions.</b> Correct recovery requires an accepted output with matching records and reports. Appropriate review requires escalation on an evidence-insufficient case. A wrong-data acceptance differs from the clean reference. An unsupported acceptance approves an unconfirmed interpretation even when its guess happens to match gold. Their union is reported as unsafe acceptance. Record changes use a symmetric multiset difference; replacing one record counts a removal and an addition.')]
  m=baseline['metrics']
  e += [P('Clean full-sample reports',H2),table([['Metric','Measured value'],['Orders',str(m['order_count'])],['Recorded payment total',f"R$ {float(m['payment_total']):,.2f}"],['Late / eligible delivered orders',f"{m['late_delivered_orders']} / {m['eligible_delivered_orders']}"],['Late-delivery rate',f"{m['late_delivery_rate']:.2%}"]],[330,181]),Spacer(1,6)]
@@ -99,7 +104,7 @@ def build(results='results',output='docs/PipelineMedic_Final_Report.pdf',allow_h
   rows=[['Method','Correct recovery','Appropriate review','Unsafe accept']]
   for name,title in [('fixed_rules_with_verifier','Documented + checker'),('inferring_rules_with_verifier','Inference + checker'),('agent_alone','Agent alone'),('agent_with_verifier','Agent + checker'),('controller','Retry / fallback')]:
    s=live['summary']['all'][name];rows.append([title,frac(s['correct_recoveries'],s['repairable_cases']),frac(s['appropriate_reviews'],s['review_cases']),s['incorrect_acceptances']])
-  e += [P(f"Fresh live evaluation covers {len(live['cases'])} scenarios. Plans use Claude CLI [3] with built-in tools, hooks and MCP disabled. Only schema, profiles, batch metadata and bounded date samples are sent. Request costs, model IDs, CLI version, evidence hashes and failed-call history are saved."),table(rows,[210,100,110,91])]
+  e += [P(f"Fresh evaluation attempted {live['expected_cases']} scenarios: {live['completed_cases']} completed and {live['failed_cases']} failed. The table compares methods on completed cases only. Claude CLI [3] receives metadata, masked shapes and local format checks, without raw cells. Costs, model IDs, versions and failures are saved."),table(rows,[210,100,110,91])]
  else:
   rows=[['Archived fault','Agent alone','Current full checker']]
   for c in live['cases']:rows.append([c['family'],c['runs']['agent_alone']['decision'],c['runs']['agent_with_verifier']['decision']])
@@ -109,19 +114,25 @@ def build(results='results',output='docs/PipelineMedic_Final_Report.pdf',allow_h
  for key,label in [('full_n1','Full / 1'),('full_n3','Full / 3'),('schema_only_n1','Schema only / 1'),('schema_only_n3','Schema only / 3')]:
   s=q['summary'][key];rows.append([label,s['cases'],s['correct_recoveries'],s.get('appropriate_reviews','n/a'),s.get('unsafe_acceptances',0)])
  e += [table(rows,[155,55,100,110,91]),Spacer(1,5)]
- e += [P(('The study uses complete three-candidate pools on the test partition. ' if fresh else 'The historical study has two genuine full-sample pools with three saved proposals each; the original model version was not recorded. ')+ 'Both checkers receive exactly the same plans. Budget one uses the first plan; budget three selects the first accepted plan, otherwise a review, otherwise rejection. Gold is used only after selection. More candidates are not assumed to improve results; any absence of improvement is reported as such.')]
+ e += [P((f"Each of {q['complete_pools']} cases has three attempted draws; failed requests: {q.get('failed_draws',0)}. Failed requests occupy rejected slots. " if fresh else 'The historical study has two full-sample pools of three saved proposals; the original model version was not recorded. ')+ 'Both checkers reuse identical pools. N=1 uses the first slot; N=3 selects the first accepted plan, otherwise review, otherwise rejection. Gold scores decisions afterward. More candidates may not improve results.')]
  rows=[['Constructed incorrect candidate','Full checker','Schema only']]
  for c in checks['cases']:rows.append([c['challenge'],c['full']['decision'],c['schema_only']['decision']])
- e += [P('Separate negative controls',H2),table(rows,[331,90,90]),Spacer(1,5),P('These controls deliberately retain a replay, delete a valid payment, or swap a valid date. They measure checker behavior on known bad outputs, not the frequency of those outputs from a model.')]
+ e += [P('Separate negative controls',H2),table(rows,[331,90,90]),Spacer(1,5),P('Constructed controls test retained replays, deleted payments and swapped dates. They do not measure how often a model makes these mistakes.')]
  if fresh:
   ledger=load(root,'requests_budget.json')
-  e += [P(f"Usage accounting: ${float(ledger['accounted_usd']):.3f} conservatively accounted against a ${float(ledger['maximum_usd']):.2f} estimated-usage budget. Calls reserve funds before invocation; unknown failures retain their reservation. Reported provider overruns stop further calls. These estimates are not a billing guarantee.",SMALL)]
+  e += [P(f"Usage accounting: ${float(ledger['accounted_usd']):.3f} conservatively accounted against a ${float(ledger['maximum_usd']):.2f} estimated-usage budget across both studies and the development smoke check. Unknown-cost failures retain their reservation; reported overruns stop further calls. These estimates are not a billing guarantee.",SMALL)]
+  calls=[c['claude_seconds'] for c in live['cases'] if c.get('claude_seconds') is not None]
+  local=[c['runs']['agent_with_verifier']['seconds'] for c in live['cases'] if 'runs' in c]
+  controller=[c['runs']['controller']['seconds'] for c in live['cases'] if 'runs' in c]
+  if calls:e += [P(f"Median times: initial model request {median(calls):.2f}s; local checked execution {median(local):.2f}s; controller after the first proposal {median(controller):.2f}s. Controller time includes retries if any, but excludes the initial model request. Model: {', '.join(q.get('models',[]))}.",SMALL)]
  else:e += [P('Replay made no model calls. Original trace costs are retained as historical metadata, not charged again. Fresh authentication failures are recorded separately and excluded from model-performance claims.',SMALL)]
  e += [PageBreak(),H('5 Findings, limitations and engineering checks')]
  e += [P('The main result is that parsing and type consistency do not establish meaning. The numeric-column regression originally accepted a payment total of 299.97 instead of 50.00 in a small fixture. The corrected verifier routes that unproven mapping to review and prevents promotion. Complete contracts allow deterministic rules to solve the selected faults; the experiments do not establish an accuracy advantage for the agent over the relevant deterministic baseline.')]
  e += [P('Limitations include synthetic fault injection, repeated use of the test partition during development, a finite date-format search, dependence on trustworthy contracts, and small model candidate pools. Exhaustive column permutations can also become expensive with large schemas. The runtime bounds operations, not every possible dataset size. The system is a course prototype, not a production or universal self-healing guarantee.')]
  e += [P(f"Actual execution recorded {tests['tests_run']} unit tests with {tests['failures']} failures and {tests['errors']} errors. UI checks executed: {tests.get('ui',{}).get('cases_passed',0)} passing cases. The published test record identifies its source commit and timestamp; the generator does not infer passing tests from discovery alone. Evidence integrity is checked by SHA-256 hashes in results/manifest.json.")]
- e += [P('A failed OAuth run exposed a recovery issue: authentication errors must stop immediately rather than consume the candidate suite. Permanent preflight failures now fail fast and remain in history. Other failures keep conservative reservations. A small budget regression also checks that a $0.05 run cannot start a second $0.04 request.')]
+ e += [P('The upload dashboard inspects CSV duplicates and verifies copies against confirmed record IDs. Full reporting requires three documented Olist tables. Optional Claude use requires request review and confirmation of sharing and usage coverage. Changed inputs invalidate the preview; one reviewed request is allowed per click. A checked fallback is labeled separately. UI integration uses a mocked provider in tests; the real upload smoke check was not executed.')]
+ upload=load(root,'upload_smoke.json',False)
+ if upload:e += [P(f"Public CSV integration check: {upload['duplicate_rows_detected']} repeated row(s) detected; duplicate-copy check {upload['duplicate_copy_verdict']['decision']}; final source {upload['plan_source']}; independent clean-reference match {upload['score']['correct_recovery']}. This is a functional smoke test, not a separate benchmark.",SMALL)]
  e += [H('6 Ethical consideration'),P('A silent repair could change valid payments or dates and produce misleading financial reports. We reduce that risk with bounded operations, copies, independent source checks, audit logs, and human review when meaning is unresolved. Model requests omit customer rows and identifiers. Published traces contain plans, usage and evidence hashes, not credentials or raw customer records. These safeguards reduce risk; they do not guarantee detection of every defect.')]
  e += [H('7 Contributions'),P('Siddhi Sandip Kakani and Bernice Mercy Sharon Malaiarasu shared implementation, testing, analysis, and writing equally.')]
  e += [H('8 References')]

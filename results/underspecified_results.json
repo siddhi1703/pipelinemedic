@@ -31,7 +31,7 @@
       "incorrect_acceptances": 0,
       "wrong_data_acceptances": 0,
       "unsupported_acceptances": 0,
-      "mean_runtime_seconds": 0.37695843058099854
+      "mean_runtime_seconds": 0.44813906579414226
     },
     "fixed_rules_with_verifier": {
       "scenarios": 24,
@@ -42,7 +42,7 @@
       "incorrect_acceptances": 0,
       "wrong_data_acceptances": 0,
       "unsupported_acceptances": 0,
-      "mean_runtime_seconds": 0.3860220904589369
+      "mean_runtime_seconds": 0.43661990103767795
     },
     "inferring_rules": {
       "scenarios": 24,
@@ -53,7 +53,7 @@
       "incorrect_acceptances": 12,
       "wrong_data_acceptances": 0,
       "unsupported_acceptances": 12,
-      "mean_runtime_seconds": 0.654565451457529
+      "mean_runtime_seconds": 0.7338446632032477
     },
     "inferring_rules_with_verifier": {
       "scenarios": 24,
@@ -64,7 +64,7 @@
       "incorrect_acceptances": 0,
       "wrong_data_acceptances": 0,
       "unsupported_acceptances": 0,
-      "mean_runtime_seconds": 0.9713415451236264
+      "mean_runtime_seconds": 1.1361739514104556
     }
   },
   "cases": [
@@ -78,7 +78,7 @@
         "Missing required payments columns: ['payment_value']"
       ],
       "amendments": [],
-      "seconds": 0.5828021670022281,
+      "seconds": 0.6874933749786578,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -98,7 +98,7 @@
         "Missing required payments columns: ['payment_value']"
       ],
       "amendments": [],
-      "seconds": 0.705309541997849,
+      "seconds": 0.6976513749687001,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -116,7 +116,7 @@
       "decision": "accept",
       "failures": [],
       "amendments": [],
-      "seconds": 0.78070974998991,
+      "seconds": 0.8580198339768685,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": true,
@@ -143,7 +143,7 @@
           "target": "payment_value"
         }
       ],
-      "seconds": 0.7661275420105085,
+      "seconds": 0.9423790829605423,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -163,7 +163,7 @@
         "Missing required payments columns: ['payment_value']"
       ],
       "amendments": [],
-      "seconds": 0.5854602080071345,
+      "seconds": 0.7858441670541652,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -183,7 +183,7 @@
         "Missing required payments columns: ['payment_value']"
       ],
       "amendments": [],
-      "seconds": 0.5874616250075633,
+      "seconds": 0.7706073330482468,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -201,7 +201,7 @@
       "decision": "accept",
       "failures": [],
       "amendments": [],
-      "seconds": 0.8676074589893688,
+      "seconds": 0.868625124974642,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": true,
@@ -228,7 +228,7 @@
           "target": "payment_value"
         }
       ],
-      "seconds": 0.7877684580016648,
+      "seconds": 0.8789606249774806,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -248,7 +248,7 @@
         "Missing required payments columns: ['payment_value']"
       ],
       "amendments": [],
-      "seconds": 0.6175938750093337,
+      "seconds": 0.6870128749869764,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -268,7 +268,7 @@
         "Missing required payments columns: ['payment_value']"
       ],
       "amendments": [],
-      "seconds": 0.702772750009899,
+      "seconds": 0.6811622920213267,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -286,7 +286,7 @@
       "decision": "accept",
       "failures": [],
       "amendments": [],
-      "seconds": 0.8201383330015233,
+      "seconds": 0.8737790410523303,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": true,
@@ -313,7 +313,7 @@
           "target": "payment_value"
         }
       ],
-      "seconds": 0.8223743329872377,
+      "seconds": 0.9156683339970186,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -333,7 +333,7 @@
         "Missing required payments columns: ['payment_value']"
       ],
       "amendments": [],
-      "seconds": 0.6650006249983562,
+      "seconds": 0.768688625015784,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -353,7 +353,7 @@
         "Missing required payments columns: ['payment_value']"
       ],
       "amendments": [],
-      "seconds": 0.7061880840046797,
+      "seconds": 0.7373369999695569,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -371,7 +371,7 @@
       "decision": "accept",
       "failures": [],
       "amendments": [],
-      "seconds": 0.7022101249895059,
+      "seconds": 0.9215134169789962,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": true,
@@ -398,7 +398,7 @@
           "target": "payment_value"
         }
       ],
-      "seconds": 0.8809037500031991,
+      "seconds": 1.293357541959267,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -418,7 +418,7 @@
         "time data '18/05/2017 13:55:47' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.012500832992373034,
+      "seconds": 0.01440141600323841,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -438,7 +438,7 @@
         "time data '18/05/2017 13:55:47' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.012456291005946696,
+      "seconds": 0.014387750008609146,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -456,7 +456,7 @@
       "decision": "accept",
       "failures": [],
       "amendments": [],
-      "seconds": 1.29070754199347,
+      "seconds": 1.452674207976088,
       "correct_recovery": true,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -510,7 +510,7 @@
           "format": "%d/%m/%Y %H:%M:%S"
         }
       ],
-      "seconds": 2.9916874580085278,
+      "seconds": 3.3150970420101658,
       "correct_recovery": true,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -530,7 +530,7 @@
         "time data '05-18-2017 13:55:47' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.01248358299199026,
+      "seconds": 0.013351542002055794,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -550,7 +550,7 @@
         "time data '05-18-2017 13:55:47' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.012492916997871362,
+      "seconds": 0.014099791995249689,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -568,7 +568,7 @@
       "decision": "accept",
       "failures": [],
       "amendments": [],
-      "seconds": 1.4083470000041416,
+      "seconds": 1.6011901670135558,
       "correct_recovery": true,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -622,7 +622,7 @@
           "format": "%m-%d-%Y %H:%M:%S"
         }
       ],
-      "seconds": 2.9695052090100944,
+      "seconds": 3.5138125410303473,
       "correct_recovery": true,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -642,7 +642,7 @@
         "time data '18.05.2017 13:55:47' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.012639667009352706,
+      "seconds": 0.013839457998983562,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -662,7 +662,7 @@
         "time data '18.05.2017 13:55:47' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.012658542007557116,
+      "seconds": 0.014795916969887912,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -680,7 +680,7 @@
       "decision": "accept",
       "failures": [],
       "amendments": [],
-      "seconds": 1.31208229099866,
+      "seconds": 1.47545245900983,
       "correct_recovery": true,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -734,7 +734,7 @@
           "format": "%d.%m.%Y %H:%M:%S"
         }
       ],
-      "seconds": 3.0689357919909526,
+      "seconds": 3.4364732089452446,
       "correct_recovery": true,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -754,7 +754,7 @@
         "time data '2017/05/18 13:55:47' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.013055624993285164,
+      "seconds": 0.014681958011351526,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -774,7 +774,7 @@
         "time data '2017/05/18 13:55:47' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.01331900000513997,
+      "seconds": 0.014987916045356542,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -792,7 +792,7 @@
       "decision": "accept",
       "failures": [],
       "amendments": [],
-      "seconds": 1.3752462919946993,
+      "seconds": 1.4991512909764424,
       "correct_recovery": true,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -846,7 +846,7 @@
           "format": "%Y/%m/%d %H:%M:%S"
         }
       ],
-      "seconds": 3.0800667079893174,
+      "seconds": 3.6339520000037737,
       "correct_recovery": true,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -866,7 +866,7 @@
         "Missing required payments columns: ['payment_installments', 'payment_type']"
       ],
       "amendments": [],
-      "seconds": 0.6995369999931427,
+      "seconds": 0.776366957987193,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -886,7 +886,7 @@
         "Missing required payments columns: ['payment_installments', 'payment_type']"
       ],
       "amendments": [],
-      "seconds": 0.5856858750048559,
+      "seconds": 0.7452069999999367,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -904,7 +904,7 @@
       "decision": "accept",
       "failures": [],
       "amendments": [],
-      "seconds": 0.8560485420020996,
+      "seconds": 0.9392237919964828,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": true,
@@ -937,7 +937,7 @@
           "target": "payment_installments"
         }
       ],
-      "seconds": 0.8809187079896219,
+      "seconds": 1.0413137919967994,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -957,7 +957,7 @@
         "Missing required payments columns: ['payment_installments', 'payment_type']"
       ],
       "amendments": [],
-      "seconds": 0.7256062090018531,
+      "seconds": 0.7099457919830456,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -977,7 +977,7 @@
         "Missing required payments columns: ['payment_installments', 'payment_type']"
       ],
       "amendments": [],
-      "seconds": 0.7148502920026658,
+      "seconds": 0.7224412079667673,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -995,7 +995,7 @@
       "decision": "accept",
       "failures": [],
       "amendments": [],
-      "seconds": 0.9181356660119491,
+      "seconds": 0.9172318750061095,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": true,
@@ -1028,7 +1028,7 @@
           "target": "payment_installments"
         }
       ],
-      "seconds": 0.8454039589996682,
+      "seconds": 0.8846743330359459,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -1048,7 +1048,7 @@
         "Missing required payments columns: ['payment_installments', 'payment_type']"
       ],
       "amendments": [],
-      "seconds": 0.6390854999917792,
+      "seconds": 0.7307930419920012,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -1068,7 +1068,7 @@
         "Missing required payments columns: ['payment_installments', 'payment_type']"
       ],
       "amendments": [],
-      "seconds": 0.5652389589959057,
+      "seconds": 0.7233597089652903,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -1086,7 +1086,7 @@
       "decision": "accept",
       "failures": [],
       "amendments": [],
-      "seconds": 0.8407832500088261,
+      "seconds": 0.9196272499975748,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": true,
@@ -1119,7 +1119,7 @@
           "target": "payment_installments"
         }
       ],
-      "seconds": 0.7291530419897754,
+      "seconds": 0.9222646249691024,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -1139,7 +1139,7 @@
         "Missing required payments columns: ['payment_installments', 'payment_type']"
       ],
       "amendments": [],
-      "seconds": 0.5463012079999316,
+      "seconds": 0.7925232920097187,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -1159,7 +1159,7 @@
         "Missing required payments columns: ['payment_installments', 'payment_type']"
       ],
       "amendments": [],
-      "seconds": 0.6913571250042878,
+      "seconds": 0.7678062079939991,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -1177,7 +1177,7 @@
       "decision": "accept",
       "failures": [],
       "amendments": [],
-      "seconds": 0.7306193750118837,
+      "seconds": 0.9562444590264931,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": true,
@@ -1210,7 +1210,7 @@
           "target": "payment_installments"
         }
       ],
-      "seconds": 0.8187852909904905,
+      "seconds": 0.962669416971039,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -1230,7 +1230,7 @@
         "time data '07-26-2018 17:24:20' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.46405183400202077,
+      "seconds": 0.569740290986374,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -1250,7 +1250,7 @@
         "time data '07-26-2018 17:24:20' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.43627470899082255,
+      "seconds": 0.5748746659955941,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -1268,7 +1268,7 @@
       "decision": "accept",
       "failures": [],
       "amendments": [],
-      "seconds": 0.8786857079976471,
+      "seconds": 1.0611869579879567,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": true,
@@ -1302,7 +1302,7 @@
           "format": "%m-%d-%Y %H:%M:%S"
         }
       ],
-      "seconds": 1.1564916249917587,
+      "seconds": 1.4004508329671808,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -1322,7 +1322,7 @@
         "time data '26.07.2018 17:24:20' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.4575053750013467,
+      "seconds": 0.6368699580198154,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -1342,7 +1342,7 @@
         "time data '26.07.2018 17:24:20' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.5833879169949796,
+      "seconds": 0.6533256249967963,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -1360,7 +1360,7 @@
       "decision": "accept",
       "failures": [],
       "amendments": [],
-      "seconds": 0.9073158749961294,
+      "seconds": 1.1185149170341901,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": true,
@@ -1394,7 +1394,7 @@
           "format": "%d.%m.%Y %H:%M:%S"
         }
       ],
-      "seconds": 1.2256679580023047,
+      "seconds": 1.4300047080032527,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -1414,7 +1414,7 @@
         "time data '2018/07/26 17:24:20' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.5808118749991991,
+      "seconds": 0.6640812910045497,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -1434,7 +1434,7 @@
         "time data '2018/07/26 17:24:20' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.4585214169928804,
+      "seconds": 0.6591210420010611,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -1452,7 +1452,7 @@
       "decision": "accept",
       "failures": [],
       "amendments": [],
-      "seconds": 1.0111646669975016,
+      "seconds": 1.126093166996725,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": true,
@@ -1486,7 +1486,7 @@
           "format": "%Y/%m/%d %H:%M:%S"
         }
       ],
-      "seconds": 1.1812031250010477,
+      "seconds": 1.4405922499718145,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -1506,7 +1506,7 @@
         "time data '26/07/2018 17:24:20' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.5450329579907702,
+      "seconds": 0.6829560830374248,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -1526,7 +1526,7 @@
         "time data '26/07/2018 17:24:20' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.4422174589999486,
+      "seconds": 0.6262943749898113,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -1544,7 +1544,7 @@
       "decision": "accept",
       "failures": [],
       "amendments": [],
-      "seconds": 1.009760916000232,
+      "seconds": 1.0237319159787148,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": true,
@@ -1578,7 +1578,7 @@
           "format": "%d/%m/%Y %H:%M:%S"
         }
       ],
-      "seconds": 1.1071954159997404,
+      "seconds": 1.2564948340295814,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -1598,7 +1598,7 @@
         "Missing required items columns: ['freight_value', 'price']"
       ],
       "amendments": [],
-      "seconds": 0.4306045830016956,
+      "seconds": 0.5150167079991661,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -1618,7 +1618,7 @@
         "Missing required items columns: ['freight_value', 'price']"
       ],
       "amendments": [],
-      "seconds": 0.4585494170023594,
+      "seconds": 0.5030569999944419,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -1636,7 +1636,7 @@
       "decision": "human_review",
       "failures": [],
       "amendments": [],
-      "seconds": 1.0840012691915035e-06,
+      "seconds": 2.4579931050539017e-06,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -1656,7 +1656,7 @@
         "items: 2 type-consistent mappings for ['price', 'freight_value']; names alone cannot decide"
       ],
       "amendments": [],
-      "seconds": 1.124994014389813e-06,
+      "seconds": 1.2500095181167126e-06,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -1676,7 +1676,7 @@
         "Missing required items columns: ['freight_value', 'price']"
       ],
       "amendments": [],
-      "seconds": 0.44884429199737497,
+      "seconds": 0.5717259590164758,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -1696,7 +1696,7 @@
         "Missing required items columns: ['freight_value', 'price']"
       ],
       "amendments": [],
-      "seconds": 0.42568695900263265,
+      "seconds": 0.531505124992691,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -1714,7 +1714,7 @@
       "decision": "human_review",
       "failures": [],
       "amendments": [],
-      "seconds": 1.0840012691915035e-06,
+      "seconds": 1.5409896150231361e-06,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -1734,7 +1734,7 @@
         "items: 2 type-consistent mappings for ['price', 'freight_value']; names alone cannot decide"
       ],
       "amendments": [],
-      "seconds": 1.0420044418424368e-06,
+      "seconds": 1.1249794624745846e-06,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -1754,7 +1754,7 @@
         "Missing required items columns: ['freight_value', 'price']"
       ],
       "amendments": [],
-      "seconds": 0.47129624999070074,
+      "seconds": 0.5565829579718411,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -1774,7 +1774,7 @@
         "Missing required items columns: ['freight_value', 'price']"
       ],
       "amendments": [],
-      "seconds": 0.5384656249952968,
+      "seconds": 0.4930498339817859,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -1792,7 +1792,7 @@
       "decision": "human_review",
       "failures": [],
       "amendments": [],
-      "seconds": 1.124994014389813e-06,
+      "seconds": 1.249951310455799e-06,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -1812,7 +1812,7 @@
         "items: 2 type-consistent mappings for ['price', 'freight_value']; names alone cannot decide"
       ],
       "amendments": [],
-      "seconds": 1.2920063454657793e-06,
+      "seconds": 1.2909877113997936e-06,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -1832,7 +1832,7 @@
         "Missing required items columns: ['freight_value', 'price']"
       ],
       "amendments": [],
-      "seconds": 0.4828761249955278,
+      "seconds": 0.5069733330165036,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -1852,7 +1852,7 @@
         "Missing required items columns: ['freight_value', 'price']"
       ],
       "amendments": [],
-      "seconds": 0.5580982499959646,
+      "seconds": 0.47820837498875335,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -1870,7 +1870,7 @@
       "decision": "human_review",
       "failures": [],
       "amendments": [],
-      "seconds": 1.2090022210031748e-06,
+      "seconds": 1.7500133253633976e-06,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -1890,7 +1890,7 @@
         "items: 2 type-consistent mappings for ['price', 'freight_value']; names alone cannot decide"
       ],
       "amendments": [],
-      "seconds": 1.1250085663050413e-06,
+      "seconds": 1.167005393654108e-06,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -1910,7 +1910,7 @@
         "time data '06/04/2018 01:23:24' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.014074916995014064,
+      "seconds": 0.01497804099926725,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -1930,7 +1930,7 @@
         "time data '06/04/2018 01:23:24' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.014030791004188359,
+      "seconds": 0.01442500000121072,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -1948,7 +1948,7 @@
       "decision": "human_review",
       "failures": [],
       "amendments": [],
-      "seconds": 9.169889381155372e-07,
+      "seconds": 1.292035449296236e-06,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -1968,7 +1968,7 @@
         "orders.order_delivered_customer_date: 0 readings of the dates fit the data"
       ],
       "amendments": [],
-      "seconds": 1.0829971870407462e-06,
+      "seconds": 1.2500095181167126e-06,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -1988,7 +1988,7 @@
         "time data '11/05/2018 16:35:19' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.013352041991311125,
+      "seconds": 0.014269541017711163,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -2008,7 +2008,7 @@
         "time data '11/05/2018 16:35:19' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.013130999999702908,
+      "seconds": 0.013949332991614938,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -2026,7 +2026,7 @@
       "decision": "human_review",
       "failures": [],
       "amendments": [],
-      "seconds": 7.920025382190943e-07,
+      "seconds": 1.3329554349184036e-06,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -2046,7 +2046,7 @@
         "orders.order_purchase_timestamp: 0 readings of the dates fit the data"
       ],
       "amendments": [],
-      "seconds": 9.590003173798323e-07,
+      "seconds": 1.166015863418579e-06,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -2066,7 +2066,7 @@
         "time data '12/05/2018 03:32:26' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.013569082992034964,
+      "seconds": 0.013905374973546714,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -2086,7 +2086,7 @@
         "time data '12/05/2018 03:32:26' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.013567541987868026,
+      "seconds": 0.013977374997921288,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -2104,7 +2104,7 @@
       "decision": "human_review",
       "failures": [],
       "amendments": [],
-      "seconds": 9.159994078800082e-07,
+      "seconds": 1.4170072972774506e-06,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -2124,7 +2124,7 @@
         "orders.order_approved_at: 0 readings of the dates fit the data"
       ],
       "amendments": [],
-      "seconds": 9.999930625781417e-07,
+      "seconds": 1.2500095181167126e-06,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -2144,7 +2144,7 @@
         "time data '09/06/2017 00:00:00' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.012916499996208586,
+      "seconds": 0.013295540993567556,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -2164,7 +2164,7 @@
         "time data '09/06/2017 00:00:00' does not match format '%Y-%m-%d %H:%M:%S'"
       ],
       "amendments": [],
-      "seconds": 0.012808083003619686,
+      "seconds": 0.013246375019662082,
       "correct_recovery": false,
       "appropriate_review": false,
       "incorrect_acceptance": false,
@@ -2182,7 +2182,7 @@
       "decision": "human_review",
       "failures": [],
       "amendments": [],
-      "seconds": 9.170034900307655e-07,
+      "seconds": 9.999494068324566e-07,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,
@@ -2202,7 +2202,7 @@
         "orders.order_estimated_delivery_date: 0 readings of the dates fit the data"
       ],
       "amendments": [],
-      "seconds": 1.0829971870407462e-06,
+      "seconds": 1.167005393654108e-06,
       "correct_recovery": false,
       "appropriate_review": true,
       "incorrect_acceptance": false,

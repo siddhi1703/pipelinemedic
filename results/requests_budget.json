@@ -1,368 +1,648 @@
 {
   "maximum_usd": 3.0,
   "per_call_usd": 0.1,
-  "accounted_usd": 0.0,
+  "accounted_usd": 1.8550625,
   "calls": [
     {
       "id": 1,
-      "case": "quality/heldout/rename_items-01/1",
-      "status": "failed",
+      "case": "development-smoke",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.022894,
+      "reported_cost_usd": 0.022894,
+      "overrun": false
     },
     {
       "id": 2,
-      "case": "quality/heldout/rename_items-01/2",
-      "status": "failed",
+      "case": "quality/heldout/rename_items-01/1",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.016881,
+      "reported_cost_usd": 0.016881,
+      "overrun": false
     },
     {
       "id": 3,
-      "case": "quality/heldout/rename_items-01/3",
-      "status": "failed",
+      "case": "quality/heldout/rename_items-01/2",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.028560000000000002,
+      "reported_cost_usd": 0.028560000000000002,
+      "overrun": false
     },
     {
       "id": 4,
-      "case": "quality/heldout/rename_items-02/1",
-      "status": "failed",
+      "case": "quality/heldout/rename_items-01/3",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.039351000000000004,
+      "reported_cost_usd": 0.039351000000000004,
+      "overrun": false
     },
     {
       "id": 5,
-      "case": "quality/heldout/rename_items-02/2",
-      "status": "failed",
+      "case": "quality/heldout/rename_items-02/1",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.011506,
+      "reported_cost_usd": 0.011506,
+      "overrun": false
     },
     {
       "id": 6,
-      "case": "quality/heldout/rename_items-02/3",
-      "status": "failed",
+      "case": "quality/heldout/rename_items-02/2",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.011976,
+      "reported_cost_usd": 0.011976,
+      "overrun": false
     },
     {
       "id": 7,
-      "case": "quality/heldout/date_items-01/1",
-      "status": "failed",
+      "case": "quality/heldout/rename_items-02/3",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.016502,
+      "reported_cost_usd": 0.016502,
+      "overrun": false
     },
     {
       "id": 8,
-      "case": "quality/heldout/date_items-01/2",
-      "status": "failed",
+      "case": "quality/heldout/date_items-01/1",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.010780999999999999,
+      "reported_cost_usd": 0.010780999999999999,
+      "overrun": false
     },
     {
       "id": 9,
-      "case": "quality/heldout/date_items-01/3",
-      "status": "failed",
+      "case": "quality/heldout/date_items-01/2",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.014653,
+      "reported_cost_usd": 0.014653,
+      "overrun": false
     },
     {
       "id": 10,
-      "case": "quality/heldout/date_items-02/1",
-      "status": "failed",
+      "case": "quality/heldout/date_items-01/3",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.014582,
+      "reported_cost_usd": 0.014582,
+      "overrun": false
     },
     {
       "id": 11,
-      "case": "quality/heldout/date_items-02/2",
-      "status": "failed",
+      "case": "quality/heldout/date_items-02/1",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.020254,
+      "reported_cost_usd": 0.020254,
+      "overrun": false
     },
     {
       "id": 12,
-      "case": "quality/heldout/date_items-02/3",
-      "status": "failed",
+      "case": "quality/heldout/date_items-02/2",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.014488000000000001,
+      "reported_cost_usd": 0.014488000000000001,
+      "overrun": false
     },
     {
       "id": 13,
-      "case": "quality/heldout/replay_orders-01/1",
-      "status": "failed",
+      "case": "quality/heldout/date_items-02/3",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.008098000000000001,
+      "reported_cost_usd": 0.008098000000000001,
+      "overrun": false
     },
     {
       "id": 14,
-      "case": "quality/heldout/replay_orders-01/2",
-      "status": "failed",
+      "case": "quality/heldout/replay_orders-01/1",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.034946,
+      "reported_cost_usd": 0.034946,
+      "overrun": false
     },
     {
       "id": 15,
-      "case": "quality/heldout/replay_orders-01/3",
-      "status": "failed",
+      "case": "quality/heldout/replay_orders-01/2",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.026092,
+      "reported_cost_usd": 0.026092,
+      "overrun": false
     },
     {
       "id": 16,
-      "case": "quality/heldout/replay_orders-02/1",
-      "status": "failed",
+      "case": "quality/heldout/replay_orders-01/3",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.035336,
+      "reported_cost_usd": 0.035336,
+      "overrun": false
     },
     {
       "id": 17,
-      "case": "quality/heldout/replay_orders-02/2",
-      "status": "failed",
+      "case": "quality/heldout/replay_orders-02/1",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.0597045,
+      "reported_cost_usd": 0.0597045,
+      "overrun": false
     },
     {
       "id": 18,
-      "case": "quality/heldout/replay_orders-02/3",
-      "status": "failed",
+      "case": "quality/heldout/replay_orders-02/2",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.051359999999999996,
+      "reported_cost_usd": 0.051359999999999996,
+      "overrun": false
     },
     {
       "id": 19,
-      "case": "quality/underspecified/undoc_rename_payments-01/1",
-      "status": "failed",
+      "case": "quality/heldout/replay_orders-02/3",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.027302,
+      "reported_cost_usd": 0.027302,
+      "overrun": false
     },
     {
       "id": 20,
-      "case": "quality/underspecified/undoc_rename_payments-01/2",
-      "status": "failed",
+      "case": "quality/underspecified/undoc_rename_payments-01/1",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.029549,
+      "reported_cost_usd": 0.029549,
+      "overrun": false
     },
     {
       "id": 21,
-      "case": "quality/underspecified/undoc_rename_payments-01/3",
-      "status": "failed",
+      "case": "quality/underspecified/undoc_rename_payments-01/2",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.024018,
+      "reported_cost_usd": 0.024018,
+      "overrun": false
     },
     {
       "id": 22,
-      "case": "quality/underspecified/undoc_rename_payments-02/1",
-      "status": "failed",
+      "case": "quality/underspecified/undoc_rename_payments-01/3",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.038102,
+      "reported_cost_usd": 0.038102,
+      "overrun": false
     },
     {
       "id": 23,
-      "case": "quality/underspecified/undoc_rename_payments-02/2",
-      "status": "failed",
+      "case": "quality/underspecified/undoc_rename_payments-02/1",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.025389,
+      "reported_cost_usd": 0.025389,
+      "overrun": false
     },
     {
       "id": 24,
-      "case": "quality/underspecified/undoc_rename_payments-02/3",
-      "status": "failed",
+      "case": "quality/underspecified/undoc_rename_payments-02/2",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.014699,
+      "reported_cost_usd": 0.014699,
+      "overrun": false
     },
     {
       "id": 25,
-      "case": "quality/underspecified/stale_date_orders-01/1",
-      "status": "failed",
+      "case": "quality/underspecified/undoc_rename_payments-02/3",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.020484000000000002,
+      "reported_cost_usd": 0.020484000000000002,
+      "overrun": false
     },
     {
       "id": 26,
-      "case": "quality/underspecified/stale_date_orders-01/2",
-      "status": "failed",
+      "case": "quality/underspecified/stale_date_orders-01/1",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.019626,
+      "reported_cost_usd": 0.019626,
+      "overrun": false
     },
     {
       "id": 27,
-      "case": "quality/underspecified/stale_date_orders-01/3",
-      "status": "failed",
+      "case": "quality/underspecified/stale_date_orders-01/2",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.027013999999999996,
+      "reported_cost_usd": 0.027013999999999996,
+      "overrun": false
     },
     {
       "id": 28,
-      "case": "quality/underspecified/stale_date_orders-02/1",
-      "status": "failed",
+      "case": "quality/underspecified/stale_date_orders-01/3",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.01948,
+      "reported_cost_usd": 0.01948,
+      "overrun": false
     },
     {
       "id": 29,
-      "case": "quality/underspecified/stale_date_orders-02/2",
-      "status": "failed",
+      "case": "quality/underspecified/stale_date_orders-02/1",
+      "status": "complete",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.025648999999999998,
+      "reported_cost_usd": 0.025648999999999998,
+      "overrun": false
     },
     {
       "id": 30,
+      "case": "quality/underspecified/stale_date_orders-02/2",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.034766,
+      "reported_cost_usd": 0.034766,
+      "overrun": false
+    },
+    {
+      "id": 31,
       "case": "quality/underspecified/stale_date_orders-02/3",
       "status": "failed",
       "reserved_usd": 0.1,
-      "accounted_usd": 0.0,
-      "reported_cost_usd": 0.0,
-      "error": "Failed to authenticate: OAuth session expired and could not be refreshed",
-      "cost_basis": "authentication preflight failed before model inference",
-      "permanent": true,
-      "previous_reservation_usd": 0.1
+      "accounted_usd": 0.1,
+      "reported_cost_usd": null,
+      "error": "Claude request timed out; no candidate accepted",
+      "permanent": false
+    },
+    {
+      "id": 32,
+      "case": "quality/underspecified/undoc_rename_item_pair-01/1",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.014056999999999998,
+      "reported_cost_usd": 0.014056999999999998,
+      "overrun": false
+    },
+    {
+      "id": 33,
+      "case": "quality/underspecified/undoc_rename_item_pair-01/2",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.018403999999999997,
+      "reported_cost_usd": 0.018403999999999997,
+      "overrun": false
+    },
+    {
+      "id": 34,
+      "case": "quality/underspecified/undoc_rename_item_pair-01/3",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.016473,
+      "reported_cost_usd": 0.016473,
+      "overrun": false
+    },
+    {
+      "id": 35,
+      "case": "quality/underspecified/undoc_rename_item_pair-02/1",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.026068,
+      "reported_cost_usd": 0.026068,
+      "overrun": false
+    },
+    {
+      "id": 36,
+      "case": "quality/underspecified/undoc_rename_item_pair-02/2",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.035264,
+      "reported_cost_usd": 0.035264,
+      "overrun": false
+    },
+    {
+      "id": 37,
+      "case": "quality/underspecified/undoc_rename_item_pair-02/3",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.020242,
+      "reported_cost_usd": 0.020242,
+      "overrun": false
+    },
+    {
+      "id": 38,
+      "case": "pilot/rename-01",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.022049,
+      "reported_cost_usd": 0.022049,
+      "overrun": false
+    },
+    {
+      "id": 39,
+      "case": "pilot/date-01",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.011711,
+      "reported_cost_usd": 0.011711,
+      "overrun": false
+    },
+    {
+      "id": 40,
+      "case": "pilot/replay-01",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.023187000000000003,
+      "reported_cost_usd": 0.023187000000000003,
+      "overrun": false
+    },
+    {
+      "id": 41,
+      "case": "pilot/combined-01",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.033812,
+      "reported_cost_usd": 0.033812,
+      "overrun": false
+    },
+    {
+      "id": 42,
+      "case": "pilot/ambiguous-01",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.016252999999999997,
+      "reported_cost_usd": 0.016252999999999997,
+      "overrun": false
+    },
+    {
+      "id": 43,
+      "case": "heldout/rename_items-01",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.021249999999999998,
+      "reported_cost_usd": 0.021249999999999998,
+      "overrun": false
+    },
+    {
+      "id": 44,
+      "case": "heldout/date_items-01",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.013011,
+      "reported_cost_usd": 0.013011,
+      "overrun": false
+    },
+    {
+      "id": 45,
+      "case": "heldout/replay_orders-01",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.022942000000000004,
+      "reported_cost_usd": 0.022942000000000004,
+      "overrun": false
+    },
+    {
+      "id": 46,
+      "case": "heldout/rename_payments_alt-01",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.029596,
+      "reported_cost_usd": 0.029596,
+      "overrun": false
+    },
+    {
+      "id": 47,
+      "case": "heldout/triple_items-01",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.024606,
+      "reported_cost_usd": 0.024606,
+      "overrun": false
+    },
+    {
+      "id": 48,
+      "case": "heldout/ambiguous_estimated-01",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.015351,
+      "reported_cost_usd": 0.015351,
+      "overrun": false
+    },
+    {
+      "id": 49,
+      "case": "underspecified/undoc_rename_payments-01",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.014827000000000002,
+      "reported_cost_usd": 0.014827000000000002,
+      "overrun": false
+    },
+    {
+      "id": 50,
+      "case": "underspecified/stale_date_orders-01",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.031511,
+      "reported_cost_usd": 0.031511,
+      "overrun": false
+    },
+    {
+      "id": 51,
+      "case": "underspecified/undoc_rename_typed-01",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.022203,
+      "reported_cost_usd": 0.022203,
+      "overrun": false
+    },
+    {
+      "id": 52,
+      "case": "underspecified/undoc_combined-01",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.048042,
+      "reported_cost_usd": 0.048042,
+      "overrun": false
+    },
+    {
+      "id": 53,
+      "case": "underspecified/undoc_rename_item_pair-01",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.022692,
+      "reported_cost_usd": 0.022692,
+      "overrun": false
+    },
+    {
+      "id": 54,
+      "case": "underspecified/stale_date_mixed-01",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.022077,
+      "reported_cost_usd": 0.022077,
+      "overrun": false
+    },
+    {
+      "id": 55,
+      "case": "pilot/rename-02",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.026609999999999998,
+      "reported_cost_usd": 0.026609999999999998,
+      "overrun": false
+    },
+    {
+      "id": 56,
+      "case": "pilot/date-02",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.012043,
+      "reported_cost_usd": 0.012043,
+      "overrun": false
+    },
+    {
+      "id": 57,
+      "case": "pilot/replay-02",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.013182,
+      "reported_cost_usd": 0.013182,
+      "overrun": false
+    },
+    {
+      "id": 58,
+      "case": "pilot/combined-02",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.048328,
+      "reported_cost_usd": 0.048328,
+      "overrun": false
+    },
+    {
+      "id": 59,
+      "case": "pilot/ambiguous-02",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.018507,
+      "reported_cost_usd": 0.018507,
+      "overrun": false
+    },
+    {
+      "id": 60,
+      "case": "heldout/rename_items-02",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.016460999999999996,
+      "reported_cost_usd": 0.016460999999999996,
+      "overrun": false
+    },
+    {
+      "id": 61,
+      "case": "heldout/date_items-02",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.012143,
+      "reported_cost_usd": 0.012143,
+      "overrun": false
+    },
+    {
+      "id": 62,
+      "case": "heldout/replay_orders-02",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.042938000000000004,
+      "reported_cost_usd": 0.042938000000000004,
+      "overrun": false
+    },
+    {
+      "id": 63,
+      "case": "heldout/rename_payments_alt-02",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.015128000000000003,
+      "reported_cost_usd": 0.015128000000000003,
+      "overrun": false
+    },
+    {
+      "id": 64,
+      "case": "heldout/triple_items-02",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.032692,
+      "reported_cost_usd": 0.032692,
+      "overrun": false
+    },
+    {
+      "id": 65,
+      "case": "heldout/ambiguous_estimated-02",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.014705000000000001,
+      "reported_cost_usd": 0.014705000000000001,
+      "overrun": false
+    },
+    {
+      "id": 66,
+      "case": "underspecified/undoc_rename_payments-02",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.015405,
+      "reported_cost_usd": 0.015405,
+      "overrun": false
+    },
+    {
+      "id": 67,
+      "case": "underspecified/stale_date_orders-02",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.034746,
+      "reported_cost_usd": 0.034746,
+      "overrun": false
+    },
+    {
+      "id": 68,
+      "case": "underspecified/undoc_rename_typed-02",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.025736000000000002,
+      "reported_cost_usd": 0.025736000000000002,
+      "overrun": false
+    },
+    {
+      "id": 69,
+      "case": "underspecified/undoc_combined-02",
+      "status": "failed",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.1,
+      "reported_cost_usd": null,
+      "error": "Claude request timed out; no candidate accepted",
+      "permanent": false
+    },
+    {
+      "id": 70,
+      "case": "underspecified/undoc_rename_item_pair-02",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.03717,
+      "reported_cost_usd": 0.03717,
+      "overrun": false
+    },
+    {
+      "id": 71,
+      "case": "underspecified/stale_date_mixed-02",
+      "status": "complete",
+      "reserved_usd": 0.1,
+      "accounted_usd": 0.019598,
+      "reported_cost_usd": 0.019598,
+      "overrun": false
     }
-  ],
-  "reconciliation": "Native CLI OAuth preflight failures; original conservative reservation ledger preserved under history/expired-auth-preflight-20261205."
+  ]
 }

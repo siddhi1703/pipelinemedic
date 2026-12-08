@@ -1,0 +1,47 @@
+{
+  "provider": "Claude CLI",
+  "evidence_sha256": "c5b53d86d785dc2a9a1aea1a7a1f25022fd4f40d3a32dd5c4d586067fc98d9de",
+  "plan": {
+    "operations": [
+      {
+        "op": "skip_replayed_batches",
+        "table": "payments"
+      }
+    ],
+    "human_review": false,
+    "reason": "All documented date formats already match target_date_format %Y-%m-%d %H:%M:%S; batch data confirms correct shape. Duplicate payments batch detected (batch_id: batch-1a381aa5a9b130e0, identical sha256, row_count, and columns)\u2014second occurrence should be skipped.\""
+  },
+  "feedback_categories_only": false,
+  "privacy_policy": "metadata-only-v1",
+  "isolated_working_directory": true,
+  "seconds": 37.808083833020646,
+  "cli_version": "2.1.283 (Claude Code)",
+  "model_ids": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "estimated_cost_usd": 0.023187000000000003,
+  "usage": {
+    "input_tokens": 3442,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 3949,
+    "output_tokens_details": {
+      "thinking_tokens": 3401
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "budget_usd": 0.1,
+  "tools_enabled": false,
+  "hidden_reference_access": false
+}

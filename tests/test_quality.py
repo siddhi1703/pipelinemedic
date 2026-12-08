@@ -9,6 +9,34 @@ from pipelinemedic.underspecified import inject_underspecified
 from test_completion import rich_fixture
 
 class PairedStudyTests(unittest.TestCase):
+    def test_prefix_costs_use_decimal_arithmetic_for_reproducibility(self):
+        def provider(b,**kw):
+            return fixed_plan(b),{'estimated_cost_usd':.1}
+        with tempfile.TemporaryDirectory() as tmp:
+            r=run_quality(rich_fixture(),tmp,variants=1,n=3,proposer=provider,
+                          families=[('heldout','replay_orders')])
+            for row in r['comparisons']:
+                self.assertEqual(row['reported_prefix_cost_usd'],.1 if row['candidate_budget']==1 else .3)
+
+    def test_failed_draw_remains_a_rejected_slot_for_both_checkers(self):
+        from pipelinemedic.core import PipelineError
+        calls=[]
+        def provider(b,**kw):
+            calls.append(1)
+            if len(calls)==1:raise PipelineError('request timed out')
+            return fixed_plan(b),{'estimated_cost_usd':.01}
+        with tempfile.TemporaryDirectory() as tmp:
+            kwargs=dict(variants=1,n=3,proposer=provider,families=[('heldout','replay_orders')])
+            r=run_quality(rich_fixture(),tmp,**kwargs)
+            self.assertEqual((r['attempted_draws'],r['failed_draws']),(3,1))
+            for mode in ['full','schema_only']:
+                self.assertEqual(r['summary'][mode+'_n1']['correct_recoveries'],0)
+                self.assertEqual(r['summary'][mode+'_n3']['correct_recoveries'],1)
+            resumed=run_quality(rich_fixture(),tmp,cached_only=True,**kwargs)
+            self.assertEqual(len(calls),3)
+            self.assertEqual(resumed['comparisons'],r['comparisons'])
+            self.assertEqual(resumed['failed_draws'],1)
+
     def test_expired_authentication_stops_after_one_request(self):
         from pipelinemedic.agent import ModelCallError
         calls=[]

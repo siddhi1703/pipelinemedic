@@ -1,0 +1,58 @@
+{
+  "provider": "Claude CLI",
+  "evidence_sha256": "58b1575c8614cb48611cf29520159572570d640f9114b0c58d746780aaf32675",
+  "plan": {
+    "operations": [
+      {
+        "op": "parse_date",
+        "table": "items",
+        "column": "shipping_limit_date",
+        "format": "%m-%d-%Y %H:%M:%S"
+      },
+      {
+        "op": "rename_column",
+        "table": "payments",
+        "source": "amount_brl",
+        "target": "payment_value"
+      },
+      {
+        "op": "skip_replayed_batches"
+      }
+    ],
+    "human_review": true,
+    "reason": "Items shipping_limit_date has actual source format MM-DD-YYYY (%m-%d-%Y %H:%M:%S) differing from documented YYYY-MM-DD; using candidate format to parse to target ISO. Payments table has column name mismatch: data contains 'amount_brl' but contract requires 'payment_value'\u2014no alias documented, so rename requires verification that both refer to the same payment amount field. Payments batch-1a381aa5a9b130e0 appears twice with identical content hash; skip replayed duplicate."
+  },
+  "feedback_categories_only": false,
+  "privacy_policy": "metadata-only-v1",
+  "isolated_working_directory": true,
+  "seconds": 55.22719583299477,
+  "cli_version": "2.1.283 (Claude Code)",
+  "model_ids": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "estimated_cost_usd": 0.048042,
+  "usage": {
+    "input_tokens": 3461,
+    "cache_creation_input_tokens": 8108,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 5673,
+    "output_tokens_details": {
+      "thinking_tokens": 4686
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 8108,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "budget_usd": 0.1,
+  "tools_enabled": false,
+  "hidden_reference_access": false
+}

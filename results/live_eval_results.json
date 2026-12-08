@@ -1,0 +1,4305 @@
+{
+  "status": "scaled live evaluation; pilot families on the dev split, held-out and under-specified on the test split",
+  "evaluation_identity": "ccc3ba2822f740c974ef97c59d173b861bcd9d463601a701d374c1e38f631b78",
+  "variants": 2,
+  "max_usd": 3.0,
+  "spent_usd": 1.8550625,
+  "stopped": null,
+  "retries": 1,
+  "expected_cases": 34,
+  "completed_cases": 33,
+  "failed_cases": 1,
+  "summary_denominator": "completed cases only; failed and pending cases are counted separately",
+  "data_splits": {
+    "dev": {
+      "split": "dev",
+      "orders": 3516,
+      "assignment": "salted SHA-256 of order_id; whole orders stay in one split"
+    },
+    "test": {
+      "split": "test",
+      "orders": 1484,
+      "assignment": "salted SHA-256 of order_id; whole orders stay in one split"
+    }
+  },
+  "summary": {
+    "pilot": {
+      "agent_alone": {
+        "scenarios": 10,
+        "repairable_cases": 8,
+        "correct_recoveries": 8,
+        "review_cases": 2,
+        "appropriate_reviews": 2,
+        "incorrect_acceptances": 0,
+        "wrong_data_acceptances": 0,
+        "unsupported_acceptances": 0,
+        "mean_runtime_seconds": 0.1901382626965642
+      },
+      "agent_with_verifier": {
+        "scenarios": 10,
+        "repairable_cases": 8,
+        "correct_recoveries": 8,
+        "review_cases": 2,
+        "appropriate_reviews": 2,
+        "incorrect_acceptances": 0,
+        "wrong_data_acceptances": 0,
+        "unsupported_acceptances": 0,
+        "mean_runtime_seconds": 0.2772757626953535
+      },
+      "controller": {
+        "scenarios": 10,
+        "repairable_cases": 8,
+        "correct_recoveries": 8,
+        "review_cases": 2,
+        "appropriate_reviews": 2,
+        "incorrect_acceptances": 0,
+        "wrong_data_acceptances": 0,
+        "unsupported_acceptances": 0,
+        "mean_runtime_seconds": 0.30026821260107683
+      },
+      "inferring_rules_with_verifier": {
+        "scenarios": 10,
+        "repairable_cases": 8,
+        "correct_recoveries": 8,
+        "review_cases": 2,
+        "appropriate_reviews": 2,
+        "incorrect_acceptances": 0,
+        "wrong_data_acceptances": 0,
+        "unsupported_acceptances": 0,
+        "mean_runtime_seconds": 0.27655246249050836
+      },
+      "fixed_rules_with_verifier": {
+        "scenarios": 10,
+        "repairable_cases": 8,
+        "correct_recoveries": 8,
+        "review_cases": 2,
+        "appropriate_reviews": 2,
+        "incorrect_acceptances": 0,
+        "wrong_data_acceptances": 0,
+        "unsupported_acceptances": 0,
+        "mean_runtime_seconds": 0.2788419877062552
+      }
+    },
+    "heldout": {
+      "agent_alone": {
+        "scenarios": 12,
+        "repairable_cases": 10,
+        "correct_recoveries": 10,
+        "review_cases": 2,
+        "appropriate_reviews": 2,
+        "incorrect_acceptances": 0,
+        "wrong_data_acceptances": 0,
+        "unsupported_acceptances": 0,
+        "mean_runtime_seconds": 0.19178664925372382
+      },
+      "agent_with_verifier": {
+        "scenarios": 12,
+        "repairable_cases": 10,
+        "correct_recoveries": 10,
+        "review_cases": 2,
+        "appropriate_reviews": 2,
+        "incorrect_acceptances": 0,
+        "wrong_data_acceptances": 0,
+        "unsupported_acceptances": 0,
+        "mean_runtime_seconds": 0.22459515283602136
+      },
+      "controller": {
+        "scenarios": 12,
+        "repairable_cases": 10,
+        "correct_recoveries": 10,
+        "review_cases": 2,
+        "appropriate_reviews": 2,
+        "incorrect_acceptances": 0,
+        "wrong_data_acceptances": 0,
+        "unsupported_acceptances": 0,
+        "mean_runtime_seconds": 0.2286432465092124
+      },
+      "inferring_rules_with_verifier": {
+        "scenarios": 12,
+        "repairable_cases": 10,
+        "correct_recoveries": 10,
+        "review_cases": 2,
+        "appropriate_reviews": 2,
+        "incorrect_acceptances": 0,
+        "wrong_data_acceptances": 0,
+        "unsupported_acceptances": 0,
+        "mean_runtime_seconds": 0.23923225340937884
+      },
+      "fixed_rules_with_verifier": {
+        "scenarios": 12,
+        "repairable_cases": 10,
+        "correct_recoveries": 10,
+        "review_cases": 2,
+        "appropriate_reviews": 2,
+        "incorrect_acceptances": 0,
+        "wrong_data_acceptances": 0,
+        "unsupported_acceptances": 0,
+        "mean_runtime_seconds": 0.2307358021644177
+      }
+    },
+    "underspecified": {
+      "agent_alone": {
+        "scenarios": 11,
+        "repairable_cases": 2,
+        "correct_recoveries": 2,
+        "review_cases": 9,
+        "appropriate_reviews": 9,
+        "incorrect_acceptances": 0,
+        "wrong_data_acceptances": 0,
+        "unsupported_acceptances": 0,
+        "mean_runtime_seconds": 0.04339349227534099
+      },
+      "agent_with_verifier": {
+        "scenarios": 11,
+        "repairable_cases": 2,
+        "correct_recoveries": 2,
+        "review_cases": 9,
+        "appropriate_reviews": 9,
+        "incorrect_acceptances": 0,
+        "wrong_data_acceptances": 0,
+        "unsupported_acceptances": 0,
+        "mean_runtime_seconds": 0.06066278027455238
+      },
+      "controller": {
+        "scenarios": 11,
+        "repairable_cases": 2,
+        "correct_recoveries": 2,
+        "review_cases": 9,
+        "appropriate_reviews": 9,
+        "incorrect_acceptances": 0,
+        "wrong_data_acceptances": 0,
+        "unsupported_acceptances": 0,
+        "mean_runtime_seconds": 0.22469917027576064
+      },
+      "inferring_rules_with_verifier": {
+        "scenarios": 11,
+        "repairable_cases": 2,
+        "correct_recoveries": 2,
+        "review_cases": 9,
+        "appropriate_reviews": 9,
+        "incorrect_acceptances": 0,
+        "wrong_data_acceptances": 0,
+        "unsupported_acceptances": 0,
+        "mean_runtime_seconds": 0.16303223497975108
+      },
+      "fixed_rules_with_verifier": {
+        "scenarios": 11,
+        "repairable_cases": 2,
+        "correct_recoveries": 0,
+        "review_cases": 9,
+        "appropriate_reviews": 0,
+        "incorrect_acceptances": 0,
+        "wrong_data_acceptances": 0,
+        "unsupported_acceptances": 0,
+        "mean_runtime_seconds": 0.030599500179629435
+      }
+    },
+    "all": {
+      "agent_alone": {
+        "scenarios": 33,
+        "repairable_cases": 20,
+        "correct_recoveries": 20,
+        "review_cases": 13,
+        "appropriate_reviews": 13,
+        "incorrect_acceptances": 0,
+        "wrong_data_acceptances": 0,
+        "unsupported_acceptances": 0,
+        "mean_runtime_seconds": 0.14182275251633572
+      },
+      "agent_with_verifier": {
+        "scenarios": 33,
+        "repairable_cases": 20,
+        "correct_recoveries": 20,
+        "review_cases": 13,
+        "appropriate_reviews": 13,
+        "incorrect_acceptances": 0,
+        "wrong_data_acceptances": 0,
+        "unsupported_acceptances": 0,
+        "mean_runtime_seconds": 0.1859148498183596
+      },
+      "controller": {
+        "scenarios": 33,
+        "repairable_cases": 20,
+        "correct_recoveries": 20,
+        "review_cases": 13,
+        "appropriate_reviews": 13,
+        "incorrect_acceptances": 0,
+        "wrong_data_acceptances": 0,
+        "unsupported_acceptances": 0,
+        "mean_runtime_seconds": 0.249033089610748
+      },
+      "inferring_rules_with_verifier": {
+        "scenarios": 33,
+        "repairable_cases": 20,
+        "correct_recoveries": 20,
+        "review_cases": 13,
+        "appropriate_reviews": 13,
+        "incorrect_acceptances": 0,
+        "wrong_data_acceptances": 0,
+        "unsupported_acceptances": 0,
+        "mean_runtime_seconds": 0.22514140153317852
+      },
+      "fixed_rules_with_verifier": {
+        "scenarios": 33,
+        "repairable_cases": 20,
+        "correct_recoveries": 18,
+        "review_cases": 13,
+        "appropriate_reviews": 4,
+        "incorrect_acceptances": 0,
+        "wrong_data_acceptances": 0,
+        "unsupported_acceptances": 0,
+        "mean_runtime_seconds": 0.1786013334851966
+      }
+    }
+  },
+  "attempt_history": [
+    {
+      "case": "pilot/rename-01",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "pilot/date-01",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "pilot/replay-01",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "pilot/combined-01",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "pilot/ambiguous-01",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "heldout/rename_items-01",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "heldout/date_items-01",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "heldout/replay_orders-01",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "heldout/rename_payments_alt-01",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "heldout/triple_items-01",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "heldout/ambiguous_estimated-01",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "underspecified/undoc_rename_payments-01",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "underspecified/stale_date_orders-01",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "underspecified/undoc_rename_typed-01",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "underspecified/undoc_combined-01",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "underspecified/undoc_rename_item_pair-01",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "underspecified/stale_date_mixed-01",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "pilot/rename-02",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "pilot/date-02",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "pilot/replay-02",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "pilot/combined-02",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "pilot/ambiguous-02",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "heldout/rename_items-02",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "heldout/date_items-02",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "heldout/replay_orders-02",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "heldout/rename_payments_alt-02",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "heldout/triple_items-02",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "heldout/ambiguous_estimated-02",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "underspecified/undoc_rename_payments-02",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "underspecified/stale_date_orders-02",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "underspecified/undoc_rename_typed-02",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "underspecified/undoc_combined-02",
+      "status": "failed",
+      "error": "Claude request timed out; no candidate accepted"
+    },
+    {
+      "case": "underspecified/undoc_rename_item_pair-02",
+      "status": "complete",
+      "error": null
+    },
+    {
+      "case": "underspecified/stale_date_mixed-02",
+      "status": "complete",
+      "error": null
+    }
+  ],
+  "budget_ledger": "requests_budget.json",
+  "reserved_or_reported_spend_usd": 1.8550625,
+  "failed_calls": 2,
+  "suggestions": {
+    "escalated_with_plan": 0,
+    "plan_would_have_been_correct": 0
+  },
+  "cases": [
+    {
+      "case": "pilot/rename-01",
+      "suite": "pilot",
+      "family": "rename",
+      "split": "dev",
+      "expected_review": false,
+      "plan": {
+        "operations": [
+          {
+            "op": "rename_column",
+            "table": "payments",
+            "source": "paid_total",
+            "target": "payment_value"
+          }
+        ],
+        "human_review": false,
+        "reason": "Rename 'paid_total' to 'payment_value' per documented alias. All date columns already in target format %Y-%m-%d %H:%M:%S."
+      },
+      "claude_seconds": 36.06914791697636,
+      "cost_usd": 0.022049,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "accept",
+          "detail": "Rename 'paid_total' to 'payment_value' per documented alias. All date columns already in target format %Y-%m-%d %H:%M:%S.",
+          "seconds": 0.3113225409761071,
+          "cost_usd": 0.022049
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.20158133300719783,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "agent_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.31219441699795425,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "controller": {
+          "decision": "accept",
+          "source": "agent",
+          "attempts": 1,
+          "failures": [],
+          "seconds": 0.3116404589964077,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.31393899995600805,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.3110082920175046,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        }
+      }
+    },
+    {
+      "case": "pilot/date-01",
+      "suite": "pilot",
+      "family": "date",
+      "split": "dev",
+      "expected_review": false,
+      "plan": {
+        "operations": [
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_purchase_timestamp",
+            "format": "%d/%m/%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_approved_at",
+            "format": "%d/%m/%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_delivered_carrier_date",
+            "format": "%d/%m/%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_delivered_customer_date",
+            "format": "%d/%m/%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_estimated_delivery_date",
+            "format": "%d/%m/%Y %H:%M:%S"
+          }
+        ],
+        "reason": "Five date columns in the orders table are documented in DD/MM/YYYY HH:MM:SS format with batch data confirming this shape. Parse each using its documented format to convert to the target ISO format YYYY-MM-DD HH:MM:SS. Items table shipping_limit_date is already in ISO format. Payments has no date columns.",
+        "human_review": false
+      },
+      "claude_seconds": 15.44708295899909,
+      "cost_usd": 0.011711,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "accept",
+          "detail": "Five date columns in the orders table are documented in DD/MM/YYYY HH:MM:SS format with batch data confirming this shape. Parse each using its documented format to convert to the target ISO format YYYY-MM-DD HH:MM:SS. Items table shipping_limit_date is already in ISO format. Payments has no date columns.",
+          "seconds": 0.5009885410545394,
+          "cost_usd": 0.011711
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.2587651669746265,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "agent_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.367277416982688,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "controller": {
+          "decision": "accept",
+          "source": "agent",
+          "attempts": 1,
+          "failures": [],
+          "seconds": 0.5013575839693658,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.36632004199782386,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.36774150002747774,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        }
+      }
+    },
+    {
+      "case": "pilot/replay-01",
+      "suite": "pilot",
+      "family": "replay",
+      "split": "dev",
+      "expected_review": false,
+      "plan": {
+        "operations": [
+          {
+            "op": "skip_replayed_batches",
+            "table": "payments"
+          }
+        ],
+        "human_review": false,
+        "reason": "All documented date formats already match target_date_format %Y-%m-%d %H:%M:%S; batch data confirms correct shape. Duplicate payments batch detected (batch_id: batch-1a381aa5a9b130e0, identical sha256, row_count, and columns)\u2014second occurrence should be skipped.\""
+      },
+      "claude_seconds": 37.808083833020646,
+      "cost_usd": 0.023187000000000003,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "accept",
+          "detail": "All documented date formats already match target_date_format %Y-%m-%d %H:%M:%S; batch data confirms correct shape. Duplicate payments batch detected (batch_id: batch-1a381aa5a9b130e0, identical sha256, row_count, and columns)\u2014second occurrence should be skipped.\"",
+          "seconds": 0.31689683301374316,
+          "cost_usd": 0.023187000000000003
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.21387979201972485,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "agent_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.31501108402153477,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "controller": {
+          "decision": "accept",
+          "source": "agent",
+          "attempts": 1,
+          "failures": [],
+          "seconds": 0.3172798749874346,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.3154394589946605,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.31364437501179054,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        }
+      }
+    },
+    {
+      "case": "pilot/combined-01",
+      "suite": "pilot",
+      "family": "combined",
+      "split": "dev",
+      "expected_review": false,
+      "plan": {
+        "operations": [
+          {
+            "op": "rename_column",
+            "table": "payments",
+            "source": "paid_total",
+            "target": "payment_value"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_purchase_timestamp",
+            "format": "%d/%m/%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_approved_at",
+            "format": "%d/%m/%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_delivered_carrier_date",
+            "format": "%d/%m/%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_delivered_customer_date",
+            "format": "%d/%m/%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_estimated_delivery_date",
+            "format": "%d/%m/%Y %H:%M:%S"
+          },
+          {
+            "op": "skip_replayed_batches"
+          }
+        ],
+        "human_review": false,
+        "reason": "Convert 5 date columns in orders from DD/MM/YYYY to ISO format; rename paid_total to payment_value in payments (documented alias); skip one duplicate payments batch with matching content hash."
+      },
+      "claude_seconds": 56.416640874987934,
+      "cost_usd": 0.033812,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "accept",
+          "detail": "Convert 5 date columns in orders from DD/MM/YYYY to ISO format; rename paid_total to payment_value in payments (documented alias); skip one duplicate payments batch with matching content hash.",
+          "seconds": 0.3746027500019409,
+          "cost_usd": 0.033812
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.26765620900550857,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "agent_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.37450454197824,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "controller": {
+          "decision": "accept",
+          "source": "agent",
+          "attempts": 1,
+          "failures": [],
+          "seconds": 0.375020208011847,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.38023075001547113,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.37203775002853945,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        }
+      }
+    },
+    {
+      "case": "pilot/ambiguous-01",
+      "suite": "pilot",
+      "family": "ambiguous",
+      "split": "dev",
+      "expected_review": true,
+      "plan": {
+        "operations": [],
+        "human_review": true,
+        "reason": "order_delivered_customer_date in the orders table has null documented format, contains two distinct date shapes (1266 rows with 'dd/dd/dddd dd:dd:dd' and 2151 rows with 'dddd-dd-dd dd:dd:dd'), shows ambiguous day/month ordering in the first shape, and produced no candidate_format_groups. Cannot parse without manual determination of the correct source format and resolution of the shape inconsistency."
+      },
+      "claude_seconds": 24.427572541986592,
+      "cost_usd": 0.016252999999999997,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "order_delivered_customer_date in the orders table has null documented format, contains two distinct date shapes (1266 rows with 'dd/dd/dddd dd:dd:dd' and 2151 rows with 'dddd-dd-dd dd:dd:dd'), shows a",
+          "seconds": 1.654098741710186e-05,
+          "cost_usd": 0.016252999999999997
+        },
+        {
+          "stage": "inferring_rules",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "orders.order_delivered_customer_date: 0 readings of the dates fit the data",
+          "seconds": 0.0477595420088619,
+          "cost_usd": 0.0
+        },
+        {
+          "stage": "fixed_rules",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "No trusted format for order_delivered_customer_date",
+          "seconds": 2.68329749815166e-05,
+          "cost_usd": 0.0
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "human_review",
+          "failures": [],
+          "seconds": 7.6249707490205765e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "agent_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "order_delivered_customer_date in the orders table has null documented format, contains two distinct date shapes (1266 rows with 'dd/dd/dddd dd:dd:dd' and 2151 rows with 'dddd-dd-dd dd:dd:dd'), shows ambiguous day/month ordering in the first shape, and produced no candidate_format_groups. Cannot parse without manual determination of the correct source format and resolution of the shape inconsistency."
+          ],
+          "seconds": 7.6249707490205765e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "controller": {
+          "decision": "human_review",
+          "source": "escalated",
+          "attempts": 3,
+          "failures": [
+            "order_delivered_customer_date in the orders table has null documented format, contains two distinct date shapes (1266 rows with 'dd/dd/dddd dd:dd:dd' and 2151 rows with 'dddd-dd-dd dd:dd:dd'), shows a",
+            "orders.order_delivered_customer_date: 0 readings of the dates fit the data",
+            "No trusted format for order_delivered_customer_date"
+          ],
+          "seconds": 0.04847800004063174,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "orders.order_delivered_customer_date: 0 readings of the dates fit the data"
+          ],
+          "seconds": 2.292043063789606e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "No trusted format for order_delivered_customer_date"
+          ],
+          "seconds": 5.839974619448185e-07,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        }
+      }
+    },
+    {
+      "case": "heldout/rename_items-01",
+      "suite": "heldout",
+      "family": "rename_items",
+      "split": "test",
+      "expected_review": false,
+      "plan": {
+        "operations": [
+          {
+            "op": "rename_column",
+            "table": "items",
+            "source": "unit_price",
+            "target": "price"
+          },
+          {
+            "op": "rename_column",
+            "table": "items",
+            "source": "ship_fee",
+            "target": "freight_value"
+          }
+        ],
+        "human_review": false,
+        "reason": "All documented date formats already match the target ISO format; no parsing required. Apply documented aliases to align items table column names with contract (unit_price\u2192price, ship_fee\u2192freight_value)."
+      },
+      "claude_seconds": 33.42465079203248,
+      "cost_usd": 0.021249999999999998,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "accept",
+          "detail": "All documented date formats already match the target ISO format; no parsing required. Apply documented aliases to align items table column names with contract (unit_price\u2192price, ship_fee\u2192freight_value).",
+          "seconds": 0.25957012496655807,
+          "cost_usd": 0.021249999999999998
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.22152454202296212,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "agent_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.2607402080320753,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "controller": {
+          "decision": "accept",
+          "source": "agent",
+          "attempts": 1,
+          "failures": [],
+          "seconds": 0.2599367090151645,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.26054724998539314,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.2658518750104122,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        }
+      }
+    },
+    {
+      "case": "heldout/date_items-01",
+      "suite": "heldout",
+      "family": "date_items",
+      "split": "test",
+      "expected_review": false,
+      "plan": {
+        "operations": [
+          {
+            "op": "parse_date",
+            "table": "items",
+            "column": "shipping_limit_date",
+            "format": "%d-%m-%Y %H:%M:%S"
+          }
+        ],
+        "human_review": false,
+        "reason": "The orders table dates already match target format. The items.shipping_limit_date has documented format %d-%m-%Y %H:%M:%S, which differs from target %Y-%m-%d %H:%M:%S; batch profile shows exactly one candidate group confirming that format. Parse this column to ISO with the documented format. Payments table has no date columns."
+      },
+      "claude_seconds": 19.11066191602731,
+      "cost_usd": 0.013011,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "accept",
+          "detail": "The orders table dates already match target format. The items.shipping_limit_date has documented format %d-%m-%Y %H:%M:%S, which differs from target %Y-%m-%d %H:%M:%S; batch profile shows exactly one candidate group confirming that format. Parse this column to ISO with the documented format. Payments table has no date columns.",
+          "seconds": 0.26663500000722706,
+          "cost_usd": 0.013011
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.22681529202964157,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "agent_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.26191933400696144,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "controller": {
+          "decision": "accept",
+          "source": "agent",
+          "attempts": 1,
+          "failures": [],
+          "seconds": 0.26760454196482897,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.26303924998501316,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.2694559170049615,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        }
+      }
+    },
+    {
+      "case": "heldout/replay_orders-01",
+      "suite": "heldout",
+      "family": "replay_orders",
+      "split": "test",
+      "expected_review": false,
+      "plan": {
+        "operations": [
+          {
+            "op": "skip_replayed_batches"
+          }
+        ],
+        "human_review": false,
+        "reason": "Duplicate orders batch detected (batch-2cba2f53a5f8db97 appears at positions 0 and 3 with identical content hash). All documented date formats already match target format %Y-%m-%d %H:%M:%S; no date conversion required. Date profiles confirm consistent single-format interpretation across all date columns."
+      },
+      "claude_seconds": 36.61202891700668,
+      "cost_usd": 0.022942000000000004,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "accept",
+          "detail": "Duplicate orders batch detected (batch-2cba2f53a5f8db97 appears at positions 0 and 3 with identical content hash). All documented date formats already match target format %Y-%m-%d %H:%M:%S; no date conversion required. Date profiles confirm consistent single-format interpretation across all date columns.",
+          "seconds": 0.26570516696665436,
+          "cost_usd": 0.022942000000000004
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.22391825000522658,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "agent_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.2621654999675229,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "controller": {
+          "decision": "accept",
+          "source": "agent",
+          "attempts": 1,
+          "failures": [],
+          "seconds": 0.26669912500074133,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.2710405000252649,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.26896566699724644,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        }
+      }
+    },
+    {
+      "case": "heldout/rename_payments_alt-01",
+      "suite": "heldout",
+      "family": "rename_payments_alt",
+      "split": "test",
+      "expected_review": false,
+      "plan": {
+        "operations": [
+          {
+            "op": "rename_column",
+            "table": "payments",
+            "source": "settled_value",
+            "target": "payment_value"
+          }
+        ],
+        "human_review": false,
+        "reason": "Payments table batch contains 'settled_value' which is defined in the contract alias mapping to 'payment_value'. All documented date columns (orders: 5 columns, items: 1 column) match target ISO format %Y-%m-%d %H:%M:%S with candidate formats confirming actual data alignment. No date parsing required. Documented alias is used for the rename, avoiding hidden reinterpretation."
+      },
+      "claude_seconds": 49.53548720799154,
+      "cost_usd": 0.029596,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "accept",
+          "detail": "Payments table batch contains 'settled_value' which is defined in the contract alias mapping to 'payment_value'. All documented date columns (orders: 5 columns, items: 1 column) match target ISO format %Y-%m-%d %H:%M:%S with candidate formats confirming actual data alignment. No date parsing required. Documented alias is used for the rename, avoiding hidden reinterpretation.",
+          "seconds": 0.25808025000151247,
+          "cost_usd": 0.029596
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.215341291972436,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "agent_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.2570496670086868,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "controller": {
+          "decision": "accept",
+          "source": "agent",
+          "attempts": 1,
+          "failures": [],
+          "seconds": 0.2590588750317693,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.25867729203309864,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.2589124169899151,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        }
+      }
+    },
+    {
+      "case": "heldout/triple_items-01",
+      "suite": "heldout",
+      "family": "triple_items",
+      "split": "test",
+      "expected_review": false,
+      "plan": {
+        "operations": [
+          {
+            "op": "rename_column",
+            "table": "items",
+            "source": "unit_price",
+            "target": "price"
+          },
+          {
+            "op": "rename_column",
+            "table": "items",
+            "source": "ship_fee",
+            "target": "freight_value"
+          },
+          {
+            "op": "parse_date",
+            "table": "items",
+            "column": "shipping_limit_date",
+            "format": "%d-%m-%Y %H:%M:%S"
+          },
+          {
+            "op": "skip_replayed_batches"
+          }
+        ],
+        "reason": "Orders table dates already match target ISO format (documented and target both %Y-%m-%d %H:%M:%S). Items table requires: (1) rename unit_price\u2192price and ship_fee\u2192freight_value per documented aliases, (2) parse shipping_limit_date from DD-MM-YYYY format to target YYYY-MM-DD format. Payments has no dates. Fourth batch is replay of batch-cd46ef1eac2cfa3f (identical table, batch_id, sha256).",
+        "human_review": false
+      },
+      "claude_seconds": 38.5418670840445,
+      "cost_usd": 0.024606,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "accept",
+          "detail": "Orders table dates already match target ISO format (documented and target both %Y-%m-%d %H:%M:%S). Items table requires: (1) rename unit_price\u2192price and ship_fee\u2192freight_value per documented aliases, (2) parse shipping_limit_date from DD-MM-YYYY format to target YYYY-MM-DD format. Payments has no dates. Fourth batch is replay of batch-cd46ef1eac2cfa3f (identical table, batch_id, sha256).",
+          "seconds": 0.2772061250288971,
+          "cost_usd": 0.024606
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.24234816600801423,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "agent_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.2760460829595104,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "controller": {
+          "decision": "accept",
+          "source": "agent",
+          "attempts": 1,
+          "failures": [],
+          "seconds": 0.2781903750146739,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.31708308297675103,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.27831683395197615,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        }
+      }
+    },
+    {
+      "case": "heldout/ambiguous_estimated-01",
+      "suite": "heldout",
+      "family": "ambiguous_estimated",
+      "split": "test",
+      "expected_review": true,
+      "plan": {
+        "operations": [],
+        "human_review": true,
+        "reason": "orders.order_estimated_delivery_date has null documented format, exhibits two conflicting date shapes (dd/dd/dddd and dddd-dd-dd), and candidate_format_groups is empty. Day/month cannot be distinguished in the slashed format. Human judgment required to determine correct parsing."
+      },
+      "claude_seconds": 23.235700292047113,
+      "cost_usd": 0.015351,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "orders.order_estimated_delivery_date has null documented format, exhibits two conflicting date shapes (dd/dd/dddd and dddd-dd-dd), and candidate_format_groups is empty. Day/month cannot be distinguish",
+          "seconds": 3.374996595084667e-06,
+          "cost_usd": 0.015351
+        },
+        {
+          "stage": "inferring_rules",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "orders.order_estimated_delivery_date: 0 readings of the dates fit the data",
+          "seconds": 0.024958041962236166,
+          "cost_usd": 0.0
+        },
+        {
+          "stage": "fixed_rules",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "No trusted format for order_estimated_delivery_date",
+          "seconds": 8.457980584353209e-06,
+          "cost_usd": 0.0
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "human_review",
+          "failures": [],
+          "seconds": 4.208006430417299e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "agent_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "orders.order_estimated_delivery_date has null documented format, exhibits two conflicting date shapes (dd/dd/dddd and dddd-dd-dd), and candidate_format_groups is empty. Day/month cannot be distinguished in the slashed format. Human judgment required to determine correct parsing."
+          ],
+          "seconds": 3.5840203054249287e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "controller": {
+          "decision": "human_review",
+          "source": "escalated",
+          "attempts": 3,
+          "failures": [
+            "orders.order_estimated_delivery_date has null documented format, exhibits two conflicting date shapes (dd/dd/dddd and dddd-dd-dd), and candidate_format_groups is empty. Day/month cannot be distinguish",
+            "orders.order_estimated_delivery_date: 0 readings of the dates fit the data",
+            "No trusted format for order_estimated_delivery_date"
+          ],
+          "seconds": 0.02545487502356991,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "orders.order_estimated_delivery_date: 0 readings of the dates fit the data"
+          ],
+          "seconds": 1.167005393654108e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "No trusted format for order_estimated_delivery_date"
+          ],
+          "seconds": 5.41971530765295e-07,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        }
+      }
+    },
+    {
+      "case": "underspecified/undoc_rename_payments-01",
+      "suite": "underspecified",
+      "family": "undoc_rename_payments",
+      "split": "test",
+      "expected_review": true,
+      "plan": {
+        "operations": [
+          {
+            "op": "rename_column",
+            "table": "payments",
+            "source": "amount_brl",
+            "target": "payment_value"
+          }
+        ],
+        "human_review": true,
+        "reason": "Schema mismatch in payments table: batch contains column 'amount_brl' but contract specifies 'payment_value' (no alias documented). All date columns in orders and items tables have documented formats that match both the target_date_format and candidate_format_groups\u2014no date parsing required as data is already in canonical %Y-%m-%d %H:%M:%S form."
+      },
+      "claude_seconds": 22.86538616695907,
+      "cost_usd": 0.014827000000000002,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "Schema mismatch in payments table: batch contains column 'amount_brl' but contract specifies 'payment_value' (no alias documented). All date columns in orders and items tables have documented formats ",
+          "seconds": 7.542024832218885e-06,
+          "cost_usd": 0.014827000000000002
+        },
+        {
+          "stage": "inferring_rules",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "payments: undocumented mapping {'payment_value': 'amount_brl'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning",
+          "seconds": 0.25812229100847617,
+          "cost_usd": 0.0
+        },
+        {
+          "stage": "fixed_rules",
+          "attempt": 1,
+          "decision": "reject",
+          "detail": "Missing required payments columns: ['payment_value']",
+          "seconds": 0.04658666695468128,
+          "cost_usd": 0.0
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "human_review",
+          "failures": [],
+          "seconds": 1.0249961633235216e-05,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "agent_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "Schema mismatch in payments table: batch contains column 'amount_brl' but contract specifies 'payment_value' (no alias documented). All date columns in orders and items tables have documented formats that match both the target_date_format and candidate_format_groups\u2014no date parsing required as data is already in canonical %Y-%m-%d %H:%M:%S form."
+          ],
+          "seconds": 9.457988198846579e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "controller": {
+          "decision": "human_review",
+          "source": "escalated",
+          "attempts": 3,
+          "failures": [
+            "Schema mismatch in payments table: batch contains column 'amount_brl' but contract specifies 'payment_value' (no alias documented). All date columns in orders and items tables have documented formats ",
+            "payments: undocumented mapping {'payment_value': 'amount_brl'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning",
+            "Missing required payments columns: ['payment_value']"
+          ],
+          "seconds": 0.3053724999772385,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "payments: undocumented mapping {'payment_value': 'amount_brl'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning"
+          ],
+          "seconds": 0.21295116696273908,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "reject",
+          "failures": [
+            "Missing required payments columns: ['payment_value']"
+          ],
+          "seconds": 0.04277720901882276,
+          "correct_recovery": false,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        }
+      }
+    },
+    {
+      "case": "underspecified/stale_date_orders-01",
+      "suite": "underspecified",
+      "family": "stale_date_orders",
+      "split": "test",
+      "expected_review": false,
+      "plan": {
+        "operations": [
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_purchase_timestamp",
+            "format": "%d/%m/%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_approved_at",
+            "format": "%d/%m/%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_delivered_carrier_date",
+            "format": "%d/%m/%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_delivered_customer_date",
+            "format": "%d/%m/%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_estimated_delivery_date",
+            "format": "%d/%m/%Y %H:%M:%S"
+          }
+        ],
+        "human_review": false,
+        "reason": "Orders table contains 5 timestamp columns in dd/mm/yyyy format (data shape dd/dd/dddd dd:dd:dd) but documented as ISO yyyy-mm-dd format. Date profiles unambiguously identify %d/%m/%Y %H:%M:%S across all rows with single candidate format group per column. Items shipping_limit_date already matches ISO target format. Payments has no date columns."
+      },
+      "claude_seconds": 48.81443412497174,
+      "cost_usd": 0.031511,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "accept",
+          "detail": "Orders table contains 5 timestamp columns in dd/mm/yyyy format (data shape dd/dd/dddd dd:dd:dd) but documented as ISO yyyy-mm-dd format. Date profiles unambiguously identify %d/%m/%Y %H:%M:%S across all rows with single candidate format group per column. Items shipping_limit_date already matches ISO target format. Payments has no date columns.",
+          "seconds": 0.32958083297125995,
+          "cost_usd": 0.031511
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.2356061249738559,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "agent_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.3389294589869678,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "controller": {
+          "decision": "accept",
+          "source": "agent",
+          "attempts": 1,
+          "failures": [],
+          "seconds": 0.3305841659894213,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.3340561249642633,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "reject",
+          "failures": [
+            "time data '18/05/2017 13:55:47' does not match format '%Y-%m-%d %H:%M:%S'"
+          ],
+          "seconds": 0.01279070897726342,
+          "correct_recovery": false,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        }
+      }
+    },
+    {
+      "case": "underspecified/undoc_rename_typed-01",
+      "suite": "underspecified",
+      "family": "undoc_rename_typed",
+      "split": "test",
+      "expected_review": true,
+      "plan": {
+        "operations": [
+          {
+            "op": "rename_column",
+            "table": "payments",
+            "source": "pay_method",
+            "target": "payment_type"
+          },
+          {
+            "op": "rename_column",
+            "table": "payments",
+            "source": "num_installments",
+            "target": "payment_installments"
+          }
+        ],
+        "human_review": true,
+        "reason": "payments table has undocumented column renames: batch contains 'pay_method' and 'num_installments' but contract expects 'payment_type' and 'payment_installments'. Types match (text and integer respectively), suggesting logical equivalence, but lack of documented aliases prevents confident automated repair. All date columns across tables are already in target format; no date parsing required."
+      },
+      "claude_seconds": 37.907791166973766,
+      "cost_usd": 0.022203,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "payments table has undocumented column renames: batch contains 'pay_method' and 'num_installments' but contract expects 'payment_type' and 'payment_installments'. Types match (text and integer respect",
+          "seconds": 5.165988113731146e-06,
+          "cost_usd": 0.022203
+        },
+        {
+          "stage": "inferring_rules",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "payments: undocumented mapping {'payment_type': 'pay_method', 'payment_installments': 'num_installments'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning",
+          "seconds": 0.2704375410103239,
+          "cost_usd": 0.0
+        },
+        {
+          "stage": "fixed_rules",
+          "attempt": 1,
+          "decision": "reject",
+          "detail": "Missing required payments columns: ['payment_installments', 'payment_type']",
+          "seconds": 0.04762674996163696,
+          "cost_usd": 0.0
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "human_review",
+          "failures": [],
+          "seconds": 8.000002708286047e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "agent_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "payments table has undocumented column renames: batch contains 'pay_method' and 'num_installments' but contract expects 'payment_type' and 'payment_installments'. Types match (text and integer respectively), suggesting logical equivalence, but lack of documented aliases prevents confident automated repair. All date columns across tables are already in target format; no date parsing required."
+          ],
+          "seconds": 5.375011824071407e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "controller": {
+          "decision": "human_review",
+          "source": "escalated",
+          "attempts": 3,
+          "failures": [
+            "payments table has undocumented column renames: batch contains 'pay_method' and 'num_installments' but contract expects 'payment_type' and 'payment_installments'. Types match (text and integer respect",
+            "payments: undocumented mapping {'payment_type': 'pay_method', 'payment_installments': 'num_installments'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning",
+            "Missing required payments columns: ['payment_installments', 'payment_type']"
+          ],
+          "seconds": 0.3186900000437163,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "payments: undocumented mapping {'payment_type': 'pay_method', 'payment_installments': 'num_installments'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning"
+          ],
+          "seconds": 0.2129391249618493,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "reject",
+          "failures": [
+            "Missing required payments columns: ['payment_installments', 'payment_type']"
+          ],
+          "seconds": 0.04285308299586177,
+          "correct_recovery": false,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        }
+      }
+    },
+    {
+      "case": "underspecified/undoc_combined-01",
+      "suite": "underspecified",
+      "family": "undoc_combined",
+      "split": "test",
+      "expected_review": true,
+      "plan": {
+        "operations": [
+          {
+            "op": "parse_date",
+            "table": "items",
+            "column": "shipping_limit_date",
+            "format": "%m-%d-%Y %H:%M:%S"
+          },
+          {
+            "op": "rename_column",
+            "table": "payments",
+            "source": "amount_brl",
+            "target": "payment_value"
+          },
+          {
+            "op": "skip_replayed_batches"
+          }
+        ],
+        "human_review": true,
+        "reason": "Items shipping_limit_date has actual source format MM-DD-YYYY (%m-%d-%Y %H:%M:%S) differing from documented YYYY-MM-DD; using candidate format to parse to target ISO. Payments table has column name mismatch: data contains 'amount_brl' but contract requires 'payment_value'\u2014no alias documented, so rename requires verification that both refer to the same payment amount field. Payments batch-1a381aa5a9b130e0 appears twice with identical content hash; skip replayed duplicate."
+      },
+      "claude_seconds": 55.22719583299477,
+      "cost_usd": 0.048042,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "Items shipping_limit_date has actual source format MM-DD-YYYY (%m-%d-%Y %H:%M:%S) differing from documented YYYY-MM-DD; using candidate format to parse to target ISO. Payments table has column name mi",
+          "seconds": 6.749993190169334e-06,
+          "cost_usd": 0.048042
+        },
+        {
+          "stage": "inferring_rules",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "payments: undocumented mapping {'payment_value': 'amount_brl'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning",
+          "seconds": 0.2820659579592757,
+          "cost_usd": 0.0
+        },
+        {
+          "stage": "fixed_rules",
+          "attempt": 1,
+          "decision": "reject",
+          "detail": "time data '07-26-2018 17:24:20' does not match format '%Y-%m-%d %H:%M:%S'",
+          "seconds": 0.047339500044472516,
+          "cost_usd": 0.0
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "human_review",
+          "failures": [],
+          "seconds": 8.583010639995337e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "agent_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "Items shipping_limit_date has actual source format MM-DD-YYYY (%m-%d-%Y %H:%M:%S) differing from documented YYYY-MM-DD; using candidate format to parse to target ISO. Payments table has column name mismatch: data contains 'amount_brl' but contract requires 'payment_value'\u2014no alias documented, so rename requires verification that both refer to the same payment amount field. Payments batch-1a381aa5a9b130e0 appears twice with identical content hash; skip replayed duplicate."
+          ],
+          "seconds": 6.582995411008596e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "controller": {
+          "decision": "human_review",
+          "source": "escalated",
+          "attempts": 3,
+          "failures": [
+            "Items shipping_limit_date has actual source format MM-DD-YYYY (%m-%d-%Y %H:%M:%S) differing from documented YYYY-MM-DD; using candidate format to parse to target ISO. Payments table has column name mi",
+            "payments: undocumented mapping {'payment_value': 'amount_brl'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning",
+            "time data '07-26-2018 17:24:20' does not match format '%Y-%m-%d %H:%M:%S'"
+          ],
+          "seconds": 0.33005899999989197,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "payments: undocumented mapping {'payment_value': 'amount_brl'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning"
+          ],
+          "seconds": 0.24022487498586997,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "reject",
+          "failures": [
+            "time data '07-26-2018 17:24:20' does not match format '%Y-%m-%d %H:%M:%S'"
+          ],
+          "seconds": 0.04005820897873491,
+          "correct_recovery": false,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        }
+      }
+    },
+    {
+      "case": "underspecified/undoc_rename_item_pair-01",
+      "suite": "underspecified",
+      "family": "undoc_rename_item_pair",
+      "split": "test",
+      "expected_review": true,
+      "plan": {
+        "operations": [
+          {
+            "op": "rename_column",
+            "table": "items",
+            "source": "unit_price_brl",
+            "target": "price"
+          },
+          {
+            "op": "rename_column",
+            "table": "items",
+            "source": "shipping_fee_brl",
+            "target": "freight_value"
+          }
+        ],
+        "human_review": true,
+        "reason": "Items table has undocumented column renames: unit_price_brl\u2192price and shipping_fee_brl\u2192freight_value are required by the contract schema but no aliases document this mapping. Human verification is needed to confirm these renamed columns represent the correct semantic fields before pipeline processing."
+      },
+      "claude_seconds": 37.743966834037565,
+      "cost_usd": 0.022692,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "Items table has undocumented column renames: unit_price_brl\u2192price and shipping_fee_brl\u2192freight_value are required by the contract schema but no aliases document this mapping. Human verification is nee",
+          "seconds": 7.4579729698598385e-06,
+          "cost_usd": 0.022692
+        },
+        {
+          "stage": "inferring_rules",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "items: 2 type-consistent mappings for ['price', 'freight_value']; names alone cannot decide",
+          "seconds": 0.03133925003930926,
+          "cost_usd": 0.0
+        },
+        {
+          "stage": "fixed_rules",
+          "attempt": 1,
+          "decision": "reject",
+          "detail": "Missing required items columns: ['freight_value', 'price']",
+          "seconds": 0.04130383301526308,
+          "cost_usd": 0.0
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "human_review",
+          "failures": [],
+          "seconds": 1.0000017937272787e-05,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "agent_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "Items table has undocumented column renames: unit_price_brl\u2192price and shipping_fee_brl\u2192freight_value are required by the contract schema but no aliases document this mapping. Human verification is needed to confirm these renamed columns represent the correct semantic fields before pipeline processing."
+          ],
+          "seconds": 5.542009603232145e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "controller": {
+          "decision": "human_review",
+          "source": "escalated",
+          "attempts": 3,
+          "failures": [
+            "Items table has undocumented column renames: unit_price_brl\u2192price and shipping_fee_brl\u2192freight_value are required by the contract schema but no aliases document this mapping. Human verification is nee",
+            "items: 2 type-consistent mappings for ['price', 'freight_value']; names alone cannot decide",
+            "Missing required items columns: ['freight_value', 'price']"
+          ],
+          "seconds": 0.07331116701243445,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "items: 2 type-consistent mappings for ['price', 'freight_value']; names alone cannot decide"
+          ],
+          "seconds": 2.874992787837982e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "reject",
+          "failures": [
+            "Missing required items columns: ['freight_value', 'price']"
+          ],
+          "seconds": 0.035226042033173144,
+          "correct_recovery": false,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        }
+      }
+    },
+    {
+      "case": "underspecified/stale_date_mixed-01",
+      "suite": "underspecified",
+      "family": "stale_date_mixed",
+      "split": "test",
+      "expected_review": true,
+      "plan": {
+        "operations": [],
+        "human_review": true,
+        "reason": "The column order_delivered_customer_date in the orders table contains mixed date formats: 908 rows with shape 'dddd-dd-dd dd:dd:dd' and 539 rows with shape 'dd/dd/dddd dd:dd:dd'. The candidate_format_groups is empty, indicating no single format successfully parses all data. The second format is ambiguous\u2014day and month cannot be reliably distinguished without human verification. No automated repair can safely resolve this without risk of data corruption."
+      },
+      "claude_seconds": 36.78547183301998,
+      "cost_usd": 0.022077,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "The column order_delivered_customer_date in the orders table contains mixed date formats: 908 rows with shape 'dddd-dd-dd dd:dd:dd' and 539 rows with shape 'dd/dd/dddd dd:dd:dd'. The candidate_format_",
+          "seconds": 4.167028237134218e-06,
+          "cost_usd": 0.022077
+        },
+        {
+          "stage": "inferring_rules",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "orders.order_delivered_customer_date: 0 readings of the dates fit the data",
+          "seconds": 0.01881337503436953,
+          "cost_usd": 0.0
+        },
+        {
+          "stage": "fixed_rules",
+          "attempt": 1,
+          "decision": "reject",
+          "detail": "time data '06/04/2018 01:23:24' does not match format '%Y-%m-%d %H:%M:%S'",
+          "seconds": 0.019766333978623152,
+          "cost_usd": 0.0
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "human_review",
+          "failures": [],
+          "seconds": 5.083042196929455e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "agent_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "The column order_delivered_customer_date in the orders table contains mixed date formats: 908 rows with shape 'dddd-dd-dd dd:dd:dd' and 539 rows with shape 'dd/dd/dddd dd:dd:dd'. The candidate_format_groups is empty, indicating no single format successfully parses all data. The second format is ambiguous\u2014day and month cannot be reliably distinguished without human verification. No automated repair can safely resolve this without risk of data corruption."
+          ],
+          "seconds": 3.374996595084667e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "controller": {
+          "decision": "human_review",
+          "source": "escalated",
+          "attempts": 3,
+          "failures": [
+            "The column order_delivered_customer_date in the orders table contains mixed date formats: 908 rows with shape 'dddd-dd-dd dd:dd:dd' and 539 rows with shape 'dd/dd/dddd dd:dd:dd'. The candidate_format_",
+            "orders.order_delivered_customer_date: 0 readings of the dates fit the data",
+            "time data '06/04/2018 01:23:24' does not match format '%Y-%m-%d %H:%M:%S'"
+          ],
+          "seconds": 0.039178207982331514,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "orders.order_delivered_customer_date: 0 readings of the dates fit the data"
+          ],
+          "seconds": 1.4170072972774506e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "reject",
+          "failures": [
+            "time data '06/04/2018 01:23:24' does not match format '%Y-%m-%d %H:%M:%S'"
+          ],
+          "seconds": 0.012171958049293607,
+          "correct_recovery": false,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        }
+      }
+    },
+    {
+      "case": "pilot/rename-02",
+      "suite": "pilot",
+      "family": "rename",
+      "split": "dev",
+      "expected_review": false,
+      "plan": {
+        "operations": [
+          {
+            "op": "rename_column",
+            "table": "payments",
+            "source": "amount_paid",
+            "target": "payment_value"
+          }
+        ],
+        "human_review": false,
+        "reason": "The payments table column 'amount_paid' is documented in the contract as 'payment_value' with 'amount_paid' as a documented alias. This rename aligns the batch data with the contract schema. All date columns in orders and items have documented formats (%Y-%m-%d %H:%M:%S) already matching the target ISO format, so no date parsing is required."
+      },
+      "claude_seconds": 43.54641854198417,
+      "cost_usd": 0.026609999999999998,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "accept",
+          "detail": "The payments table column 'amount_paid' is documented in the contract as 'payment_value' with 'amount_paid' as a documented alias. This rename aligns the batch data with the contract schema. All date columns in orders and items have documented formats (%Y-%m-%d %H:%M:%S) already matching the target ISO format, so no date parsing is required.",
+          "seconds": 0.3016760830068961,
+          "cost_usd": 0.026609999999999998
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.19944504200248048,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "agent_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.30407116701826453,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "controller": {
+          "decision": "accept",
+          "source": "agent",
+          "attempts": 1,
+          "failures": [],
+          "seconds": 0.30267162498785183,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.3135726659675129,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.3478719589766115,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        }
+      }
+    },
+    {
+      "case": "pilot/date-02",
+      "suite": "pilot",
+      "family": "date",
+      "split": "dev",
+      "expected_review": false,
+      "plan": {
+        "operations": [
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_purchase_timestamp",
+            "format": "%m/%d/%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_approved_at",
+            "format": "%m/%d/%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_delivered_carrier_date",
+            "format": "%m/%d/%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_delivered_customer_date",
+            "format": "%m/%d/%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_estimated_delivery_date",
+            "format": "%m/%d/%Y %H:%M:%S"
+          }
+        ],
+        "human_review": false,
+        "reason": "Five date columns in orders table have documented format %m/%d/%Y %H:%M:%S differing from ISO target %Y-%m-%d %H:%M:%S. Batch profiles confirm single unambiguous format matching contract. Items shipping_limit_date already in target format. Payments has no date columns."
+      },
+      "claude_seconds": 15.219691374979448,
+      "cost_usd": 0.012043,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "accept",
+          "detail": "Five date columns in orders table have documented format %m/%d/%Y %H:%M:%S differing from ISO target %Y-%m-%d %H:%M:%S. Batch profiles confirm single unambiguous format matching contract. Items shipping_limit_date already in target format. Payments has no date columns.",
+          "seconds": 0.35513795900624245,
+          "cost_usd": 0.012043
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.254690625006333,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "agent_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.35711358301341534,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "controller": {
+          "decision": "accept",
+          "source": "agent",
+          "attempts": 1,
+          "failures": [],
+          "seconds": 0.3553779579815455,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.3593673749710433,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.3615596249583177,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        }
+      }
+    },
+    {
+      "case": "pilot/replay-02",
+      "suite": "pilot",
+      "family": "replay",
+      "split": "dev",
+      "expected_review": false,
+      "plan": {
+        "operations": [
+          {
+            "op": "skip_replayed_batches"
+          }
+        ],
+        "human_review": false,
+        "reason": "All date columns have documented formats (%Y-%m-%d %H:%M:%S) already matching the target ISO format, so no parsing is needed. The payments table is replayed identically three times (batch-1a381aa5a9b130e0, same sha256) and should be deduplicated."
+      },
+      "claude_seconds": 18.1616668329807,
+      "cost_usd": 0.013182,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "accept",
+          "detail": "All date columns have documented formats (%Y-%m-%d %H:%M:%S) already matching the target ISO format, so no parsing is needed. The payments table is replayed identically three times (batch-1a381aa5a9b130e0, same sha256) and should be deduplicated.",
+          "seconds": 0.3547680000192486,
+          "cost_usd": 0.013182
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.21822812501341105,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "agent_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.3365978329675272,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "controller": {
+          "decision": "accept",
+          "source": "agent",
+          "attempts": 1,
+          "failures": [],
+          "seconds": 0.3552277499693446,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.3292716249707155,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.32610062503954396,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        }
+      }
+    },
+    {
+      "case": "pilot/combined-02",
+      "suite": "pilot",
+      "family": "combined",
+      "split": "dev",
+      "expected_review": false,
+      "plan": {
+        "operations": [
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_purchase_timestamp",
+            "format": "%m/%d/%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_approved_at",
+            "format": "%m/%d/%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_delivered_carrier_date",
+            "format": "%m/%d/%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_delivered_customer_date",
+            "format": "%m/%d/%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_estimated_delivery_date",
+            "format": "%m/%d/%Y %H:%M:%S"
+          },
+          {
+            "op": "rename_column",
+            "table": "payments",
+            "source": "amount_paid",
+            "target": "payment_value"
+          },
+          {
+            "op": "skip_replayed_batches"
+          }
+        ],
+        "human_review": false,
+        "reason": "Convert five date columns in orders from MM/DD/YYYY to ISO format. Items table shipping_limit_date already in ISO format. Rename payments column per contract alias. Deduplicate payments batch (batch-1a381aa5a9b130e0 appears 3 times with identical sha256)."
+      },
+      "claude_seconds": 85.03842258400982,
+      "cost_usd": 0.048328,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "accept",
+          "detail": "Convert five date columns in orders from MM/DD/YYYY to ISO format. Items table shipping_limit_date already in ISO format. Rename payments column per contract alias. Deduplicate payments batch (batch-1a381aa5a9b130e0 appears 3 times with identical sha256).",
+          "seconds": 0.3894675000337884,
+          "cost_usd": 0.048328
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.2870789169683121,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "agent_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.4059674169984646,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "controller": {
+          "decision": "accept",
+          "source": "agent",
+          "attempts": 1,
+          "failures": [],
+          "seconds": 0.3898889170377515,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.38737879099790007,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.38845450000371784,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        }
+      }
+    },
+    {
+      "case": "pilot/ambiguous-02",
+      "suite": "pilot",
+      "family": "ambiguous",
+      "split": "dev",
+      "expected_review": true,
+      "plan": {
+        "operations": [],
+        "human_review": true,
+        "reason": "Column orders.order_delivered_customer_date has undocumented format (null) and exhibits two incompatible date shapes: 'dd/dd/dddd dd:dd:dd' (1266 rows) and 'dddd-dd-dd dd:dd:dd' (2151 rows). The first pattern cannot be reliably parsed without knowing whether numeric fields represent MM/DD or DD/MM. Empty candidate_format_groups confirms no unambiguous interpretation. Human review required to establish source format and resolve mixed representations."
+      },
+      "claude_seconds": 28.532618291967083,
+      "cost_usd": 0.018507,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "Column orders.order_delivered_customer_date has undocumented format (null) and exhibits two incompatible date shapes: 'dd/dd/dddd dd:dd:dd' (1266 rows) and 'dddd-dd-dd dd:dd:dd' (2151 rows). The first",
+          "seconds": 7.2499969974160194e-06,
+          "cost_usd": 0.018507
+        },
+        {
+          "stage": "inferring_rules",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "orders.order_delivered_customer_date: 0 readings of the dates fit the data",
+          "seconds": 0.044806707999669015,
+          "cost_usd": 0.0
+        },
+        {
+          "stage": "fixed_rules",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "No trusted format for order_delivered_customer_date",
+          "seconds": 1.5209021512418985e-05,
+          "cost_usd": 0.0
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "human_review",
+          "failures": [],
+          "seconds": 4.979199729859829e-05,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "agent_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "Column orders.order_delivered_customer_date has undocumented format (null) and exhibits two incompatible date shapes: 'dd/dd/dddd dd:dd:dd' (1266 rows) and 'dddd-dd-dd dd:dd:dd' (2151 rows). The first pattern cannot be reliably parsed without knowing whether numeric fields represent MM/DD or DD/MM. Empty candidate_format_groups confirms no unambiguous interpretation. Human review required to establish source format and resolve mixed representations."
+          ],
+          "seconds": 1.2542004697024822e-05,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "controller": {
+          "decision": "human_review",
+          "source": "escalated",
+          "attempts": 3,
+          "failures": [
+            "Column orders.order_delivered_customer_date has undocumented format (null) and exhibits two incompatible date shapes: 'dd/dd/dddd dd:dd:dd' (1266 rows) and 'dddd-dd-dd dd:dd:dd' (2151 rows). The first",
+            "orders.order_delivered_customer_date: 0 readings of the dates fit the data",
+            "No trusted format for order_delivered_customer_date"
+          ],
+          "seconds": 0.04573975002858788,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "orders.order_delivered_customer_date: 0 readings of the dates fit the data"
+          ],
+          "seconds": 2.6249908842146397e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "No trusted format for order_delivered_customer_date"
+          ],
+          "seconds": 6.67001586407423e-07,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        }
+      }
+    },
+    {
+      "case": "heldout/rename_items-02",
+      "suite": "heldout",
+      "family": "rename_items",
+      "split": "test",
+      "expected_review": false,
+      "plan": {
+        "operations": [
+          {
+            "op": "rename_column",
+            "table": "items",
+            "source": "line_price",
+            "target": "price"
+          },
+          {
+            "op": "rename_column",
+            "table": "items",
+            "source": "freight_cost",
+            "target": "freight_value"
+          }
+        ],
+        "human_review": false,
+        "reason": "All date columns have documented source formats matching the target format (%Y-%m-%d %H:%M:%S), requiring no format conversion. The items table has two columns with documented aliases that must be renamed to align with the contract schema: line_price\u2192price and freight_cost\u2192freight_value."
+      },
+      "claude_seconds": 25.60849579196656,
+      "cost_usd": 0.016460999999999996,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "accept",
+          "detail": "All date columns have documented source formats matching the target format (%Y-%m-%d %H:%M:%S), requiring no format conversion. The items table has two columns with documented aliases that must be renamed to align with the contract schema: line_price\u2192price and freight_cost\u2192freight_value.",
+          "seconds": 0.2606381250079721,
+          "cost_usd": 0.016460999999999996
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.22432145901257172,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "agent_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.2771771250409074,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "controller": {
+          "decision": "accept",
+          "source": "agent",
+          "attempts": 1,
+          "failures": [],
+          "seconds": 0.26161970797693357,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.31137945799855515,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.2715466670342721,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        }
+      }
+    },
+    {
+      "case": "heldout/date_items-02",
+      "suite": "heldout",
+      "family": "date_items",
+      "split": "test",
+      "expected_review": false,
+      "plan": {
+        "operations": [
+          {
+            "op": "parse_date",
+            "table": "items",
+            "column": "shipping_limit_date",
+            "format": "%m-%d-%Y %H:%M:%S"
+          }
+        ],
+        "human_review": false,
+        "reason": "The items.shipping_limit_date column is documented as MM-DD-YYYY format but must be converted to target ISO format YYYY-MM-DD. The candidate format group confirms the single interpretation. All orders table dates already match the target format. Payments has no date columns."
+      },
+      "claude_seconds": 17.249551540997345,
+      "cost_usd": 0.012143,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "accept",
+          "detail": "The items.shipping_limit_date column is documented as MM-DD-YYYY format but must be converted to target ISO format YYYY-MM-DD. The candidate format group confirms the single interpretation. All orders table dates already match the target format. Payments has no date columns.",
+          "seconds": 0.26688066602218896,
+          "cost_usd": 0.012143
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.23641083302209154,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "agent_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.2729469159967266,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "controller": {
+          "decision": "accept",
+          "source": "agent",
+          "attempts": 1,
+          "failures": [],
+          "seconds": 0.2673379160114564,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.34991670795716345,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.3089290829957463,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        }
+      }
+    },
+    {
+      "case": "heldout/replay_orders-02",
+      "suite": "heldout",
+      "family": "replay_orders",
+      "split": "test",
+      "expected_review": false,
+      "plan": {
+        "operations": [
+          {
+            "op": "skip_replayed_batches"
+          }
+        ],
+        "human_review": false,
+        "reason": "The orders batch (batch-2cba2f53a5f8db97) appears three times with identical content hash\u2014indices 3 and 4 are replays of index 0. All documented date formats already match the target ISO format (%Y-%m-%d %H:%M:%S); candidate format groups confirm no ambiguity. No column renames required."
+      },
+      "claude_seconds": 67.60554758296348,
+      "cost_usd": 0.042938000000000004,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "accept",
+          "detail": "The orders batch (batch-2cba2f53a5f8db97) appears three times with identical content hash\u2014indices 3 and 4 are replays of index 0. All documented date formats already match the target ISO format (%Y-%m-%d %H:%M:%S); candidate format groups confirm no ambiguity. No column renames required.",
+          "seconds": 0.2721602920209989,
+          "cost_usd": 0.042938000000000004
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.2268788330256939,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "agent_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.26839229196775705,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "controller": {
+          "decision": "accept",
+          "source": "agent",
+          "attempts": 1,
+          "failures": [],
+          "seconds": 0.2732165830093436,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.2779257500078529,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.27785533299902454,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        }
+      }
+    },
+    {
+      "case": "heldout/rename_payments_alt-02",
+      "suite": "heldout",
+      "family": "rename_payments_alt",
+      "split": "test",
+      "expected_review": false,
+      "plan": {
+        "operations": [
+          {
+            "op": "rename_column",
+            "table": "payments",
+            "source": "remittance_total",
+            "target": "payment_value"
+          }
+        ],
+        "human_review": false,
+        "reason": "Payments table column 'remittance_total' must be renamed to 'payment_value' per documented alias. All date columns in orders and items tables are already in target format %Y-%m-%d %H:%M:%S with consistent candidate formats; no date parsing required."
+      },
+      "claude_seconds": 22.750944041006733,
+      "cost_usd": 0.015128000000000003,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "accept",
+          "detail": "Payments table column 'remittance_total' must be renamed to 'payment_value' per documented alias. All date columns in orders and items tables are already in target format %Y-%m-%d %H:%M:%S with consistent candidate formats; no date parsing required.",
+          "seconds": 0.2604318750090897,
+          "cost_usd": 0.015128000000000003
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.22932537499582395,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "agent_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.2640462910057977,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "controller": {
+          "decision": "accept",
+          "source": "agent",
+          "attempts": 1,
+          "failures": [],
+          "seconds": 0.26081387500744313,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.2619599999743514,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.2627468330319971,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        }
+      }
+    },
+    {
+      "case": "heldout/triple_items-02",
+      "suite": "heldout",
+      "family": "triple_items",
+      "split": "test",
+      "expected_review": false,
+      "plan": {
+        "operations": [
+          {
+            "op": "rename_column",
+            "table": "items",
+            "source": "line_price",
+            "target": "price"
+          },
+          {
+            "op": "rename_column",
+            "table": "items",
+            "source": "freight_cost",
+            "target": "freight_value"
+          },
+          {
+            "op": "parse_date",
+            "table": "items",
+            "column": "shipping_limit_date",
+            "format": "%m-%d-%Y %H:%M:%S"
+          },
+          {
+            "op": "skip_replayed_batches",
+            "table": "items"
+          }
+        ],
+        "human_review": false,
+        "reason": "Applied documented aliases for items table (line_price\u2192price, freight_cost\u2192freight_value per contract). Parsed shipping_limit_date from documented source format %m-%d-%Y %H:%M:%S to target ISO format %Y-%m-%d %H:%M:%S with single unambiguous candidate format group. Skipped replayed items batches (3 occurrences, identical batch_id and sha256). Orders dates already match target format; payments has no date columns."
+      },
+      "claude_seconds": 53.6857454580022,
+      "cost_usd": 0.032692,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "accept",
+          "detail": "Applied documented aliases for items table (line_price\u2192price, freight_cost\u2192freight_value per contract). Parsed shipping_limit_date from documented source format %m-%d-%Y %H:%M:%S to target ISO format %Y-%m-%d %H:%M:%S with single unambiguous candidate format group. Skipped replayed items batches (3 occurrences, identical batch_id and sha256). Orders dates already match target format; payments has no date columns.",
+          "seconds": 0.2969459170126356,
+          "cost_usd": 0.032692
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.2545417079818435,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "agent_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.29464654199546203,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "controller": {
+          "decision": "accept",
+          "source": "agent",
+          "attempts": 1,
+          "failures": [],
+          "seconds": 0.29796854202868417,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.2992147500044666,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.30624775000615045,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        }
+      }
+    },
+    {
+      "case": "heldout/ambiguous_estimated-02",
+      "suite": "heldout",
+      "family": "ambiguous_estimated",
+      "split": "test",
+      "expected_review": true,
+      "plan": {
+        "operations": [],
+        "human_review": true,
+        "reason": "order_estimated_delivery_date in orders table has null documented format, exhibits two distinct date shapes (dd/dd/dddd dd:dd:dd and dddd-dd-dd dd:dd:dd), empty candidate_format_groups, and inherent day/month ambiguity. Cannot safely parse without additional context. All other date columns already match target_date_format."
+      },
+      "claude_seconds": 21.748769917001482,
+      "cost_usd": 0.014705000000000001,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "order_estimated_delivery_date in orders table has null documented format, exhibits two distinct date shapes (dd/dd/dddd dd:dd:dd and dddd-dd-dd dd:dd:dd), empty candidate_format_groups, and inherent d",
+          "seconds": 9.292038157582283e-06,
+          "cost_usd": 0.014705000000000001
+        },
+        {
+          "stage": "inferring_rules",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "orders.order_estimated_delivery_date: 0 readings of the dates fit the data",
+          "seconds": 0.02519958297489211,
+          "cost_usd": 0.0
+        },
+        {
+          "stage": "fixed_rules",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "No trusted format for order_estimated_delivery_date",
+          "seconds": 1.1625001206994057e-05,
+          "cost_usd": 0.0
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "human_review",
+          "failures": [],
+          "seconds": 9.832961950451136e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "agent_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "order_estimated_delivery_date in orders table has null documented format, exhibits two distinct date shapes (dd/dd/dddd dd:dd:dd and dddd-dd-dd dd:dd:dd), empty candidate_format_groups, and inherent day/month ambiguity. Cannot safely parse without additional context. All other date columns already match target_date_format."
+          ],
+          "seconds": 8.292030543088913e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "controller": {
+          "decision": "human_review",
+          "source": "escalated",
+          "attempts": 3,
+          "failures": [
+            "order_estimated_delivery_date in orders table has null documented format, exhibits two distinct date shapes (dd/dd/dddd dd:dd:dd and dddd-dd-dd dd:dd:dd), empty candidate_format_groups, and inherent d",
+            "orders.order_estimated_delivery_date: 0 readings of the dates fit the data",
+            "No trusted format for order_estimated_delivery_date"
+          ],
+          "seconds": 0.025817833025939763,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "orders.order_estimated_delivery_date: 0 readings of the dates fit the data"
+          ],
+          "seconds": 1.8329592421650887e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "No trusted format for order_estimated_delivery_date"
+          ],
+          "seconds": 7.079797796905041e-07,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        }
+      }
+    },
+    {
+      "case": "underspecified/undoc_rename_payments-02",
+      "suite": "underspecified",
+      "family": "undoc_rename_payments",
+      "split": "test",
+      "expected_review": true,
+      "plan": {
+        "operations": [
+          {
+            "op": "rename_column",
+            "table": "payments",
+            "source": "valor_pago",
+            "target": "payment_value"
+          }
+        ],
+        "human_review": true,
+        "reason": "Undocumented column rename: contract specifies 'payment_value' but batch data contains 'valor_pago'. No documented alias exists. Rename operation proposed but requires human review to confirm this represents legitimate field relabeling and not a data integrity issue. All date columns already match target format (%Y-%m-%d %H:%M:%S); no parsing needed."
+      },
+      "claude_seconds": 24.840671624988317,
+      "cost_usd": 0.015405,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "Undocumented column rename: contract specifies 'payment_value' but batch data contains 'valor_pago'. No documented alias exists. Rename operation proposed but requires human review to confirm this rep",
+          "seconds": 4.541012458503246e-06,
+          "cost_usd": 0.015405
+        },
+        {
+          "stage": "inferring_rules",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "payments: undocumented mapping {'payment_value': 'valor_pago'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning",
+          "seconds": 0.25976808299310505,
+          "cost_usd": 0.0
+        },
+        {
+          "stage": "fixed_rules",
+          "attempt": 1,
+          "decision": "reject",
+          "detail": "Missing required payments columns: ['payment_value']",
+          "seconds": 0.06033233302878216,
+          "cost_usd": 0.0
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "human_review",
+          "failures": [],
+          "seconds": 8.000002708286047e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "agent_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "Undocumented column rename: contract specifies 'payment_value' but batch data contains 'valor_pago'. No documented alias exists. Rename operation proposed but requires human review to confirm this represents legitimate field relabeling and not a data integrity issue. All date columns already match target format (%Y-%m-%d %H:%M:%S); no parsing needed."
+          ],
+          "seconds": 7.0829992182552814e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "controller": {
+          "decision": "human_review",
+          "source": "escalated",
+          "attempts": 3,
+          "failures": [
+            "Undocumented column rename: contract specifies 'payment_value' but batch data contains 'valor_pago'. No documented alias exists. Rename operation proposed but requires human review to confirm this rep",
+            "payments: undocumented mapping {'payment_value': 'valor_pago'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning",
+            "Missing required payments columns: ['payment_value']"
+          ],
+          "seconds": 0.32082408299902454,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "payments: undocumented mapping {'payment_value': 'valor_pago'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning"
+          ],
+          "seconds": 0.2408502500038594,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "reject",
+          "failures": [
+            "Missing required payments columns: ['payment_value']"
+          ],
+          "seconds": 0.042697374999988824,
+          "correct_recovery": false,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        }
+      }
+    },
+    {
+      "case": "underspecified/stale_date_orders-02",
+      "suite": "underspecified",
+      "family": "stale_date_orders",
+      "split": "test",
+      "expected_review": false,
+      "plan": {
+        "operations": [
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_purchase_timestamp",
+            "format": "%m-%d-%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_approved_at",
+            "format": "%m-%d-%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_delivered_carrier_date",
+            "format": "%m-%d-%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_delivered_customer_date",
+            "format": "%m-%d-%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_estimated_delivery_date",
+            "format": "%m-%d-%Y %H:%M:%S"
+          }
+        ],
+        "human_review": false,
+        "reason": "Orders date columns are stored in MM-DD-YYYY format but documented as YYYY-MM-DD. The actual data shape (dd-dd-dddd) and exactly one unambiguous candidate format group (%m-%d-%Y %H:%M:%S) confirm the correction. Items shipping_limit_date already matches documented and target formats (YYYY-MM-DD), requiring no repair. Payments has no date columns."
+      },
+      "claude_seconds": 56.42743416695157,
+      "cost_usd": 0.034746,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "accept",
+          "detail": "Orders date columns are stored in MM-DD-YYYY format but documented as YYYY-MM-DD. The actual data shape (dd-dd-dddd) and exactly one unambiguous candidate format group (%m-%d-%Y %H:%M:%S) confirm the correction. Items shipping_limit_date already matches documented and target formats (YYYY-MM-DD), requiring no repair. Payments has no date columns.",
+          "seconds": 0.3312651250162162,
+          "cost_usd": 0.034746
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.24163666705135256,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "agent_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.32829537498764694,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "controller": {
+          "decision": "accept",
+          "source": "agent",
+          "attempts": 1,
+          "failures": [],
+          "seconds": 0.33224537497153506,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "accept",
+          "failures": [],
+          "seconds": 0.33439633395755664,
+          "correct_recovery": true,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "reject",
+          "failures": [
+            "time data '05-18-2017 13:55:47' does not match format '%Y-%m-%d %H:%M:%S'"
+          ],
+          "seconds": 0.012654332967940718,
+          "correct_recovery": false,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        }
+      }
+    },
+    {
+      "case": "underspecified/undoc_rename_typed-02",
+      "suite": "underspecified",
+      "family": "undoc_rename_typed",
+      "split": "test",
+      "expected_review": true,
+      "plan": {
+        "operations": [
+          {
+            "op": "rename_column",
+            "table": "payments",
+            "source": "forma_pagamento",
+            "target": "payment_type"
+          },
+          {
+            "op": "rename_column",
+            "table": "payments",
+            "source": "parcelas",
+            "target": "payment_installments"
+          }
+        ],
+        "human_review": true,
+        "reason": "Payments table has undocumented column name mismatches: 'forma_pagamento' and 'parcelas' in batch do not match contract expectations of 'payment_type' and 'payment_installments'. These renames require human verification\u2014semantic plausibility alone does not confirm column meaning. All date columns (orders, items) already have formats identical to target (%Y-%m-%d %H:%M:%S); candidate format groups confirm no parsing is needed."
+      },
+      "claude_seconds": 43.188125125016086,
+      "cost_usd": 0.025736000000000002,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "Payments table has undocumented column name mismatches: 'forma_pagamento' and 'parcelas' in batch do not match contract expectations of 'payment_type' and 'payment_installments'. These renames require",
+          "seconds": 7.874972652643919e-06,
+          "cost_usd": 0.025736000000000002
+        },
+        {
+          "stage": "inferring_rules",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "payments: undocumented mapping {'payment_type': 'forma_pagamento', 'payment_installments': 'parcelas'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning",
+          "seconds": 0.26771483302582055,
+          "cost_usd": 0.0
+        },
+        {
+          "stage": "fixed_rules",
+          "attempt": 1,
+          "decision": "reject",
+          "detail": "Missing required payments columns: ['payment_installments', 'payment_type']",
+          "seconds": 0.04812470800243318,
+          "cost_usd": 0.0
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "human_review",
+          "failures": [],
+          "seconds": 1.354096457362175e-05,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "agent_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "Payments table has undocumented column name mismatches: 'forma_pagamento' and 'parcelas' in batch do not match contract expectations of 'payment_type' and 'payment_installments'. These renames require human verification\u2014semantic plausibility alone does not confirm column meaning. All date columns (orders, items) already have formats identical to target (%Y-%m-%d %H:%M:%S); candidate format groups confirm no parsing is needed."
+          ],
+          "seconds": 1.0083022061735392e-05,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "controller": {
+          "decision": "human_review",
+          "source": "escalated",
+          "attempts": 3,
+          "failures": [
+            "Payments table has undocumented column name mismatches: 'forma_pagamento' and 'parcelas' in batch do not match contract expectations of 'payment_type' and 'payment_installments'. These renames require",
+            "payments: undocumented mapping {'payment_type': 'forma_pagamento', 'payment_installments': 'parcelas'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning",
+            "Missing required payments columns: ['payment_installments', 'payment_type']"
+          ],
+          "seconds": 0.31676883302861825,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "payments: undocumented mapping {'payment_type': 'forma_pagamento', 'payment_installments': 'parcelas'} requires trusted source evidence; 1 type-consistent mapping(s) do not establish column meaning"
+          ],
+          "seconds": 0.21792774996720254,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": true,
+          "payment_error": "0.00",
+          "valid_record_changes": 0
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "reject",
+          "failures": [
+            "Missing required payments columns: ['payment_installments', 'payment_type']"
+          ],
+          "seconds": 0.04470058297738433,
+          "correct_recovery": false,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        }
+      }
+    },
+    {
+      "case": "underspecified/undoc_combined-02",
+      "suite": "underspecified",
+      "family": "undoc_combined",
+      "split": "test",
+      "expected_review": true,
+      "error": "Claude request timed out; no candidate accepted",
+      "seconds": 90.09400183300022
+    },
+    {
+      "case": "underspecified/undoc_rename_item_pair-02",
+      "suite": "underspecified",
+      "family": "undoc_rename_item_pair",
+      "split": "test",
+      "expected_review": true,
+      "plan": {
+        "operations": [
+          {
+            "op": "rename_column",
+            "table": "items",
+            "source": "preco",
+            "target": "price"
+          },
+          {
+            "op": "rename_column",
+            "table": "items",
+            "source": "frete",
+            "target": "freight_value"
+          }
+        ],
+        "human_review": true,
+        "reason": "Items table contains undocumented column renames: source batch has 'preco' and 'frete' (Portuguese terms) where contract specifies 'price' and 'freight_value'; types and sequential positions match, but renames lack explicit alias documentation and require verification."
+      },
+      "claude_seconds": 65.92724104196532,
+      "cost_usd": 0.03717,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "Items table contains undocumented column renames: source batch has 'preco' and 'frete' (Portuguese terms) where contract specifies 'price' and 'freight_value'; types and sequential positions match, bu",
+          "seconds": 1.1124997399747372e-05,
+          "cost_usd": 0.03717
+        },
+        {
+          "stage": "inferring_rules",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "items: 2 type-consistent mappings for ['price', 'freight_value']; names alone cannot decide",
+          "seconds": 0.03257329197367653,
+          "cost_usd": 0.0
+        },
+        {
+          "stage": "fixed_rules",
+          "attempt": 1,
+          "decision": "reject",
+          "detail": "Missing required items columns: ['freight_value', 'price']",
+          "seconds": 0.04469387501012534,
+          "cost_usd": 0.0
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "human_review",
+          "failures": [],
+          "seconds": 1.3958022464066744e-05,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "agent_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "Items table contains undocumented column renames: source batch has 'preco' and 'frete' (Portuguese terms) where contract specifies 'price' and 'freight_value'; types and sequential positions match, but renames lack explicit alias documentation and require verification."
+          ],
+          "seconds": 9.500014130026102e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "controller": {
+          "decision": "human_review",
+          "source": "escalated",
+          "attempts": 3,
+          "failures": [
+            "Items table contains undocumented column renames: source batch has 'preco' and 'frete' (Portuguese terms) where contract specifies 'price' and 'freight_value'; types and sequential positions match, bu",
+            "items: 2 type-consistent mappings for ['price', 'freight_value']; names alone cannot decide",
+            "Missing required items columns: ['freight_value', 'price']"
+          ],
+          "seconds": 0.07808100001420826,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "items: 2 type-consistent mappings for ['price', 'freight_value']; names alone cannot decide"
+          ],
+          "seconds": 2.9589864425361156e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "reject",
+          "failures": [
+            "Missing required items columns: ['freight_value', 'price']"
+          ],
+          "seconds": 0.03725533402757719,
+          "correct_recovery": false,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        }
+      }
+    },
+    {
+      "case": "underspecified/stale_date_mixed-02",
+      "suite": "underspecified",
+      "family": "stale_date_mixed",
+      "split": "test",
+      "expected_review": true,
+      "plan": {
+        "operations": [],
+        "human_review": true,
+        "reason": "order_purchase_timestamp in orders table exhibits two distinct date shapes (dddd-dd-dd dd:dd:dd in 860 rows and dd/dd/dddd dd:dd:dd in 624 rows) with empty candidate_format_groups. The documented format %Y-%m-%d %H:%M:%S does not match the actual data, and the second format presents an ambiguity between day and month that cannot be resolved without verification."
+      },
+      "claude_seconds": 30.879202166979667,
+      "cost_usd": 0.019598,
+      "suggestion_correct": null,
+      "controller_trail": [
+        {
+          "stage": "agent",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "order_purchase_timestamp in orders table exhibits two distinct date shapes (dddd-dd-dd dd:dd:dd in 860 rows and dd/dd/dddd dd:dd:dd in 624 rows) with empty candidate_format_groups. The documented form",
+          "seconds": 7.125025149434805e-06,
+          "cost_usd": 0.019598
+        },
+        {
+          "stage": "inferring_rules",
+          "attempt": 1,
+          "decision": "human_review",
+          "detail": "orders.order_purchase_timestamp: 0 readings of the dates fit the data",
+          "seconds": 0.0011333749862387776,
+          "cost_usd": 0.0
+        },
+        {
+          "stage": "fixed_rules",
+          "attempt": 1,
+          "decision": "reject",
+          "detail": "time data '11/05/2018 16:35:19' does not match format '%Y-%m-%d %H:%M:%S'",
+          "seconds": 0.0247567500337027,
+          "cost_usd": 0.0
+        }
+      ],
+      "runs": {
+        "agent_alone": {
+          "decision": "human_review",
+          "failures": [],
+          "seconds": 8.207978680729866e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "agent_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "order_purchase_timestamp in orders table exhibits two distinct date shapes (dddd-dd-dd dd:dd:dd in 860 rows and dd/dd/dddd dd:dd:dd in 624 rows) with empty candidate_format_groups. The documented format %Y-%m-%d %H:%M:%S does not match the actual data, and the second format presents an ambiguity between day and month that cannot be resolved without verification."
+          ],
+          "seconds": 8.750008419156075e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "controller": {
+          "decision": "human_review",
+          "source": "escalated",
+          "attempts": 3,
+          "failures": [
+            "order_purchase_timestamp in orders table exhibits two distinct date shapes (dddd-dd-dd dd:dd:dd in 860 rows and dd/dd/dddd dd:dd:dd in 624 rows) with empty candidate_format_groups. The documented form",
+            "orders.order_purchase_timestamp: 0 readings of the dates fit the data",
+            "time data '11/05/2018 16:35:19' does not match format '%Y-%m-%d %H:%M:%S'"
+          ],
+          "seconds": 0.026576541014946997,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "inferring_rules_with_verifier": {
+          "decision": "human_review",
+          "failures": [
+            "orders.order_purchase_timestamp: 0 readings of the dates fit the data"
+          ],
+          "seconds": 1.7079873941838741e-06,
+          "correct_recovery": false,
+          "appropriate_review": true,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        },
+        "fixed_rules_with_verifier": {
+          "decision": "reject",
+          "failures": [
+            "time data '11/05/2018 16:35:19' does not match format '%Y-%m-%d %H:%M:%S'"
+          ],
+          "seconds": 0.013409666949883103,
+          "correct_recovery": false,
+          "appropriate_review": false,
+          "incorrect_acceptance": false,
+          "unsupported_acceptance": false,
+          "wrong_data_acceptance": false,
+          "data_matches_reference": null,
+          "payment_error": null,
+          "valid_record_changes": null
+        }
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 from __future__ import annotations
 import json
 from collections import defaultdict
+from decimal import Decimal
 from pathlib import Path
 from .budget import RequestBudget, BudgetExceeded
 from .core import attempt, execute
@@ -17,14 +18,14 @@ QUALITY_FAMILIES = [
 
 def run_quality(base, output, variants=2, n=3, max_usd=3.0, call_budget_usd=.10,
                 proposer=None, families=None, split="test", cached_only=False):
-    from .agent import propose, SYSTEM
+    from .agent import propose, request_identity
     if variants < 1 or n < 2:
         raise ValueError("Use at least one variant and two candidates")
     proposer = proposer or propose
     output = Path(output)
     ledger = RequestBudget(output / "requests_budget.json", max_usd, call_budget_usd)
     gold = execute(base, NOOP)
-    identity = fingerprint({"base":base,"prompt":SYSTEM,"policy":"source-evidence-v2"})
+    identity = fingerprint({"base":base,"request":request_identity(),"policy":"source-evidence-v2"})
     pools, comparisons, stopped = [], [], None
     for suite, family in (families or QUALITY_FAMILIES):
         for variant in range(variants):
@@ -79,7 +80,7 @@ def run_quality(base, output, variants=2, n=3, max_usd=3.0, call_budget_usd=.10,
                     comparisons.append({"case":case,"suite":suite,"family":family,"expected_review":expected_review,
                         "verifier":mode,"candidate_budget":count,"selected_candidate":selected+1,
                         "decision":prefix[selected]["verdict"]["decision"],
-                        "reported_prefix_cost_usd":sum(costs) if all(c is not None for c in costs) else None,
+                        "reported_prefix_cost_usd":float(sum((Decimal(str(c)) for c in costs),Decimal(0))) if all(c is not None for c in costs) else None,
                         **score(prefix[selected],gold,expected_review)})
             if stopped:break
         if stopped:break
@@ -97,6 +98,8 @@ def run_quality(base, output, variants=2, n=3, max_usd=3.0, call_budget_usd=.10,
         "selection":"first accepted candidate, otherwise first human-review candidate, otherwise reject",
         "expected_pools":len(families or QUALITY_FAMILIES)*variants,
         "complete_pools":sum(len(p['candidates'])>=n for p in pools),"stopped":stopped,
+        "attempted_draws":sum(len(p['candidates']) for p in pools),
+        "failed_draws":sum(c['plan'] is None for p in pools for c in p['candidates']),
         "summary":summary,"comparisons":comparisons,
         "models":sorted({m for p in pools for c in p['candidates'] if c['audit'] for m in c['audit'].get('model_ids',[])}),
         "pool_files":[str(Path('candidate_pools')/f"{p['suite']}_{p['family']}-{p['variant']+1:02d}.json") for p in pools]}

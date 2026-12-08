@@ -4,8 +4,8 @@
     .venv/bin/streamlit run app.py
 
 The UI calls the same functions as the CLI (fault injection, repair rules,
-controller, verifier). It never edits data/ and only appends to
-artifacts/events.jsonl when the retry/fallback controller runs.
+controller, verifier). It never edits data/. Controller events and budget
+metadata are stored under artifacts/; uploaded raw rows stay in session memory.
 """
 from __future__ import annotations
 
@@ -175,34 +175,38 @@ def show_verdict(verdict):
 # ---------------------------------------------------------------- sidebar
 st.sidebar.title("🩺 PipelineMedic")
 st.sidebar.caption("Bounded, independently verified repair of e-commerce data pipelines.")
-split = st.sidebar.selectbox("Data split", ["test", "dev", "all"], help="test: 1,484 orders · dev: 3,516 · all: 5,000")
+split = st.sidebar.selectbox("Demo data split", ["test", "dev", "all"], key="demo_split", help="Bundled demo only: test 1,484 orders · dev 3,516 · all 5,000. Uploaded files use all their records.")
 if not DATA.exists():
     st.error(f"Data not found at `{DATA}`. Run `./run_local.sh prepare --source <olist csvs>`.")
     st.stop()
 claude_available = shutil.which("claude") is not None
 st.sidebar.markdown("**Claude CLI:** " + ("found ✅" if claude_available else "not installed (live mode off)"))
 st.sidebar.divider()
-st.sidebar.markdown("**Clean report** (" + split + " split)")
+st.sidebar.markdown("**Bundled demo reference** (" + split + " split)")
 m = clean_metrics(split)
 st.sidebar.markdown(f"- {m['order_count']:,} orders\n- {money(m['payment_total'])}\n- {pct(m['late_delivery_rate'])} late")
 
-demo_tab, results_tab, dash_tab = st.tabs(["🔧 Live repair demo", "📊 Results", "🖥️ Monitoring dashboard"])
+upload_tab, demo_tab, results_tab, dash_tab = st.tabs(["Upload & check files", "🔧 Live repair demo", "📊 Results", "🖥️ Monitoring dashboard"])
+
+with upload_tab:
+    from pipelinemedic.upload_ui import render_upload_page
+    render_upload_page(clean_bundle("all"))
 
 # ---------------------------------------------------------------- demo
 def demo_page():
     st.header("Break the data, repair it, verify it")
     left, right = st.columns([2, 1])
     suites = ["Pilot", "Held-out", "Under-specified"]
-    suite = left.radio("Fault suite", suites, horizontal=True)
+    suite = left.radio("Fault suite", suites, horizontal=True, key="demo_suite")
     names = [k for k, v in FAULTS.items() if v[0] == suite]
-    fault = left.selectbox("Fault", names, format_func=lambda k: f"{k}: {FAULTS[k][2]}")
-    variant = right.number_input("Variant", 1, 4, 1, help="Each fault has variants with different aliases, formats or repeat counts.") - 1
+    fault = left.selectbox("Fault", names, format_func=lambda k: f"{k}: {FAULTS[k][2]}", key="demo_fault")
+    variant = right.number_input("Variant", 1, 4, 1, key="demo_variant", help="Each fault has variants with different aliases, formats or repeat counts.") - 1
     methods = list(METHODS) if claude_available else list(METHODS)[:3]
-    method = right.selectbox("Repair with", methods, help="\n\n".join(f"**{k}**: {v}" for k, v in METHODS.items()))
+    method = right.selectbox("Repair with", methods, key="demo_method", help="\n\n".join(f"**{k}**: {v}" for k, v in METHODS.items()))
     st.caption(METHODS[method])
 
     key = (split, fault, variant)
-    if st.button("💥 1. Inject the fault", type="primary"):
+    if st.button("💥 1. Inject the fault", type="primary", key="demo_inject"):
         st.session_state["broken"] = (key, FAULTS[fault][1](clean_bundle(split), fault, variant))
         st.session_state.pop("result", None)
 
@@ -226,7 +230,7 @@ def demo_page():
         st.warning("The pipeline runs without an error, but the report is wrong:")
         metric_row(raw["outcome"]["metrics"], reference)
 
-    if st.button("🩺 2. Diagnose, repair and verify"):
+    if st.button("🩺 2. Diagnose, repair and verify", key="demo_repair"):
         with st.spinner("Repairing on a copy and running the verifier…"):
             if method == "Documented rules":
                 plan = fixed_plan(broken)
@@ -287,9 +291,8 @@ with demo_tab:
 
 # ---------------------------------------------------------------- results
 def load(name):
-    path = ARTIFACTS / name
-    if not path.exists():
-        path=ROOT/'results'/name
+    source = ARTIFACTS if st.session_state.get('results_source') == 'Local runs' else ROOT/'results'
+    path = source / name
     return json.loads(path.read_text()) if path.exists() else None
 
 
@@ -299,8 +302,8 @@ SHORT = {"unrepaired": "No repair", "fixed_rules": "Rules", "fixed_rules_with_ve
          "inferring_rules": "Inference", "inferring_rules_with_verifier": "Inference + verifier"}
 
 with results_tab:
-    st.header("Offline evaluation results")
-    if st.button("▶️ Re-run all offline evaluations (about a minute)"):
+    st.header("Evaluation results")
+    if st.button("▶️ Re-run offline evaluations"):
         with st.spinner("Running pilot, held-out, under-specified and checker controls…"):
             full = load_sample(DATA)
             run_pilot(split_bundle(full, "dev"), ARTIFACTS, "dev")
@@ -308,6 +311,10 @@ with results_tab:
             run_underspecified(split_bundle(full, "test"), ARTIFACTS, "test")
             checker_challenges(full, ARTIFACTS)
         st.success("Done: artifacts/ updated.")
+        st.session_state['results_source'] = 'Local runs'
+
+    st.selectbox('Show evaluation evidence', ['Published results', 'Local runs'], key='results_source')
+    st.caption('Published results show the saved repository evidence. Local runs show evaluations generated on this computer. The two views are kept separate.')
 
     for title, name in [("Development pilot", "pilot_results.json"), ("Held-out faults", "heldout_results.json"),
                         ("Under-specified contracts", "underspecified_results.json")]:
@@ -344,6 +351,23 @@ with results_tab:
         st.dataframe([{'Checker / N':k,'Cases':s['cases'],'Correct recoveries':s['correct_recoveries'],
             'Correct reviews':s.get('appropriate_reviews','n/a'),'Unsafe acceptances':s['unsafe_acceptances']}
             for k,s in quality['summary'].items()],hide_index=True,width='stretch')
+
+    live=load('live_eval_results.json')
+    if live:
+        st.subheader('Live Claude comparison')
+        st.caption(f"{live.get('completed_cases',0)}/{live.get('expected_cases',0)} completed cases; {live.get('failed_cases',0)} failed cases. Performance counts cover completed cases only. Failed attempts remain in the audit history.")
+        if live.get('stopped'):
+            st.warning(live['stopped'])
+        live_labels={'fixed_rules_with_verifier':'Documented rules + checker',
+            'inferring_rules_with_verifier':'Inference rules + checker',
+            'agent_alone':'Claude plan alone','agent_with_verifier':'Claude plan + checker',
+            'controller':'Retry and checked fallback'}
+        rows=[{'Method':live_labels.get(k,k),
+               'Correct repairs':f"{s['correct_recoveries']}/{s['repairable_cases']}",
+               'Correct reviews':f"{s['appropriate_reviews']}/{s['review_cases']}",
+               'Unsafe acceptances':s['incorrect_acceptances']}
+              for k,s in live.get('summary',{}).get('all',{}).items()]
+        if rows:st.dataframe(rows,hide_index=True,width='stretch')
 
 # ---------------------------------------------------------------- dashboard
 with dash_tab:

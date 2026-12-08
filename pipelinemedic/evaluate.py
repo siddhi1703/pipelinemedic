@@ -312,8 +312,8 @@ def run_live_eval(bases, output, variants=1, max_usd=2.0, retries=1, proposer=No
     proposer = proposer or propose
     path = output / "live_eval_results.json"
     previous = json.loads(path.read_text()) if path.exists() else {}
-    from .agent import SYSTEM
-    identity = fingerprint({"policy":"source-evidence-v2", "bases":bases, "prompt":SYSTEM})
+    from .agent import request_identity
+    identity = fingerprint({"policy":"source-evidence-v2", "bases":bases, "request":request_identity()})
     if previous and previous.get("evaluation_identity") != identity:
         raise ValueError("Saved live results use different data, prompt, or verifier policy; archive them and use a new output directory")
     cases = previous.get("cases", [])

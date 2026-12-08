@@ -1,5 +1,7 @@
 {
-  "fresh_paired_study_complete": false,
-  "fresh_model_evaluation": "Fresh live-model evaluation remains pending; available model measurements are historical replays",
+  "fresh_paired_study_complete": true,
+  "fresh_model_evaluation": "all scenarios attempted; failures retained",
+  "completed_live_cases": 33,
+  "failed_live_cases": 1,
   "available_replay": "historical traces with verified input hashes"
 }

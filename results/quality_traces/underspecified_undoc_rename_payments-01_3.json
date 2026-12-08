@@ -1,0 +1,42 @@
+{
+  "provider": "Claude CLI",
+  "evidence_sha256": "11623d1f2a16f87a566411b2a6f6a8588bfb5be84e2465d8f4d421bc757c4a90",
+  "plan": {
+    "operations": [],
+    "human_review": true,
+    "reason": "Payments table has undocumented column mismatch: batch contains 'amount_brl' at position 5, but contract specifies 'payment_value'. Although both are decimal type at the same position, this rename is undocumented and requires human review to confirm the mapping (names and types alone do not establish column meaning). All documented date columns in orders and items tables have formats already matching the target ISO format '%Y-%m-%d %H:%M:%S' and require no conversion."
+  },
+  "feedback_categories_only": false,
+  "privacy_policy": "metadata-only-v1",
+  "isolated_working_directory": true,
+  "seconds": 65.00006874999963,
+  "cli_version": "2.1.283 (Claude Code)",
+  "model_ids": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "estimated_cost_usd": 0.038102,
+  "usage": {
+    "input_tokens": 3287,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 6963,
+    "output_tokens_details": {
+      "thinking_tokens": 6341
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "budget_usd": 0.1,
+  "tools_enabled": false,
+  "hidden_reference_access": false
+}

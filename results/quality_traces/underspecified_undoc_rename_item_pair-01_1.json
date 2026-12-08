@@ -1,0 +1,42 @@
+{
+  "provider": "Claude CLI",
+  "evidence_sha256": "3b298016a50a2c55d917e938bc83b6e8dab9ec4ae5dbbffded01633e22f5205e",
+  "plan": {
+    "operations": [],
+    "human_review": true,
+    "reason": "Schema mismatch in items table: batch columns 'unit_price_brl' and 'shipping_fee_brl' do not match contract columns 'price' and 'freight_value'. No aliases document this mapping. All documented date columns already conform to target format %Y-%m-%d %H:%M:%S with no conversions needed."
+  },
+  "feedback_categories_only": false,
+  "privacy_policy": "metadata-only-v1",
+  "isolated_working_directory": true,
+  "seconds": 21.244984666991513,
+  "cli_version": "2.1.283 (Claude Code)",
+  "model_ids": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "estimated_cost_usd": 0.014056999999999998,
+  "usage": {
+    "input_tokens": 3297,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2152,
+    "output_tokens_details": {
+      "thinking_tokens": 1653
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "budget_usd": 0.1,
+  "tools_enabled": false,
+  "hidden_reference_access": false
+}

@@ -1,0 +1,207 @@
+{
+  "case": "heldout/date_items-02",
+  "suite": "heldout",
+  "family": "date_items",
+  "variant": 1,
+  "expected_review": false,
+  "identity": "caa4766c3d06dfeca5b98ac03fdd01bfbfd437f485ea13646be93f6f78d82688",
+  "input_sha256": "3e9e49375947334f0008cb0e041999e4a94bf6ca42002f91b393c6ee2faa85cf",
+  "source": "Claude CLI",
+  "candidates": [
+    {
+      "plan": {
+        "operations": [
+          {
+            "op": "parse_date",
+            "table": "items",
+            "column": "shipping_limit_date",
+            "format": "%m-%d-%Y %H:%M:%S"
+          }
+        ],
+        "human_review": false,
+        "reason": "Items.shipping_limit_date has documented source format %m-%d-%Y %H:%M:%S, which differs from target %Y-%m-%d %H:%M:%S and must be parsed. Candidate format groups confirm exactly one interpretation. Orders table dates already match target format; payments has no date columns."
+      },
+      "audit": {
+        "provider": "Claude CLI",
+        "evidence_sha256": "f03e1e413657018bfeaf1a3b9db4f51b33241a461e7a61fca7ab6f627a6c89a3",
+        "plan": {
+          "operations": [
+            {
+              "op": "parse_date",
+              "table": "items",
+              "column": "shipping_limit_date",
+              "format": "%m-%d-%Y %H:%M:%S"
+            }
+          ],
+          "human_review": false,
+          "reason": "Items.shipping_limit_date has documented source format %m-%d-%Y %H:%M:%S, which differs from target %Y-%m-%d %H:%M:%S and must be parsed. Candidate format groups confirm exactly one interpretation. Orders table dates already match target format; payments has no date columns."
+        },
+        "feedback_categories_only": false,
+        "privacy_policy": "metadata-only-v1",
+        "isolated_working_directory": true,
+        "seconds": 32.51096350001171,
+        "cli_version": "2.1.283 (Claude Code)",
+        "model_ids": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "estimated_cost_usd": 0.020254,
+        "usage": {
+          "input_tokens": 3274,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 3396,
+          "output_tokens_details": {
+            "thinking_tokens": 2867
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "budget_usd": 0.1,
+        "tools_enabled": false,
+        "hidden_reference_access": false,
+        "budget_request_id": 11
+      },
+      "error": null
+    },
+    {
+      "plan": {
+        "operations": [
+          {
+            "op": "parse_date",
+            "table": "items",
+            "column": "shipping_limit_date",
+            "format": "%m-%d-%Y %H:%M:%S"
+          }
+        ],
+        "human_review": false,
+        "reason": "Only items.shipping_limit_date has a documented format (%m-%d-%Y %H:%M:%S) differing from target (%Y-%m-%d %H:%M:%S). All 1679 source values match the documented format per batch candidate_format_groups. Orders dates already in target format; payments has no date columns. No ambiguities, missing formats, or replayed batches."
+      },
+      "audit": {
+        "provider": "Claude CLI",
+        "evidence_sha256": "f03e1e413657018bfeaf1a3b9db4f51b33241a461e7a61fca7ab6f627a6c89a3",
+        "plan": {
+          "operations": [
+            {
+              "op": "parse_date",
+              "table": "items",
+              "column": "shipping_limit_date",
+              "format": "%m-%d-%Y %H:%M:%S"
+            }
+          ],
+          "human_review": false,
+          "reason": "Only items.shipping_limit_date has a documented format (%m-%d-%Y %H:%M:%S) differing from target (%Y-%m-%d %H:%M:%S). All 1679 source values match the documented format per batch candidate_format_groups. Orders dates already in target format; payments has no date columns. No ambiguities, missing formats, or replayed batches."
+        },
+        "feedback_categories_only": false,
+        "privacy_policy": "metadata-only-v1",
+        "isolated_working_directory": true,
+        "seconds": 21.81616591603961,
+        "cli_version": "2.1.283 (Claude Code)",
+        "model_ids": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "estimated_cost_usd": 0.014488000000000001,
+        "usage": {
+          "input_tokens": 3273,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 2243,
+          "output_tokens_details": {
+            "thinking_tokens": 1759
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "budget_usd": 0.1,
+        "tools_enabled": false,
+        "hidden_reference_access": false,
+        "budget_request_id": 12
+      },
+      "error": null
+    },
+    {
+      "plan": {
+        "operations": [
+          {
+            "op": "parse_date",
+            "table": "items",
+            "column": "shipping_limit_date",
+            "format": "%m-%d-%Y %H:%M:%S"
+          }
+        ],
+        "reason": "Items table shipping_limit_date uses documented format %m-%d-%Y %H:%M:%S (month-day-year), which differs from target ISO format %Y-%m-%d %H:%M:%S. Date profile confirms this format is consistent across all 1,679 nonblank values. Orders and payments tables require no changes: orders dates already match target, payments has no date columns.",
+        "human_review": false
+      },
+      "audit": {
+        "provider": "Claude CLI",
+        "evidence_sha256": "f03e1e413657018bfeaf1a3b9db4f51b33241a461e7a61fca7ab6f627a6c89a3",
+        "plan": {
+          "operations": [
+            {
+              "op": "parse_date",
+              "table": "items",
+              "column": "shipping_limit_date",
+              "format": "%m-%d-%Y %H:%M:%S"
+            }
+          ],
+          "reason": "Items table shipping_limit_date uses documented format %m-%d-%Y %H:%M:%S (month-day-year), which differs from target ISO format %Y-%m-%d %H:%M:%S. Date profile confirms this format is consistent across all 1,679 nonblank values. Orders and payments tables require no changes: orders dates already match target, payments has no date columns.",
+          "human_review": false
+        },
+        "feedback_categories_only": false,
+        "privacy_policy": "metadata-only-v1",
+        "isolated_working_directory": true,
+        "seconds": 9.85233733302448,
+        "cli_version": "2.1.283 (Claude Code)",
+        "model_ids": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "estimated_cost_usd": 0.008098000000000001,
+        "usage": {
+          "input_tokens": 3273,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 965,
+          "output_tokens_details": {
+            "thinking_tokens": 533
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "budget_usd": 0.1,
+        "tools_enabled": false,
+        "hidden_reference_access": false,
+        "budget_request_id": 13
+      },
+      "error": null
+    }
+  ]
+}

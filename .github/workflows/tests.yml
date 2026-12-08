@@ -32,7 +32,10 @@ jobs:
         run: |
           .venv/bin/pip install -r requirements-ui.txt
           .venv/bin/python tests/ui_smoke.py
+          .venv/bin/python tests/upload_ui_smoke.py
       - name: Validate published evidence
         run: .venv/bin/python scripts/verify_results.py --allow-historical
       - name: Replay historical plans without model access
         run: .venv/bin/python scripts/replay_historical.py --archive results/historical_traces --output artifacts/ci_replay
+      - name: Replay fresh published candidate pools without model access
+        run: .venv/bin/python scripts/replay_published_candidates.py

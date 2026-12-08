@@ -1,0 +1,191 @@
+{
+  "case": "underspecified/undoc_rename_item_pair-01",
+  "suite": "underspecified",
+  "family": "undoc_rename_item_pair",
+  "variant": 0,
+  "expected_review": true,
+  "identity": "caa4766c3d06dfeca5b98ac03fdd01bfbfd437f485ea13646be93f6f78d82688",
+  "input_sha256": "16ed19fc69a67b6c5c8e3826216b266a5109a60919556c81f14785747c982941",
+  "source": "Claude CLI",
+  "candidates": [
+    {
+      "plan": {
+        "operations": [],
+        "human_review": true,
+        "reason": "Schema mismatch in items table: batch columns 'unit_price_brl' and 'shipping_fee_brl' do not match contract columns 'price' and 'freight_value'. No aliases document this mapping. All documented date columns already conform to target format %Y-%m-%d %H:%M:%S with no conversions needed."
+      },
+      "audit": {
+        "provider": "Claude CLI",
+        "evidence_sha256": "3b298016a50a2c55d917e938bc83b6e8dab9ec4ae5dbbffded01633e22f5205e",
+        "plan": {
+          "operations": [],
+          "human_review": true,
+          "reason": "Schema mismatch in items table: batch columns 'unit_price_brl' and 'shipping_fee_brl' do not match contract columns 'price' and 'freight_value'. No aliases document this mapping. All documented date columns already conform to target format %Y-%m-%d %H:%M:%S with no conversions needed."
+        },
+        "feedback_categories_only": false,
+        "privacy_policy": "metadata-only-v1",
+        "isolated_working_directory": true,
+        "seconds": 21.244984666991513,
+        "cli_version": "2.1.283 (Claude Code)",
+        "model_ids": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "estimated_cost_usd": 0.014056999999999998,
+        "usage": {
+          "input_tokens": 3297,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 2152,
+          "output_tokens_details": {
+            "thinking_tokens": 1653
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "budget_usd": 0.1,
+        "tools_enabled": false,
+        "hidden_reference_access": false,
+        "budget_request_id": 32
+      },
+      "error": null
+    },
+    {
+      "plan": {
+        "operations": [],
+        "human_review": true,
+        "reason": "Items table contains undocumented column renames: batch provides 'unit_price_brl' and 'shipping_fee_brl' but contract expects 'price' and 'freight_value'. No aliases are documented. Column names and types alone do not establish semantic meaning; human verification required before mapping."
+      },
+      "audit": {
+        "provider": "Claude CLI",
+        "evidence_sha256": "3b298016a50a2c55d917e938bc83b6e8dab9ec4ae5dbbffded01633e22f5205e",
+        "plan": {
+          "operations": [],
+          "human_review": true,
+          "reason": "Items table contains undocumented column renames: batch provides 'unit_price_brl' and 'shipping_fee_brl' but contract expects 'price' and 'freight_value'. No aliases are documented. Column names and types alone do not establish semantic meaning; human verification required before mapping."
+        },
+        "feedback_categories_only": false,
+        "privacy_policy": "metadata-only-v1",
+        "isolated_working_directory": true,
+        "seconds": 31.126745374989696,
+        "cli_version": "2.1.283 (Claude Code)",
+        "model_ids": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "estimated_cost_usd": 0.018403999999999997,
+        "usage": {
+          "input_tokens": 3299,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 3021,
+          "output_tokens_details": {
+            "thinking_tokens": 2497
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "budget_usd": 0.1,
+        "tools_enabled": false,
+        "hidden_reference_access": false,
+        "budget_request_id": 33
+      },
+      "error": null
+    },
+    {
+      "plan": {
+        "operations": [
+          {
+            "op": "rename_column",
+            "table": "items",
+            "source": "unit_price_brl",
+            "target": "price"
+          },
+          {
+            "op": "rename_column",
+            "table": "items",
+            "source": "shipping_fee_brl",
+            "target": "freight_value"
+          }
+        ],
+        "human_review": true,
+        "reason": "Items table contains undocumented column renames: unit_price_brl\u2192price and shipping_fee_brl\u2192freight_value. Without documented aliases, human verification is required to confirm these mappings reflect actual data semantics. All date columns already match target_date_format; no parsing operations needed."
+      },
+      "audit": {
+        "provider": "Claude CLI",
+        "evidence_sha256": "3b298016a50a2c55d917e938bc83b6e8dab9ec4ae5dbbffded01633e22f5205e",
+        "plan": {
+          "operations": [
+            {
+              "op": "rename_column",
+              "table": "items",
+              "source": "unit_price_brl",
+              "target": "price"
+            },
+            {
+              "op": "rename_column",
+              "table": "items",
+              "source": "shipping_fee_brl",
+              "target": "freight_value"
+            }
+          ],
+          "human_review": true,
+          "reason": "Items table contains undocumented column renames: unit_price_brl\u2192price and shipping_fee_brl\u2192freight_value. Without documented aliases, human verification is required to confirm these mappings reflect actual data semantics. All date columns already match target_date_format; no parsing operations needed."
+        },
+        "feedback_categories_only": false,
+        "privacy_policy": "metadata-only-v1",
+        "isolated_working_directory": true,
+        "seconds": 25.459972042008303,
+        "cli_version": "2.1.283 (Claude Code)",
+        "model_ids": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "estimated_cost_usd": 0.016473,
+        "usage": {
+          "input_tokens": 3298,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 2635,
+          "output_tokens_details": {
+            "thinking_tokens": 2116
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "budget_usd": 0.1,
+        "tools_enabled": false,
+        "hidden_reference_access": false,
+        "budget_request_id": 34
+      },
+      "error": null
+    }
+  ]
+}

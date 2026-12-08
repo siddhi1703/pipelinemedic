@@ -1,0 +1,243 @@
+{
+  "case": "underspecified/stale_date_orders-02",
+  "suite": "underspecified",
+  "family": "stale_date_orders",
+  "variant": 1,
+  "expected_review": false,
+  "identity": "caa4766c3d06dfeca5b98ac03fdd01bfbfd437f485ea13646be93f6f78d82688",
+  "input_sha256": "28bb639a3685833a45f5234af79146242eb9ab3053168b31b29ec58709571d22",
+  "source": "Claude CLI",
+  "candidates": [
+    {
+      "plan": {
+        "operations": [
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_purchase_timestamp",
+            "format": "%m-%d-%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_approved_at",
+            "format": "%m-%d-%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_delivered_carrier_date",
+            "format": "%m-%d-%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_delivered_customer_date",
+            "format": "%m-%d-%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_estimated_delivery_date",
+            "format": "%m-%d-%Y %H:%M:%S"
+          }
+        ],
+        "reason": "orders table has 5 date columns in MM-DD-YYYY format (shape dd-dd-dddd dd:dd:dd), mismatching documented ISO format. Exactly one candidate group yields %m-%d-%Y %H:%M:%S for all nonblank rows across all columns. items.shipping_limit_date already matches target ISO format (shape dddd-dd-dd dd:dd:dd = YYYY-MM-DD). payments table contains no date columns.",
+        "human_review": false
+      },
+      "audit": {
+        "provider": "Claude CLI",
+        "evidence_sha256": "5a129be322aa4bbcaf747ad6a939e452c9bde89f6b82f94d129d10dc322855b6",
+        "plan": {
+          "operations": [
+            {
+              "op": "parse_date",
+              "table": "orders",
+              "column": "order_purchase_timestamp",
+              "format": "%m-%d-%Y %H:%M:%S"
+            },
+            {
+              "op": "parse_date",
+              "table": "orders",
+              "column": "order_approved_at",
+              "format": "%m-%d-%Y %H:%M:%S"
+            },
+            {
+              "op": "parse_date",
+              "table": "orders",
+              "column": "order_delivered_carrier_date",
+              "format": "%m-%d-%Y %H:%M:%S"
+            },
+            {
+              "op": "parse_date",
+              "table": "orders",
+              "column": "order_delivered_customer_date",
+              "format": "%m-%d-%Y %H:%M:%S"
+            },
+            {
+              "op": "parse_date",
+              "table": "orders",
+              "column": "order_estimated_delivery_date",
+              "format": "%m-%d-%Y %H:%M:%S"
+            }
+          ],
+          "reason": "orders table has 5 date columns in MM-DD-YYYY format (shape dd-dd-dddd dd:dd:dd), mismatching documented ISO format. Exactly one candidate group yields %m-%d-%Y %H:%M:%S for all nonblank rows across all columns. items.shipping_limit_date already matches target ISO format (shape dddd-dd-dd dd:dd:dd = YYYY-MM-DD). payments table contains no date columns.",
+          "human_review": false
+        },
+        "feedback_categories_only": false,
+        "privacy_policy": "metadata-only-v1",
+        "isolated_working_directory": true,
+        "seconds": 39.33966854203027,
+        "cli_version": "2.1.283 (Claude Code)",
+        "model_ids": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "estimated_cost_usd": 0.025648999999999998,
+        "usage": {
+          "input_tokens": 3274,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 4475,
+          "output_tokens_details": {
+            "thinking_tokens": 3715
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "budget_usd": 0.1,
+        "tools_enabled": false,
+        "hidden_reference_access": false,
+        "budget_request_id": 29
+      },
+      "error": null
+    },
+    {
+      "plan": {
+        "operations": [
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_purchase_timestamp",
+            "format": "%m-%d-%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_approved_at",
+            "format": "%m-%d-%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_delivered_carrier_date",
+            "format": "%m-%d-%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_delivered_customer_date",
+            "format": "%m-%d-%Y %H:%M:%S"
+          },
+          {
+            "op": "parse_date",
+            "table": "orders",
+            "column": "order_estimated_delivery_date",
+            "format": "%m-%d-%Y %H:%M:%S"
+          }
+        ],
+        "reason": "Orders table timestamps are documented as \"%Y-%m-%d %H:%M:%S\" but all five date columns exhibit shape \"dd-dd-dddd dd:dd:dd\", which the documented format cannot parse (it expects \"dddd-dd-dd\"). The candidate_format_groups provide exactly one alternative: \"%m-%d-%Y %H:%M:%S\", which matches the observed pattern. Parsing with this format converts the data to the target ISO format. Items table shipping_limit_date already matches its documented format and requires no repair. Payments table contains no date columns.",
+        "human_review": false
+      },
+      "audit": {
+        "provider": "Claude CLI",
+        "evidence_sha256": "5a129be322aa4bbcaf747ad6a939e452c9bde89f6b82f94d129d10dc322855b6",
+        "plan": {
+          "operations": [
+            {
+              "op": "parse_date",
+              "table": "orders",
+              "column": "order_purchase_timestamp",
+              "format": "%m-%d-%Y %H:%M:%S"
+            },
+            {
+              "op": "parse_date",
+              "table": "orders",
+              "column": "order_approved_at",
+              "format": "%m-%d-%Y %H:%M:%S"
+            },
+            {
+              "op": "parse_date",
+              "table": "orders",
+              "column": "order_delivered_carrier_date",
+              "format": "%m-%d-%Y %H:%M:%S"
+            },
+            {
+              "op": "parse_date",
+              "table": "orders",
+              "column": "order_delivered_customer_date",
+              "format": "%m-%d-%Y %H:%M:%S"
+            },
+            {
+              "op": "parse_date",
+              "table": "orders",
+              "column": "order_estimated_delivery_date",
+              "format": "%m-%d-%Y %H:%M:%S"
+            }
+          ],
+          "reason": "Orders table timestamps are documented as \"%Y-%m-%d %H:%M:%S\" but all five date columns exhibit shape \"dd-dd-dddd dd:dd:dd\", which the documented format cannot parse (it expects \"dddd-dd-dd\"). The candidate_format_groups provide exactly one alternative: \"%m-%d-%Y %H:%M:%S\", which matches the observed pattern. Parsing with this format converts the data to the target ISO format. Items table shipping_limit_date already matches its documented format and requires no repair. Payments table contains no date columns.",
+          "human_review": false
+        },
+        "feedback_categories_only": false,
+        "privacy_policy": "metadata-only-v1",
+        "isolated_working_directory": true,
+        "seconds": 53.57960549998097,
+        "cli_version": "2.1.283 (Claude Code)",
+        "model_ids": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "estimated_cost_usd": 0.034766,
+        "usage": {
+          "input_tokens": 3276,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 6298,
+          "output_tokens_details": {
+            "thinking_tokens": 5503
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "budget_usd": 0.1,
+        "tools_enabled": false,
+        "hidden_reference_access": false,
+        "budget_request_id": 30
+      },
+      "error": null
+    },
+    {
+      "plan": null,
+      "audit": null,
+      "error": "Claude request timed out; no candidate accepted"
+    }
+  ]
+}

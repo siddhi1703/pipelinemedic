@@ -1,0 +1,82 @@
+{
+  "provider": "Claude CLI",
+  "evidence_sha256": "d13f61335936271e81a0cb807dd22ec9f19bad2eb43704d3c68c1bcdeeb9a191",
+  "plan": {
+    "operations": [
+      {
+        "op": "rename_column",
+        "table": "payments",
+        "source": "paid_total",
+        "target": "payment_value"
+      },
+      {
+        "op": "parse_date",
+        "table": "orders",
+        "column": "order_purchase_timestamp",
+        "format": "%d/%m/%Y %H:%M:%S"
+      },
+      {
+        "op": "parse_date",
+        "table": "orders",
+        "column": "order_approved_at",
+        "format": "%d/%m/%Y %H:%M:%S"
+      },
+      {
+        "op": "parse_date",
+        "table": "orders",
+        "column": "order_delivered_carrier_date",
+        "format": "%d/%m/%Y %H:%M:%S"
+      },
+      {
+        "op": "parse_date",
+        "table": "orders",
+        "column": "order_delivered_customer_date",
+        "format": "%d/%m/%Y %H:%M:%S"
+      },
+      {
+        "op": "parse_date",
+        "table": "orders",
+        "column": "order_estimated_delivery_date",
+        "format": "%d/%m/%Y %H:%M:%S"
+      },
+      {
+        "op": "skip_replayed_batches"
+      }
+    ],
+    "human_review": false,
+    "reason": "Convert 5 date columns in orders from DD/MM/YYYY to ISO format; rename paid_total to payment_value in payments (documented alias); skip one duplicate payments batch with matching content hash."
+  },
+  "feedback_categories_only": false,
+  "privacy_policy": "metadata-only-v1",
+  "isolated_working_directory": true,
+  "seconds": 56.416640874987934,
+  "cli_version": "2.1.283 (Claude Code)",
+  "model_ids": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "estimated_cost_usd": 0.033812,
+  "usage": {
+    "input_tokens": 3457,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 6071,
+    "output_tokens_details": {
+      "thinking_tokens": 5327
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "budget_usd": 0.1,
+  "tools_enabled": false,
+  "hidden_reference_access": false
+}

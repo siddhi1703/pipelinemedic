@@ -15,6 +15,13 @@ def _money(value):
         raise ValueError("Budget and costs must be finite and nonnegative")
     return d
 
+def _overrun(record):
+    if record.get("overrun"):
+        return True
+    # Older failed-call records may have costs but no explicit overrun flag.
+    cost, reserved = record.get("reported_cost_usd"), record.get("reserved_usd")
+    return cost is not None and reserved is not None and _money(cost) > _money(reserved)
+
 class RequestBudget:
     """A conservative estimated-usage ledger, not a provider billing guarantee.
 
@@ -41,7 +48,7 @@ class RequestBudget:
         tmp.replace(self.path)
 
     def call(self, proposer, bundle, *, case, audit_path=None, feedback=None):
-        if any(c.get("overrun") for c in self.calls):
+        if any(_overrun(c) for c in self.calls):
             raise BudgetExceeded("A reported request cost exceeded its reservation; review the ledger before continuing")
         if self.accounted + self.per_call > self.maximum:
             raise BudgetExceeded(f"Insufficient remaining budget to reserve ${self.per_call} for {case}")
@@ -60,7 +67,7 @@ class RequestBudget:
             reported=getattr(exc,"reported_cost_usd",None)
             if reported is not None:
                 cost=_money(reported)
-                record.update(reported_cost_usd=float(cost),accounted_usd=float(cost),
+                record.update(reported_cost_usd=float(cost),accounted_usd=float(cost),overrun=cost > self.per_call,
                     cost_basis="preflight" if getattr(exc,"permanent",False) else "reported_error")
             record["permanent"]=getattr(exc,"permanent",False)
             self.save()

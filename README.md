@@ -17,9 +17,8 @@ it. Unsupported interpretations go to human review.
 - Presentation details are linked in the demo guide.
 
 The report identifies the provenance of every model result. Archived model plans
-are **historical replays**, not fresh model calls. An expired OAuth session
-blocked the attempted new live study; authentication failures are not reported
-as model-performance results.
+remain **historical replays**, separate from the new Claude CLI experiments.
+Failed calls remain in the evidence rather than being replaced by assumed plans.
 
 ## Quick start without a model login
 
@@ -48,8 +47,48 @@ For the web interface:
 ```
 
 The UI uses the same executor and verifier as the CLI. It can display the
-published result files immediately; new local runs take precedence. Raw CSVs
+published result files immediately; select **Local runs** to inspect new local
+evaluations. Published and local views stay separate. Raw CSVs
 are not modified by repair attempts.
+
+### Upload your own CSVs
+
+The first tab, **Upload & check files**, accepts UTF-8 CSVs. It reports exact
+repeated rows, repeated record IDs, conflicting values for the same ID, and
+missing IDs within each file. Identical uploaded files are also flagged.
+Choose the columns that identify one record; Olist payments use both
+`order_id` and `payment_sequential`, preserving legitimate multiple payments.
+
+After you confirm the record identifiers and accidental repeats, the app can
+create a checked CSV copy for download. Its separate checks require every
+distinct source record and value to remain unchanged, with complete, unique
+IDs. Conflicting values or missing IDs require review. It never overwrites the
+upload or automatically discards records based only on matching values.
+
+Upload one orders, one items, and one payments CSV in the documented Olist
+format to run the repair controller and independent verifier
+on the uploaded data. The bundled clean sample is not used as a reference for
+that decision. Other CSV formats support duplicate inspection and checked-copy
+downloads, but need a confirmed source schema for the full ecommerce report.
+
+The tab includes an example ZIP with three small CSVs and one repeated payment.
+Duplicate inspection and the default report mode make no Claude calls. The
+optional **Use Claude** mode previews the exact application request and requires
+confirmation of data sharing and account usage coverage. It sends column names,
+source contracts, counts, hashes, masked date shapes and locally computed format
+checks, rather than raw cells. Column names and metadata may still be sensitive.
+Changed data invalidates the reviewed request. Each click allows one request;
+Python independently verifies the result and may use a checked offline fallback.
+The UI shows which source produced the accepted plan.
+
+Claude runs in an empty temporary directory with tools, hooks, MCP, project
+settings and session persistence disabled. CLI authentication and service
+metadata are outside the application-request preview. The session ledger records
+budget metadata and enforces a $3 estimated limit, with $0.10 reserved per call;
+these estimates are not a billing guarantee. No purchase is made by the app.
+Uploaded rows stay in the current app session and are not saved to project files
+or audit logs. Limits:
+20 MB / 200,000 records per file, 10 files / 40 MB in total, 256 columns.
 
 ## Implemented system
 
@@ -111,10 +150,22 @@ from more candidates. Separate hand-constructed negative controls show that
 the full checker rejects three corrupt outputs while schema-only checks accept
 all three. These controls do not estimate how often an agent produces them.
 
-The broader paired-study implementation covers six families and two variants
-on the test split (12 pools, three proposals each). Fresh execution remains
-pending. It does not substitute mocks or generated
-numbers for live results.
+The new paired study covers six families and two variants on the test split:
+12 pools with three attempted draws each. One of 36 draws timed out; the failed
+slot remains rejected. All four settings produced 8/8 correct repairs, 4/4
+appropriate reviews and zero unsafe acceptances. More draws and the full checker
+showed no outcome improvement on these particular model pools. The broader live
+comparison is recorded separately in `live_eval_results.json` when complete.
+
+The new live cohort attempted all 34 scenarios: 33 returned usable plans and
+one timed out. Among those 33 completed cases, Claude alone, Claude plus the
+checker, the retry/fallback controller and inference rules each achieved 20
+correct repairs and 13 appropriate reviews, with no unsafe acceptances.
+Documented rules achieved 18 repairs and four appropriate reviews on that same
+subset. These are completed-case counts; the separate timeout remains a failure,
+not a review or repair. The real upload smoke check was not executed; its UI
+integration tests use a mocked provider. Actual Claude calls were tested in the
+development smoke check and the research cohorts.
 
 ### Metric definitions
 
@@ -157,13 +208,16 @@ For a **new live run**, first authenticate with `claude auth login` and confirm
 your account's usage coverage and authorization, then:
 
 ```bash
-.venv/bin/python scripts/run_research.py --allow-model-calls --max-usd 3 --variants 2
-.venv/bin/python scripts/publish_results.py
+.venv/bin/python scripts/run_research.py --allow-model-calls --max-usd 3 --variants 2 --output artifacts/new_live_run
+# After research finishes, exercise the same backend used by the upload UI
+.venv/bin/python scripts/check_live_upload.py --allow-model-calls --covered-usage --output artifacts/new_live_run
+.venv/bin/python scripts/publish_results.py --model-source artifacts/new_live_run
 .venv/bin/python scripts/verify_results.py
 .venv/bin/python make_final_report.py
 ```
 
-Both experiments share `artifacts/requests_budget.json`. Each request reserves
+Both experiments and the upload smoke check share the selected live-run
+directory's `requests_budget.json`. Run them sequentially. Each request reserves
 its configured maximum before invocation. Unknown-cost failures retain that
 reservation. Reported overruns stop further requests. Costs are estimates, not
 a provider billing guarantee. Authentication failures stop immediately and are
@@ -175,6 +229,8 @@ To replay a complete **fresh** published study with no model access:
 
 ```bash
 ./run_local.sh verifier-study --cached-only --output-dir results
+# Recompute in a temporary directory and compare with the published outcomes
+.venv/bin/python scripts/replay_published_candidates.py
 ```
 
 That command refuses missing pools. Use the historical replay command for the

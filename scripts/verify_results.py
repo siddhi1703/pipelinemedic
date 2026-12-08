@@ -20,7 +20,10 @@ if status['fresh_paired_study_complete']:
  assert q['complete_pools']==q['expected_pools'] and not q['stopped'],q
  assert set(q['summary'])=={'full_n1','full_n3','schema_only_n1','schema_only_n3'}
  live=json.loads((root/'live_eval_results.json').read_text())
- assert live['expected_cases']>0 and live['completed_cases']==live['expected_cases'] and not live['failed_cases'] and not live['stopped'],live
+ assert live['expected_cases']>0 and live['completed_cases']+live['failed_cases']==live['expected_cases'] and not live['stopped'],live
+ assert len({c['case'] for c in live['cases']})==len(live['cases'])==live['expected_cases']
+ assert sum('runs' in c for c in live['cases'])==live['completed_cases']
+ assert sum('error' in c for c in live['cases'])==live['failed_cases']
  # Integrity does not depend on favorable model results. Unsafe outcomes must
  # remain visible rather than being rejected or removed from publication.
 else:

@@ -1,0 +1,49 @@
+{
+  "provider": "Claude CLI",
+  "evidence_sha256": "f03e1e413657018bfeaf1a3b9db4f51b33241a461e7a61fca7ab6f627a6c89a3",
+  "plan": {
+    "operations": [
+      {
+        "op": "parse_date",
+        "table": "items",
+        "column": "shipping_limit_date",
+        "format": "%m-%d-%Y %H:%M:%S"
+      }
+    ],
+    "human_review": false,
+    "reason": "Only items.shipping_limit_date has a documented format (%m-%d-%Y %H:%M:%S) differing from target (%Y-%m-%d %H:%M:%S). All 1679 source values match the documented format per batch candidate_format_groups. Orders dates already in target format; payments has no date columns. No ambiguities, missing formats, or replayed batches."
+  },
+  "feedback_categories_only": false,
+  "privacy_policy": "metadata-only-v1",
+  "isolated_working_directory": true,
+  "seconds": 21.81616591603961,
+  "cli_version": "2.1.283 (Claude Code)",
+  "model_ids": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "estimated_cost_usd": 0.014488000000000001,
+  "usage": {
+    "input_tokens": 3273,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2243,
+    "output_tokens_details": {
+      "thinking_tokens": 1759
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "budget_usd": 0.1,
+  "tools_enabled": false,
+  "hidden_reference_access": false
+}
